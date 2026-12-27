@@ -161,7 +161,7 @@ button.tile:hover{background:#d3e4f5}button.tile:focus-visible,button:focus-visi
 <div id="billingPickPrompt" class="billing-prompt">Vælg en plads til venstre for at se datoer og udført arbejde.</div>
 <div id="billingDetail" class="billing-detail" hidden>
 <h2 id="billingPlaceName"></h2><p id="billingPlaceAddress" class="muted"></p>
-<div class="billing-box"><h3>Apacta-sagsnummer</h3><strong id="apMapping"></strong><label>Genbrug en allerede tilknyttet sag<select id="apReuse"><option value="">Vælg en sag</option></select></label><button type="button" class="secondary" id="apReuseSave" disabled>Tilknyt valgt sag</button><label>Søg sag i Apacta<input id="apSearch" type="search" placeholder="Sagsnummer eller navn" autocomplete="off"></label><div class="billing-actions"><button type="button" class="secondary" id="apFind">Find sag</button><button type="button" class="secondary" id="apNext" disabled>Søg videre</button></div><p id="apPage" class="muted"></p><p id="apInline" class="muted" role="status"></p><div id="apResults"></div></div>
+<div class="billing-box"><h3>Apacta-sagsnummer</h3><strong id="apMapping"></strong><label>Genbrug en allerede tilknyttet sag<select id="apReuse"><option value="">Vælg en sag</option></select></label><button type="button" class="secondary" id="apReuseSave" disabled>Tilknyt valgt sag</button><label>Søg sag i Apacta<input id="apSearch" type="search" placeholder="Sagsnummer, navn eller sag-link" autocomplete="off"></label><div class="billing-actions"><button type="button" class="secondary" id="apFind">Find sag</button><button type="button" class="secondary" id="apNext" disabled>Søg flere sager</button></div><p class="muted">Hvis nummeret ikke findes: søg på sagens navn, eller indsæt linket til den åbnede sag fra Apacta (med sagens ID).</p><p id="apPage" class="muted"></p><p id="apInline" class="muted" role="status"></p><div id="apResults"></div></div>
 <div class="billing-date-filter"><label>Fra dato<input id="billingFrom" type="date"></label><label>Til dato<input id="billingTo" type="date"></label></div>
 <p id="billingRangeError" class="error"></p>
 <div class="billing-actions"><button type="button" id="billingSelectDates" class="secondary">Vælg alle viste datoer</button><button type="button" id="billingClearDates" class="secondary">Fjern valg</button></div>
@@ -171,7 +171,7 @@ button.tile:hover{background:#d3e4f5}button.tile:focus-visible,button:focus-visi
 </div></div></div>
 <div class="billing-box"><div class="split"><h2>Apacta-overførsel</h2><button id="apRefresh" type="button" class="secondary">Opdater status</button></div><p id="apMessage" role="status" class="muted"></p><p id="apCount" class="muted"></p><button id="apClear" type="button" class="secondary">Ryd udvalg</button><div id="apBasket"></div><p class="muted">Et PDF-bilag pr. sag. Overførsel opretter ikke en faktura.</p><details><summary><strong>Overførte bilag og fakturastatus</strong></summary><div id="apHistory"></div></details></div>
 </section>
-<section class="page" id="places" hidden><h2>Steder</h2><form id="placeForm" method="post" onsubmit="return false"><label>Navn<input name="navn" required></label><label>Adresse<input name="adresse"></label><label>Fast rute<select name="rute_id" id="routeSelect" required></select></label><label>Prioritet<select name="prioritet"><option>Lav</option><option>Høj</option><option>VIP</option><option>Spare</option><option>Kun sne</option></select></label><label>Noter<input name="noter"></label><button>Opret sted</button></form><div class="place-search"><label>Søg efter pladser<input id="placeSearch" type="search" placeholder="Navn, adresse, rute eller prioritet" autocomplete="off"></label><p class="muted" id="placeSearchCount" role="status"></p></div><div id="placeList"></div></section></div><footer>Dansk-Snerydning ApS · Ruter, pladsgennemgang og GPS, driftsoverblik og fakturering · V14</footer></main><script>
+<section class="page" id="places" hidden><h2>Steder</h2><form id="placeForm" method="post" onsubmit="return false"><label>Navn<input name="navn" required></label><label>Adresse<input name="adresse"></label><label>Fast rute<select name="rute_id" id="routeSelect" required></select></label><label>Prioritet<select name="prioritet"><option>Lav</option><option>Høj</option><option>VIP</option><option>Spare</option><option>Kun sne</option></select></label><label>Noter<input name="noter"></label><button>Opret sted</button></form><div class="place-search"><label>Søg efter pladser<input id="placeSearch" type="search" placeholder="Navn, adresse, rute eller prioritet" autocomplete="off"></label><p class="muted" id="placeSearchCount" role="status"></p></div><div id="placeList"></div></section></div><footer>Dansk-Snerydning ApS · Ruter, pladsgennemgang og GPS, driftsoverblik og fakturering · V14.1</footer></main><script>
 "use strict";
 const SUPABASE_URL = "https://nqssabmjjseuheqxnwnx.supabase.co";
 const KEY = "sb_publishable_99N9ap4zf13_b55Y7tAHBQ_C0TIQwrm";
@@ -1247,7 +1247,7 @@ function updateBillingControls(site){
 function renderBilling(){
   if(!admin()||currentPage!=='billingPage')return;
   const q=$('billingSearch').value.trim().toLocaleLowerCase('da');
-  const sites=billingSites(),filtered=sites.filter(s=>!q||[s.name,s.address,s.route].some(v=>String(v||'').toLocaleLowerCase('da').includes(q)));
+  const sites=billingSites(),filtered=sites.filter(s=>!q||[s.name,s.address,s.route,apMappings.get(s.id)?.sagsnummer].some(v=>String(v||'').toLocaleLowerCase('da').includes(q)));
   const list=$('billingList');list.replaceChildren();
   $('billingListCount').textContent=filtered.length+' af '+sites.length+' pladser';
   if(!filtered.length)list.append(create('p','Ingen pladser matcher søgningen.','muted'));
@@ -1255,6 +1255,7 @@ function renderBilling(){
     const b=create('button',undefined,'billing-place');b.type='button';b.disabled=billingLoading||billingExporting;b.setAttribute('aria-pressed',String(billingPlace===s.id));
     const header=create('div',undefined,'billing-place-top');header.append(create('strong',s.name),create('span',billingLoaded?s.days.size+' '+(s.days.size===1?'dato':'datoer'):'—','billing-days-badge'));
     b.append(header,create('div',s.address||'Adresse ikke angivet','muted'));
+    if(apReady){const m=apMappings.get(s.id);b.append(create('div',m?'Apacta-sag: '+m.sagsnummer:'Apacta-sag ikke tilknyttet','billing-last'));}
     if(s.historical)b.append(create('div','Historisk plads','billing-last'));
     if(s.latest)b.append(create('div','Senest: '+dayText(s.latest)+' · '+billingWorkText(s.days.get(s.latest)),'billing-last'));
     else if(billingLoaded)b.append(create('div','Ingen bekræftet behandling','billing-last'));
@@ -1385,7 +1386,15 @@ function resetApacta(){apEpoch++;apMappings.clear();apBatches.clear();apPosts.cl
 async function apCall(action,extra={}){
   const {data:{session},error}=await db.auth.getSession();
   if(error||!session?.access_token||!admin())throw Error('Log ind som administrator.');
-  return call('apacta',{action,...extra},session.access_token);
+  if(!['search','lookup'].includes(action))return call('apacta',{action,...extra},session.access_token);
+  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),30000);
+  try{
+    const r=await fetch(SUPABASE_URL+'/functions/v1/apacta',{method:'POST',headers:{'Content-Type':'application/json',apikey:KEY,Authorization:'Bearer '+session.access_token},body:JSON.stringify({action,...extra}),signal:controller.signal});
+    const result=await r.json().catch(()=>null);
+    if(!r.ok||!result)throw Error(result?.error||result?.message||'Apacta-forbindelsen svarede med HTTP '+r.status+'. Kontrollér Edge Function og listen af secrets.');
+    return result;
+  }catch(e){if(e.name==='AbortError')throw Error('Apacta-søgningen tog for lang tid. Prøv igen eller indsæt link til sagen.');if(e instanceof TypeError)throw Error('Kunne ikke kontakte Edge Function apacta. Kontrollér netforbindelse, deployment og CORS.');throw e;}
+  finally{clearTimeout(timer);}
 }
 async function refreshApacta(){
   if(!admin()||apLoading)return;
@@ -1451,10 +1460,12 @@ function apRender(site){
   for(const p of apSearchResults){
     const row=create('div',undefined,'item');row.append(create('strong',(p.number?'Sag '+p.number+' · ':'')+p.name));
     if(p.address)row.append(create('div',p.address,'muted'));
+    if(!p.number)row.append(create('div','Apacta returnerede ikke sagsnummeret. Du kan skrive det, når du tilknytter sagen.','muted'));
+    if(p.erpRef)row.append(create('div','ERP-reference: '+p.erpRef,'muted'));
     const b=create('button','Tilknyt denne sag','secondary');b.type='button';b.disabled=apBusy;
     b.onclick=()=>apSave(site,p);row.append(b);results.append(row);
   }
-  $('apPage').textContent=apSearchResults.length||apMore?'Søgeside '+apSearchPage+(apMore?' · flere sider':''):'';
+  $('apPage').textContent=apSearchResults.length||apMore?'Senest søgte side: '+apSearchPage+(apMore?' · flere sider':''):'';
   const basket=$('apBasket');basket.replaceChildren();
   $('apCount').textContent=apBasket.size+' behandlinger valgt';
   if(!apBasket.size)basket.append(create('p','Vælg en plads og datoer ovenfor, og tryk Tilføj til Apacta. Gentag for flere pladser.','muted'));
@@ -1492,13 +1503,50 @@ async function apRun(fn){
   try{await fn(current);}catch(e){if(current())apMessage(fail(e),true);}
   finally{if(current()){apBusy=false;renderBilling();}}
 }
+// Accept an Apacta project UUID or extract it locally from an Apacta link.
+// Never send a complete URL, its query, or any secret to the server.
+const apUuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+function apLinkId(value){
+  if(apUuid.test(value))return value;
+  if(!/^https?:/i.test(value))return '';
+  let u;try{u=new URL(value);}catch{throw Error('Linket er ikke gyldigt.');}
+  if(u.protocol!=='https:'||u.hostname!=='app.apacta.com'||u.username||u.password||u.port)throw Error('Brug et link fra app.apacta.com til den konkrete sag.');
+  const segments=(u.pathname+'/'+u.hash.split('?')[0]).split('/').filter(Boolean);
+  for(let i=0;i<segments.length;i++){
+    if(!/^(projects?|sager|sag)$/i.test(segments[i]))continue;
+    const ids=segments.slice(i+1,i+5).filter(x=>apUuid.test(x));if(ids.length===1)return ids[0];
+  }
+  throw Error('Linket indeholder ikke et genkendeligt sags-ID. Søg på sagens navn i stedet.');
+}
+const apNorm=x=>String(x??'').normalize('NFKC').trim().toLocaleLowerCase('da');
 async function apSearch(page=1){
   const sid=billingPlace,query=page===1?$('apSearch').value.trim():apSearchTerm;
   await apRun(async current=>{
-    apMessage('Henter sager fra Apacta…');
-    const data=await apCall('search',{query,page});if(!current()||sid!==billingPlace)return;
-    apSearchTerm=query;apSearchPage=data.page;apMore=!!data.more;apSearchResults=data.projects||[];
-    apMessage((apSearchResults.length?apSearchResults.length+' match på denne side.':'Ingen match på denne side.')+(apMore?' Brug Søg videre for næste side.':'')+(data.uploadEnabled?'':' Upload er endnu ikke aktiveret.'));
+    const stillCurrent=()=>current()&&sid===billingPlace;
+    if(page===1){apSearchResults=[];apMore=false;apSearchPage=0;}
+    const directId=apLinkId(query);
+    if(directId){
+      apMessage('Kontrollerer den konkrete sag i Apacta…');
+      const data=await apCall('lookup',{project_id:directId});if(!stillCurrent())return;
+      apSearchResults=[data.project];apMore=false;apSearchPage=1;apSearchTerm='';
+      apMessage('Sagen er fundet. Kontrollér navn og sagsnummer og tryk Tilknyt denne sag.');return;
+    }
+    const start=Date.now(),matches=new Map(apSearchResults.map(p=>[p.id,p]));
+    let scanned=0,numbered=0,last=page-1;
+    const term=apNorm(query),numberQuery=/^[a-z0-9 ._/-]+$/i.test(query)&&/\d/.test(query);
+    for(let i=page;i<page+15;i++){
+      if(!stillCurrent())return;
+      apMessage('Søger i Apacta · side '+i+'…');
+      const data=await apCall('search',{query,page:i});if(!stillCurrent())return;
+      if(data.page!==i||!Array.isArray(data.projects))throw Error('Søgesvaret var uventet. Kontrollér at den nye Edge Function er installeret.');
+      last=i;scanned+=Number(data.scanned)||0;numbered+=Number(data.withNumber)||0;
+      for(const p of data.projects)matches.set(p.id,p);
+      apSearchPage=i;apSearchTerm=query;apMore=!!data.more;apSearchResults=[...matches.values()].sort((a,b)=>Number(apNorm(b.number)===term)-Number(apNorm(a.number)===term)||String(a.name).localeCompare(String(b.name),'da'));
+      if(!apMore||!query||(!numberQuery&&data.projects.length)||data.projects.some(p=>apNorm(p.number)===term)||Date.now()-start>35000)break;
+    }
+    const count=apSearchResults.length;
+    const hint=count?'Vælg den rigtige sag nedenfor.':(scanned&&!numbered?'Apacta returnerede ingen sagsnumre på de gennemgåede sider. Søg på sagens navn eller brug sagens link.':'Ingen match. Kontrollér sagsnummer, eller søg på sagens navn.');
+    apMessage((count?count+' sag(er) fundet. ':'')+hint+(apMore?' Der er stadig flere sider. Tryk Søg flere sager.':'')+' (Gennemgået side '+page+'–'+last+'; '+scanned+' sager.)');
   });
 }
 async function apSave(site,p){
