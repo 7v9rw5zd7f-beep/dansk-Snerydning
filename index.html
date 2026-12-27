@@ -39,4 +39,22 @@ db.auth.onAuthStateChange((event) => {
   }
 });
 enter().catch(e=>$('loginMsg').textContent=e.message);
+  document.getElementById('counts').addEventListener('click', (e) => {
+  const felter = [...document.getElementById('counts').children];
+  const index = felter.findIndex(felt => felt.contains(e.target));
+  const sider = ['employees', 'vehicles', 'routes', 'places'];
+  if (index >= 0 && sider[index]) page(sider[index]);
+});
+
+const klikStyle = document.createElement('style');
+klikStyle.textContent = `
+#counts > * {
+  cursor: pointer;
+  transition: background 0.2s;
+}
+#counts > *:hover {
+  background: #d3e4f5;
+}
+`;
+document.head.appendChild(klikStyle);
 </script></html>
