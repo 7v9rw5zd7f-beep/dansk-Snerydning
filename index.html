@@ -2,88 +2,89 @@
 <html lang="da">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#071b35">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10294b">
 <title>Dansk-Snerydning ApS</title>
 <style>
-:root{--navy:#071b35;--navy2:#102d50;--blue:#2684ff;--bg:#edf2f7;--card:#fff;--text:#172538;--muted:#6b7b90;--green:#159b68;--orange:#e99a24;--red:#d94b4b}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
-header{background:linear-gradient(135deg,#06162c,#12365d);color:white;padding:22px 18px 18px;position:sticky;top:0;z-index:2;box-shadow:0 3px 14px #06162c22}
-.brand{font-weight:800;letter-spacing:.2px;font-size:19px}.sub{color:#b9c9dc;font-size:12px;margin-top:3px}
-main{max-width:760px;margin:auto;padding:16px 14px 90px}.tabs{display:flex;gap:8px;overflow:auto;padding:12px 0 2px}
-button{border:0;border-radius:12px;padding:11px 14px;background:var(--navy2);color:white;font-weight:650;font-size:14px;cursor:pointer}
-button.secondary{background:#e5edf6;color:#173451}button.primary{background:var(--blue);color:white}button.danger{background:#fff0f0;color:#b33}
-.tab{white-space:nowrap}.tab.active{background:var(--blue);color:white}
-h1{font-size:23px;margin:10px 0 4px}h2{font-size:17px;margin:0 0 12px}.muted{color:var(--muted);font-size:13px}
-.card{background:var(--card);border-radius:16px;padding:16px;margin:12px 0;box-shadow:0 3px 14px #102d5010;border:1px solid #e3eaf1}
-.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.stack{display:grid;gap:10px}
-.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.stat{background:#f4f7fb;padding:13px;border-radius:12px}.stat b{font-size:22px;display:block}
-label{display:block;font-size:13px;font-weight:650;margin:10px 0 5px}
-input,select{width:100%;padding:12px;border:1px solid #cfdae6;border-radius:10px;background:white;font:inherit;color:var(--text)}
-.formgrid{display:grid;grid-template-columns:1fr;gap:2px}.item{padding:12px 0;border-bottom:1px solid #edf1f5}.item:last-child{border:0}
-.pill{display:inline-block;border-radius:99px;padding:4px 9px;font-size:11px;font-weight:750;background:#e8eef5;color:#42566e}
-.pill.green{background:#e2f5ed;color:#08734b}.pill.orange{background:#fff1d9;color:#9b5b00}.pill.red{background:#ffe5e5;color:#a52e2e}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.hide{display:none!important}
-.notice{background:#eaf3ff;border:1px solid #cfe2ff;color:#174778;border-radius:12px;padding:12px;font-size:13px}
-footer{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #dfe7ef;padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:flex;justify-content:center;z-index:3}
-footer span{font-size:11px;color:#6b7b90}
-@media(min-width:650px){main{padding:22px}.stats{grid-template-columns:repeat(4,1fr)}.formgrid{grid-template-columns:1fr 1fr}.formgrid .full{grid-column:1/-1}}
+:root{--navy:#10294b;--blue:#1d6fd6;--pale:#eef3f8;--ink:#172538;--muted:#6d7b8d;--line:#dce4ed;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:#f4f7fb;color:var(--ink);font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:linear-gradient(115deg,#10294b,#1d4777);color:white;padding:22px max(18px,calc((100vw - 1200px)/2));}
+.brand{font-size:21px;font-weight:800;letter-spacing:.2px}.sub{color:#c6d6e8;font-size:12px;margin-top:3px}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}nav button{border:1px solid #ffffff35;background:#ffffff12;color:white;padding:9px 14px;border-radius:9px;font-weight:650;cursor:pointer}nav button.active{background:white;color:var(--navy)}
+main{max-width:1200px;margin:24px auto;padding:0 18px}.heading{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:18px}h1{font-size:25px;margin:0 0 4px}.muted{color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-bottom:16px}.panel,.stat{background:white;border:1px solid var(--line);border-radius:14px;padding:17px;box-shadow:0 3px 14px #19314d08}.stat small{color:var(--muted)}.stat strong{display:block;font-size:27px;margin-top:5px}
+.layout{display:grid;grid-template-columns:1.55fr 1fr;gap:15px}.map{min-height:360px;position:relative;overflow:hidden;background:linear-gradient(135deg,#dce8df,#edf1e8 45%,#dce7ed);border-radius:12px;border:1px solid #d5e0dc}
+.map:before,.map:after{content:"";position:absolute;background:#fff;opacity:.85;transform:rotate(-17deg);height:18px;width:130%;left:-10%;top:42%}.map:after{transform:rotate(31deg);top:64%;height:13px}
+.pin{position:absolute;z-index:2;background:var(--navy);color:white;border:3px solid white;border-radius:20px;padding:5px 8px;font-size:12px;box-shadow:0 2px 8px #0003}.p1{left:25%;top:25%}.p2{left:57%;top:48%}.p3{left:72%;top:22%}.p4{left:39%;top:72%}
+.mapnote{position:absolute;z-index:3;left:12px;bottom:12px;background:#ffffffeb;padding:8px 11px;border-radius:8px;font-size:12px}
+.row{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}.row:last-child{border:0}.pill{font-size:11px;border-radius:20px;padding:4px 8px;background:#e8eef5;color:#29415e}.green{background:#e2f5e9;color:#176b39}.orange{background:#fff0d9;color:#8a5200}
+button.primary,.action{border:0;background:var(--blue);color:white;padding:10px 14px;border-radius:9px;font-weight:700;cursor:pointer}button.secondary{border:1px solid var(--line);background:white;padding:9px 12px;border-radius:9px;cursor:pointer;color:var(--ink)}
+input,select{border:1px solid var(--line);padding:10px;border-radius:8px;width:100%;font:inherit;background:white}.formrow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:11px 8px;border-bottom:1px solid var(--line);font-size:13px}th{color:var(--muted);font-weight:650}
+.view{display:none}.view.active{display:block}.notice{background:#fff8e7;border:1px solid #f1dfb5;border-radius:10px;padding:12px 14px;color:#6b501b;font-size:13px;margin-top:15px}
+@media(max-width:800px){.grid{grid-template-columns:repeat(2,1fr)}.layout{grid-template-columns:1fr}.map{min-height:300px}main{margin:16px auto}}
+@media(max-width:480px){.grid{gap:8px}.stat{padding:12px}.stat strong{font-size:22px}.formrow{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<header><div class="brand">❄ Dansk-Snerydning ApS</div><div class="sub">Administrationsdemo · Mobilvenlig prototype</div>
-<div class="tabs" id="tabs">
-<button class="tab active" data-page="home">Overblik</button><button class="tab" data-page="employees">Medarbejdere</button><button class="tab" data-page="vehicles">Køretøjer</button><button class="tab" data-page="routes">Ruter</button>
-</div></header>
+<header>
+ <div class="brand">Dansk-Snerydning ApS</div><div class="sub">Driftsplatform · administrationsdemo</div>
+ <nav>
+  <button class="active" data-view="overblik">Overblik</button>
+  <button data-view="medarbejdere">Medarbejdere</button>
+  <button data-view="koeretoejer">Køretøjer</button>
+  <button data-view="ruter">Ruter</button>
+ </nav>
+</header>
 <main>
-<section id="home">
-<h1>Velkommen</h1><p class="muted">Chefens kontrolpanel</p>
-<div class="stats"><div class="stat"><span class="muted">Medarbejdere</span><b id="employeeCount">0</b></div><div class="stat"><span class="muted">Køretøjer</span><b id="vehicleCount">0</b></div><div class="stat"><span class="muted">Ruter</span><b>7</b></div><div class="stat"><span class="muted">Aktive ture</span><b>0</b></div></div>
-<div class="card"><h2>Hurtig adgang</h2><div class="actions"><button class="primary" onclick="show('employees')">+ Opret medarbejder</button><button class="secondary" onclick="show('vehicles')">+ Opret køretøj</button></div></div>
-<div class="notice">Dette er en klikbar demo. Oplysninger gemmes kun lokalt i denne browser på denne enhed. Der er endnu ikke fælles database, rigtig login eller GPS.</div>
+<section id="overblik" class="view active">
+ <div class="heading"><div><h1>Driftsoversigt</h1><div class="muted">Livekort og status for vintertjenesten</div></div><span class="pill">Demo – ikke live GPS</span></div>
+ <div class="grid">
+  <div class="stat"><small>Medarbejdere</small><strong id="mcount">0</strong></div>
+  <div class="stat"><small>Køretøjer</small><strong id="kcount">0</strong></div>
+  <div class="stat"><small>Ruter</small><strong>7</strong></div>
+  <div class="stat"><small>Aktive ture</small><strong>0</strong></div>
+ </div>
+ <div class="layout">
+  <div class="panel"><div class="row"><strong>Medarbejderkort</strong><span class="pill">Eksempelvisning</span></div>
+   <div class="map"><span class="pin p1">🚜 R1</span><span class="pin p2">🚜 R3</span><span class="pin p3">🚗 R5</span><span class="pin p4">🚜 R7</span><div class="mapnote">Kortvisning er en visuel demo – ingen positionsdata modtages.</div></div>
+  </div>
+  <div class="panel"><strong>Driftsstatus</strong>
+   <div class="row"><span>Ingen aktive ture</span><span class="pill">Afventer</span></div>
+   <div class="row"><span>Seneste registrering</span><span class="muted">Ingen endnu</span></div>
+   <div class="row"><span>Ruteplan</span><span class="pill green">7 ruter oprettet</span></div>
+   <div class="notice">Denne version er kun en frontend-demo. Login, fælles database, rigtig kort/GPS og automatisk registrering skal tilsluttes særskilt.</div>
+  </div>
+ </div>
 </section>
-<section id="employees" class="hide">
-<div class="row"><div><h1>Medarbejdere</h1><p class="muted">Opret og administrer medarbejdere</p></div><button class="primary" onclick="toggleForm('employeeForm')">+ Opret</button></div>
-<div id="employeeForm" class="card hide"><h2>Ny medarbejder</h2><div class="formgrid">
-<div><label>Navn</label><input id="eName" placeholder="Medarbejderens navn"></div>
-<div><label>Brugernavn</label><input id="eUser" placeholder="Login-navn"></div>
-<div><label>Adgangskode (demo)</label><input id="ePass" type="password" placeholder="Opret adgangskode"></div>
-<div><label>Rolle</label><select id="eRole"><option>Medarbejder</option><option>Administrator</option></select></div>
-<div><label>Køretøjstype</label><select id="eType"><option>Sti-maskine</option><option>Kun sneskraber</option><option>Traktor med plov</option><option>Traktor med plov og salter</option><option>Saltbil</option></select></div>
-<div><label>Tildelt rute</label><select id="eRoute"><option>Horsens/midt Gedved</option><option>Horsens syd</option><option>Hedensted/Hornsyld</option><option>Horsens vest/Lund</option><option>Vejle tur</option><option>Horsens/midt Gedved – Sti-maskine</option><option>Hedensted/Vejle – Sti-maskine</option></select></div>
-<div class="full"><label>Konkret køretøj</label><select id="eVehicle"><option value="">Ikke valgt</option></select></div>
-</div><div class="actions"><button class="primary" onclick="addEmployee()">Gem medarbejder</button><button class="secondary" onclick="toggleForm('employeeForm')">Annuller</button></div></div>
-<div class="card"><h2>Medarbejderliste</h2><div id="employeeList" class="muted">Ingen medarbejdere oprettet endnu.</div></div>
+<section id="medarbejdere" class="view">
+ <div class="heading"><div><h1>Medarbejdere</h1><div class="muted">Opret og administrer medarbejdere – lokalt i denne demo</div></div><button class="primary" onclick="showForm('employeeForm')">+ Opret medarbejder</button></div>
+ <div class="panel"><div id="employeeForm" style="display:none"><strong>Ny medarbejder</strong><div class="formrow"><input id="ename" placeholder="Navn"><input id="euser" placeholder="Brugernavn"></div><div class="formrow"><select id="erole"><option>Medarbejder</option><option>Administrator</option></select><select id="eroute"><option>Rute 1</option><option>Rute 2</option><option>Rute 3</option><option>Rute 4</option><option>Rute 5</option><option>Rute 6</option><option>Rute 7</option></select></div><button class="primary" onclick="addEmployee()">Gem medarbejder</button> <button class="secondary" onclick="hideForm('employeeForm')">Annuller</button><hr style="border:0;border-top:1px solid var(--line);margin:16px 0"></div><div id="employees"><p class="muted">Ingen medarbejdere oprettet endnu.</p></div></div>
 </section>
-<section id="vehicles" class="hide">
-<div class="row"><div><h1>Køretøjer</h1><p class="muted">Opret maskiner og biler</p></div><button class="primary" onclick="toggleForm('vehicleForm')">+ Opret</button></div>
-<div id="vehicleForm" class="card hide"><h2>Nyt køretøj</h2><label>Navn/model</label><input id="vName" placeholder="F.eks. John Deere 6195R"><label>Intern betegnelse</label><input id="vTag" placeholder="F.eks. Traktor 1"><label>Køretøjstype</label><select id="vType"><option>Traktor</option><option>Sti-maskine</option><option>Saltbil</option><option>Personbil</option></select><div class="actions"><button class="primary" onclick="addVehicle()">Gem køretøj</button><button class="secondary" onclick="toggleForm('vehicleForm')">Annuller</button></div></div>
-<div class="card"><h2>Køretøjsliste</h2><div id="vehicleList" class="muted">Ingen køretøjer oprettet endnu.</div></div>
+<section id="koeretoejer" class="view">
+ <div class="heading"><div><h1>Køretøjer</h1><div class="muted">Registrer maskiner og køretøjstyper</div></div><button class="primary" onclick="showForm('vehicleForm')">+ Opret køretøj</button></div>
+ <div class="panel"><div id="vehicleForm" style="display:none"><strong>Nyt køretøj</strong><div class="formrow"><input id="vname" placeholder="Navn/model, fx John Deere 6195R"><select id="vtype"><option>Sti-maskine</option><option>Kun sneskraber</option><option>Traktor med plov</option><option>Traktor med plov og salter</option><option>Saltbil</option></select></div><button class="primary" onclick="addVehicle()">Gem køretøj</button> <button class="secondary" onclick="hideForm('vehicleForm')">Annuller</button><hr style="border:0;border-top:1px solid var(--line);margin:16px 0"></div><div id="vehicles"><p class="muted">Ingen køretøjer oprettet endnu.</p></div></div>
 </section>
-<section id="routes" class="hide">
-<h1>Ruter</h1><p class="muted">De syv grundruter</p><div id="routeList"></div>
-<div class="notice">Ruterne vises her som grundstruktur. Permanent redigering, midlertidig tildeling og kortplacering bygges i næste trin.</div>
+<section id="ruter" class="view">
+ <div class="heading"><div><h1>Ruter</h1><div class="muted">De syv grundruter</div></div><span class="pill">7 ruter</span></div>
+ <div class="panel"><table><thead><tr><th>Rute</th><th>Område</th><th>Type</th><th>Status</th></tr></thead><tbody>
+ <tr><td>Rute 1</td><td>Horsens / Gedved</td><td>Vej</td><td><span class="pill">Klar til data</span></td></tr>
+ <tr><td>Rute 2</td><td>Horsens syd</td><td>Vej</td><td><span class="pill">Klar til data</span></td></tr>
+ <tr><td>Rute 3</td><td>Hedensted / Hornsyld</td><td>Vej</td><td><span class="pill">Klar til data</span></td></tr>
+ <tr><td>Rute 4</td><td>Horsens vest / Lund</td><td>Vej</td><td><span class="pill">Klar til data</span></td></tr>
+ <tr><td>Rute 5</td><td>Vejle</td><td>Vej</td><td><span class="pill">Klar til data</span></td></tr>
+ <tr><td>Rute 6</td><td>Horsens / Gedved</td><td>Sti-maskine</td><td><span class="pill">Klar til data</span></td></tr>
+ <tr><td>Rute 7</td><td>Hedensted / Vejle</td><td>Sti-maskine</td><td><span class="pill">Klar til data</span></td></tr>
+ </tbody></table><div class="notice">De fulde stedlister fra papirruterne skal importeres og kontrolleres i næste trin. Denne tabel indeholder kun ruteoversigten.</div></div>
 </section>
 </main>
-<footer><span>Dansk-Snerydning ApS · Prototype – ikke til drift</span></footer>
 <script>
-const routeNames=["Horsens/midt Gedved","Horsens syd","Hedensted/Hornsyld","Horsens vest/Lund","Vejle tur","Horsens/midt Gedved – Sti-maskine","Hedensted/Vejle – Sti-maskine"];
-let employees=JSON.parse(localStorage.getItem('dsEmployees')||'[]'), vehicles=JSON.parse(localStorage.getItem('dsVehicles')||'[]');
-function persist(){localStorage.setItem('dsEmployees',JSON.stringify(employees));localStorage.setItem('dsVehicles',JSON.stringify(vehicles));render()}
-function show(id){document.querySelectorAll('main section').forEach(s=>s.classList.add('hide'));document.getElementById(id).classList.remove('hide');document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.page===id));}
-document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>show(b.dataset.page)));
-document.addEventListener('DOMContentLoaded',()=>{ render(); });
-function toggleForm(id){document.getElementById(id).classList.toggle('hide')}
-function addEmployee(){let name=document.getElementById('eName').value.trim(),user=document.getElementById('eUser').value.trim();if(!name||!user){alert('Udfyld navn og brugernavn.');return}employees.push({name,user,role:document.getElementById('eRole').value,type:document.getElementById('eType').value,route:document.getElementById('eRoute').value,vehicle:document.getElementById('eVehicle').value,active:true});document.getElementById('eName').value=document.getElementById('eUser').value=document.getElementById('ePass').value='';toggleForm('employeeForm');persist()}
-function addVehicle(){let name=document.getElementById('vName').value.trim(),tag=document.getElementById('vTag').value.trim();if(!name||!tag){alert('Udfyld navn/model og intern betegnelse.');return}vehicles.push({name,tag,type:document.getElementById('vType').value});document.getElementById('vName').value=document.getElementById('vTag').value='';toggleForm('vehicleForm');persist()}
-function removeEmployee(i){if(confirm('Deaktivere medarbejderen i denne demo?')){employees[i].active=false;persist()}}
-function render(){document.getElementById('employeeCount').textContent=employees.filter(e=>e.active).length;document.getElementById('vehicleCount').textContent=vehicles.length;
-document.getElementById('employeeList').innerHTML=employees.length?employees.map((e,i)=>`<div class="item"><div class="row"><b>${esc(e.name)}</b><span class="pill ${e.active?'green':'red'}">${e.active?'Aktiv':'Deaktiveret'}</span></div><div class="muted">${esc(e.user)} · ${esc(e.role)}<br>${esc(e.type)} · ${esc(e.route)}<br>Køretøj: ${esc(e.vehicle||'Ikke valgt')}</div><div class="actions"><button class="secondary" onclick="removeEmployee(${i})">Deaktiver</button></div></div>`).join(''):'Ingen medarbejdere oprettet endnu.';
-document.getElementById('vehicleList').innerHTML=vehicles.length?vehicles.map(v=>`<div class="item"><b>${esc(v.name)}</b><div class="muted">${esc(v.tag)} · ${esc(v.type)}</div></div>`).join(''):'Ingen køretøjer oprettet endnu.';
-document.getElementById('eVehicle').innerHTML='<option value="">Ikke valgt</option>'+vehicles.map(v=>`<option>${esc(v.tag+' – '+v.name)}</option>`).join('');
-document.getElementById('routeList').innerHTML=routeNames.map((r,i)=>`<div class="card"><div class="row"><b>Rute ${i+1}</b><span class="pill">${i+1===1?'Blå':i+1===2?'Grøn':i+1===3?'Orange':i+1===4?'Lilla':i+1===5?'Rød':'Rute'}</span></div><div>${esc(r)}</div></div>`).join('');
-}
-function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-render();
+const employees=[],vehicles=[];
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById(b.dataset.view).classList.add('active')}));
+function showForm(id){document.getElementById(id).style.display='block'}function hideForm(id){document.getElementById(id).style.display='none'}
+function addEmployee(){let n=document.getElementById('ename').value.trim(),u=document.getElementById('euser').value.trim();if(!n||!u){alert('Udfyld navn og brugernavn.');return}employees.push({n,u,r:document.getElementById('erole').value,route:document.getElementById('eroute').value});render();['ename','euser'].forEach(x=>document.getElementById(x).value='');hideForm('employeeForm')}
+function addVehicle(){let n=document.getElementById('vname').value.trim();if(!n){alert('Skriv køretøjets navn/model.');return}vehicles.push({n,t:document.getElementById('vtype').value});render();document.getElementById('vname').value='';hideForm('vehicleForm')}
+function render(){document.getElementById('mcount').textContent=employees.length;document.getElementById('kcount').textContent=vehicles.length;document.getElementById('employees').innerHTML=employees.length?employees.map(e=>`<div class="row"><span><strong>${esc(e.n)}</strong><br><span class="muted">${esc(e.u)} · ${esc(e.r)} · ${esc(e.route)}</span></span><span class="pill">Oprettet lokalt</span></div>`).join(''):'<p class="muted">Ingen medarbejdere oprettet endnu.</p>';document.getElementById('vehicles').innerHTML=vehicles.length?vehicles.map(v=>`<div class="row"><span><strong>${esc(v.n)}</strong><br><span class="muted">${esc(v.t)}</span></span><span class="pill">Oprettet lokalt</span></div>`).join(''):'<p class="muted">Ingen køretøjer oprettet endnu.</p>'}
+function esc(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 </script>
 </body></html>
