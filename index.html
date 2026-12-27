@@ -56,10 +56,13 @@ button.tile:hover{background:#d3e4f5}button.tile:focus-visible,button:focus-visi
 
 .live-card{margin-top:0}.live-overview-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:12px}.live-overview-head h1{margin:0}.live-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0}.live-stat{border:1px solid #d5e0ec;background:#f3f7fb;padding:12px;border-radius:10px;display:flex;flex-direction:column;gap:3px;min-width:0}.live-stat strong{font-size:29px;font-weight:750;color:#18324e;line-height:1.1}.live-stat span{font-size:12px;color:#425973;font-weight:600}.live-map-toolbar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0}.live-map-toolbar button{margin:0}.live-map-toolbar strong{overflow-wrap:anywhere}.live-map-toolbar button[aria-pressed=true]{background:#205da8;color:white}.fleet-admin-content h3{margin:18px 0 8px}.live-driver-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,238px),1fr));gap:9px}.live-driver{background:#f8fafc;color:#14263d;border:1px solid #d2deea;border-left:5px solid #205da8;text-align:left;width:100%;margin:0;padding:13px;border-radius:10px;min-width:0;white-space:normal;overflow-wrap:anywhere}.live-driver:hover,.live-route-filter:hover{background:#e8f1fc}.live-driver[aria-pressed=true],.live-route-filter[aria-pressed=true]{background:#e2eefc;outline:2px solid #205da8;outline-offset:-2px}.live-driver-head{display:flex;align-items:center;gap:8px}.live-driver-head strong{flex:1;font-size:16px}.live-vehicle{font-size:19px;border-radius:6px;display:flex;align-items:center;justify-content:center;width:34px;height:29px;flex-shrink:0}.live-pct{font-size:15px;font-weight:750;color:#205da8;white-space:nowrap}.live-route-label,.live-progress-label{font-size:13px;color:#53677d;margin-top:8px}.live-driver .work-progress{margin-top:10px;margin-bottom:5px}.live-signal{display:flex;gap:6px;align-items:center;margin-top:8px;font-size:12px;font-weight:650;color:#56677d}.live-signal i{width:8px;height:8px;border-radius:50%;background:#738398;flex-shrink:0}.live-signal.good{color:#17643e}.live-signal.good i{background:#23a266}.live-signal.warn{color:#97620c}.live-signal.warn i{background:#d89b2a}.live-route-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,226px),1fr));gap:6px}.live-route-filter{display:flex;align-items:center;gap:8px;text-align:left;background:white;border:1px solid #d6e0ea;color:#14263d;margin:0;padding:10px;border-radius:8px;white-space:normal;flex-wrap:wrap}.live-route-filter strong{font-size:13px;flex:1;min-width:65px}.live-route-filter small{font-size:11px;color:#526984}.live-swatch{display:block;width:12px;height:12px;border-radius:3px;flex-shrink:0}.live-admin-map{height:clamp(380px,58vh,650px)}.overview-management{border-top:1px solid #d6e0ea;margin-top:22px;padding-top:16px}
 @media(max-width:600px){.live-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.live-stat{padding:10px}.live-stat strong{font-size:25px}.live-admin-map{height:400px}.live-driver-grid{grid-template-columns:1fr}.live-route-filter{gap:7px}}
+
+.billing-layout{display:grid;grid-template-columns:minmax(0,0.82fr) minmax(0,1.18fr);gap:18px;margin-top:16px;align-items:start}.billing-side{min-width:0}.billing-side h3{margin:0 0 8px}.billing-list{max-height:680px;overflow:auto;display:flex;flex-direction:column;gap:6px;padding:2px}.billing-place{display:block;width:100%;margin:0;padding:12px;text-align:left;background:#fff;border:1px solid #d5e0ec;color:#14263d;border-radius:9px;white-space:normal;overflow-wrap:anywhere}.billing-place:hover,.billing-place[aria-pressed=true]{background:#e7f0fb;border-color:#205da8}.billing-place[aria-pressed=true]{outline:2px solid #205da8;outline-offset:-2px}.billing-place-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}.billing-place .muted,.billing-last{font-size:13px;margin-top:4px}.billing-days-badge{font-size:12px;white-space:nowrap;background:#e1ebf7;color:#23436a;border-radius:12px;padding:3px 8px}.billing-last{color:#405a74}.billing-detail{background:#f8fafc;border:1px solid #d5e0ec;padding:16px;border-radius:12px;min-width:0}.billing-detail h2{margin-bottom:4px;overflow-wrap:anywhere}.billing-detail h3{margin:16px 0 8px}.billing-date-filter{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}.billing-date-filter input{background:#fff;min-width:0}.billing-actions{display:flex;flex-wrap:wrap;gap:6px;margin:9px 0}.billing-actions button{margin:0}.billing-date-row{display:flex;align-items:center;gap:10px;padding:11px 9px;border-bottom:1px solid #dce5ed;cursor:pointer;background:#fff}.billing-date-row:first-child{border-top:1px solid #dce5ed}.billing-date-row:has(input:checked){background:#e5effb}.billing-date-row input{width:21px;height:21px;flex-shrink:0;margin:0;accent-color:#205da8}.billing-date-info{display:flex;align-items:center;justify-content:space-between;gap:8px;flex:1;flex-wrap:wrap}.billing-date-info strong{font-size:15px}.billing-work-label{font-size:14px;color:#17643e;font-weight:650}.billing-days{max-height:480px;overflow:auto}.billing-box{background:#e6eef7;border:1px solid #d0ddec;border-radius:10px;padding:12px;margin:14px 0 0}.billing-box p{margin:8px 0}.billing-box strong{display:block}.billing-box .billing-actions{margin-bottom:0}.billing-note{font-size:13px;color:#53677d;margin:8px 0}.billing-prompt{border:1px dashed #b5c8dc;border-radius:10px;padding:20px;background:#f8fafc;color:#425973}.billing-place:disabled{opacity:.68}
+@media(max-width:720px){.billing-layout{grid-template-columns:1fr}.billing-list{max-height:300px}.billing-detail{padding:12px}.billing-days{max-height:390px}.billing-date-info{align-items:flex-start;flex-direction:column;gap:3px}}
 </style><header><b>❄ Dansk-Snerydning ApS</b><div>Vintertjeneste · Driftsplatform</div></header><main>
 <section id="login" class="login"><h1>Log ind</h1><form id="loginForm" method="post" onsubmit="return false"><fieldset id="loginFields" disabled style="border:0;padding:0;margin:0;min-width:0"><label>Brugernavn<input id="loginUsername" autocomplete="username" required></label><label>Adgangskode<input id="loginPassword" type="password" autocomplete="current-password" required></label><button type="submit">Log ind</button></fieldset></form><p id="loginMsg" class="error" role="alert">Indlæser login…</p></section>
 <section id="recovery" class="login" hidden><h1>Vælg ny adgangskode</h1><form id="recoveryForm" method="post" onsubmit="return false"><label>Ny adgangskode<input id="newPassword" type="password" autocomplete="new-password" minlength="12" required></label><label>Gentag adgangskode<input id="repeatPassword" type="password" autocomplete="new-password" minlength="12" required></label><button type="submit">Gem adgangskode</button><button type="button" class="secondary" id="cancelRecovery">Annuller</button></form><p id="recoveryMsg" class="error" role="alert"></p></section>
-<div id="app" hidden><section><b id="who"></b><button id="logout">Log ud</button><div class="push-settings"><button type="button" class="secondary" id="pushEnable">Aktivér telefonbeskeder</button><button type="button" class="secondary" id="pushDisable" hidden>Slå beskeder fra</button><p class="muted" id="pushStatus" role="status"></p></div><nav id="nav" hidden><button data-page="overview">Overblik</button><button data-page="employees">Medarbejdere</button><button data-page="vehicles">Køretøjer</button><button data-page="routes">Ruter</button><button data-page="places">Steder</button><button data-page="mapPage">Kort</button><button data-page="assignments">Tildel ruter</button><button data-page="worker">Mine ruter</button><button data-page="livePage">Live-kort</button><button data-page="historyPage">Kørte ruter</button></nav><nav id="workerNav" hidden><button data-page="worker">Mine ruter</button><button data-page="livePage">Live-kort</button></nav><p id="msg" class="error" role="alert"></p></section>
+<div id="app" hidden><section><b id="who"></b><button id="logout">Log ud</button><div class="push-settings"><button type="button" class="secondary" id="pushEnable">Aktivér telefonbeskeder</button><button type="button" class="secondary" id="pushDisable" hidden>Slå beskeder fra</button><p class="muted" id="pushStatus" role="status"></p></div><nav id="nav" hidden><button data-page="overview">Overblik</button><button data-page="employees">Medarbejdere</button><button data-page="vehicles">Køretøjer</button><button data-page="routes">Ruter</button><button data-page="places">Steder</button><button data-page="mapPage">Kort</button><button data-page="assignments">Tildel ruter</button><button data-page="worker">Mine ruter</button><button data-page="livePage">Live-kort</button><button data-page="historyPage">Kørte ruter</button><button data-page="billingPage">Fakturering</button></nav><nav id="workerNav" hidden><button data-page="worker">Mine ruter</button><button data-page="livePage">Live-kort</button></nav><p id="msg" class="error" role="alert"></p></section>
 <section class="page" id="worker" hidden><div class="split"><h2>Mine ruter</h2><button id="refreshWorker" type="button" class="secondary">Opdater</button></div><p id="workerMsg" role="status"></p><div id="workerList"></div></section>
 <section class="page" id="assignments" hidden>
 <h2>Tildel ruter</h2>
@@ -148,7 +151,24 @@ button.tile:hover{background:#d3e4f5}button.tile:focus-visible,button:focus-visi
 </section>
 <section class="page" id="livePage" hidden><div class="split"><h2>Live-kort</h2><button class="secondary" id="liveFit">Tilpas kortet</button></div><label class="gps-check" id="followGPSLabel"><input id="followGPS" type="checkbox" checked> Følg min telefon på kortet</label><div class="fleet-admin-content" id="fleetAdmin" hidden><div class="live-stats" id="fleetStats"></div><div class="live-map-toolbar"><strong id="fleetFilter">Alle ruter og pladser</strong><button type="button" class="secondary" id="fleetAll" aria-pressed="true">Vis alle ruter</button></div></div><div id="fleetMap" class="live-map" aria-label="Live-kort"></div><p id="fleetStatus" class="muted" role="status"></p><div class="fleet-admin-content" id="fleetHead" hidden><h3>Medarbejdere på tur</h3></div><div id="fleetList" class="live-driver-grid"></div><div class="fleet-admin-content" id="fleetRoutePanel" hidden><h3>Faste ruter og rutefarver</h3><div id="fleetRoutes" class="live-route-grid"></div></div><p class="muted">Positioner er seneste modtagne GPS-måling. Pladser vises med deres oprindelige rutefarver.</p></section>
 <section class="page" id="historyPage" hidden><div class="split"><h2>Kørte ruter</h2><button type="button" class="secondary" id="refreshHistory">Opdater</button></div><div class="history-filter"><label>Filtrér efter dato (afsluttet)<input type="date" id="historyDate"></label><label>Medarbejder<select id="historyEmployee"></select></label></div><div class="history-export"><div class="split"><h3>PDF og fakturabilag</h3><strong id="historySelectedCount">0 valgt</strong></div><div class="history-buttons"><button id="historySelectAll" type="button" class="secondary">Vælg alle viste</button><button id="historyClear" type="button" class="secondary">Fjern alle valg</button></div><div class="history-buttons"><button id="historyOpenPdf" type="button" disabled>Åbn valgte som PDF</button><button id="historyOpenBilag" type="button" disabled>Åbn valgte bilag</button><button id="historyGetBilag" type="button" disabled>Hent samlet bilag</button><button id="historyGetZip" type="button" class="secondary" disabled>Hent separate bilag (ZIP)</button></div><p class="muted">PDF viser alle tildelte pladser og deres behandling. Fakturabilag viser kun pladser med bekræftet saltning eller skrabning. Ingen klokkeslæt eller adgangskoder.</p><p id="historyExportStatus" class="muted" role="status"></p></div><p class="muted">Du kan også rette registreringerne på den enkelte tur.</p><div id="historyList"></div></section>
-<section class="page" id="places" hidden><h2>Steder</h2><form id="placeForm" method="post" onsubmit="return false"><label>Navn<input name="navn" required></label><label>Adresse<input name="adresse"></label><label>Fast rute<select name="rute_id" id="routeSelect" required></select></label><label>Prioritet<select name="prioritet"><option>Lav</option><option>Høj</option><option>VIP</option><option>Spare</option><option>Kun sne</option></select></label><label>Noter<input name="noter"></label><button>Opret sted</button></form><div class="place-search"><label>Søg efter pladser<input id="placeSearch" type="search" placeholder="Navn, adresse, rute eller prioritet" autocomplete="off"></label><p class="muted" id="placeSearchCount" role="status"></p></div><div id="placeList"></div></section></div><footer>Dansk-Snerydning ApS · Ruter, pladsgennemgang og GPS, driftsoverblik og fakturabilag · V12</footer></main><script>
+<section class="page" id="billingPage" hidden>
+<div class="split"><h2>Fakturering</h2><button id="billingRefresh" type="button" class="secondary">Opdater</button></div>
+<p class="muted">Vælg én plads og de udførte datoer til ét samlet PDF-fakturabilag.</p>
+<p id="billingMessage" role="status" class="muted"></p>
+<div class="billing-layout">
+<div class="billing-side"><h3>Pladser</h3><label for="billingSearch">Søg efter en plads</label><input id="billingSearch" type="search" placeholder="Navn, adresse eller rute" autocomplete="off"><p id="billingListCount" class="muted"></p><div id="billingList" class="billing-list"></div></div>
+<div class="billing-side">
+<div id="billingPickPrompt" class="billing-prompt">Vælg en plads til venstre for at se datoer og udført arbejde.</div>
+<div id="billingDetail" class="billing-detail" hidden>
+<h2 id="billingPlaceName"></h2><p id="billingPlaceAddress" class="muted"></p>
+<div class="billing-date-filter"><label>Fra dato<input id="billingFrom" type="date"></label><label>Til dato<input id="billingTo" type="date"></label></div>
+<p id="billingRangeError" class="error"></p>
+<div class="billing-actions"><button type="button" id="billingSelectDates" class="secondary">Vælg alle viste datoer</button><button type="button" id="billingClearDates" class="secondary">Fjern valg</button></div>
+<h3>Udført arbejde</h3><div id="billingDays" class="billing-days"></div>
+<p id="billingDateNote" class="billing-note" hidden>* Turens slutdato er brugt, hvor en behandlingsdato ikke kan fastslås under turen.</p>
+<div class="billing-box"><strong id="billingSelected">0 datoer valgt</strong><p id="billingSummary"></p><div class="billing-actions"><button type="button" id="billingOpenPdf" disabled>Åbn fakturabilag</button><button type="button" id="billingDownloadPdf" disabled>Hent PDF</button></div><p class="billing-note">Bilaget kan vedhæftes i Apacta. Der oprettes ikke en faktura automatisk.</p></div>
+</div></div></div></section>
+<section class="page" id="places" hidden><h2>Steder</h2><form id="placeForm" method="post" onsubmit="return false"><label>Navn<input name="navn" required></label><label>Adresse<input name="adresse"></label><label>Fast rute<select name="rute_id" id="routeSelect" required></select></label><label>Prioritet<select name="prioritet"><option>Lav</option><option>Høj</option><option>VIP</option><option>Spare</option><option>Kun sne</option></select></label><label>Noter<input name="noter"></label><button>Opret sted</button></form><div class="place-search"><label>Søg efter pladser<input id="placeSearch" type="search" placeholder="Navn, adresse, rute eller prioritet" autocomplete="off"></label><p class="muted" id="placeSearchCount" role="status"></p></div><div id="placeList"></div></section></div><footer>Dansk-Snerydning ApS · Ruter, pladsgennemgang og GPS, driftsoverblik og fakturering · V13</footer></main><script>
 "use strict";
 const SUPABASE_URL = "https://nqssabmjjseuheqxnwnx.supabase.co";
 const KEY = "sb_publishable_99N9ap4zf13_b55Y7tAHBQ_C0TIQwrm";
@@ -182,6 +202,7 @@ function page(id){
   document.querySelectorAll('[data-page]').forEach(b=>b.setAttribute('aria-current',b.dataset.page===id?'page':'false'));
   if(id==='mapPage')renderOverviewMap(true);
   if(id==='historyPage')renderHistory();
+  if(id==='billingPage'){renderBilling();refreshBilling();}
   if(id==='livePage'||id==='overview'){
     for(const prefix of ['overviewFleet','fleet'])for(const suffix of ['Admin','Head','RoutePanel'])show(prefix+suffix,admin());
     show('followGPSLabel',!admin());$('fleetMap').classList.toggle('live-admin-map',admin());$('fleetList').classList.toggle('live-driver-grid',admin());
@@ -205,7 +226,7 @@ async function call(name,body,token){
   return data;
 }
 function resetPrivate(){
-  resetFleetPrivate();clearLocalGps();resetMapPrivate();pushStatus('');loadId++;draftBase='';draft.clear();assignMessage('');reviewRouteId='';reviewPlaceId='';reviewDirty=false;reviewMessage('');show('reviewPanel',false);show('reviewEditor',false);profile=null;currentPage=null;cache={employees:[],vehicles:[],routes:[],places:[],assignments:[],busy:[],snapshots:[],work:[]};
+  resetBilling();resetFleetPrivate();clearLocalGps();resetMapPrivate();pushStatus('');loadId++;draftBase='';draft.clear();assignMessage('');reviewRouteId='';reviewPlaceId='';reviewDirty=false;reviewMessage('');show('reviewPanel',false);show('reviewEditor',false);profile=null;currentPage=null;cache={employees:[],vehicles:[],routes:[],places:[],assignments:[],busy:[],snapshots:[],work:[]};
   $('placeSearch').value='';$('reviewSearch').value='';$('placeSearchCount').textContent='';$('reviewSearchCount').textContent='';
   for(const id of ['employeeList','vehicleList','routeList','placeList','assignmentList','workerList','counts','draftList','sourceList','reviewList'])$(id).replaceChildren();
   for(const id of ['employeeForm','vehicleForm','routeForm','placeForm','assignForm','loginForm','recoveryForm','reviewForm'])$(id).reset();
@@ -247,6 +268,7 @@ function renderAdmin(){
   options('sourceRoute',r.filter(x=>x.aktiv&&x.id!==draftBase),'Vælg en anden rute');
   renderDraft();
   options('historyEmployee',cache.employees,'Alle medarbejdere');renderHistory();
+  if(currentPage==='billingPage')renderBilling();
   if(['overview','livePage'].includes(currentPage)){const state=fleetMaps.get(fleetPrefix()+'Map');renderFleetAdmin(!state?.fitted||state?.geometryKey==='[]');}
   const box=$('assignmentList');box.replaceChildren();
   if(!a.length)box.append(create('p','Ingen ruter tildelt endnu.','muted'));
@@ -1116,6 +1138,239 @@ async function exportHistory(ids,kind,open){
     historyExportMessage((routes.length===1?'Én rute':routes.length+' ruter')+' klar. '+(kind==='zip'?'Separate PDF-bilag er pakket i en ZIP-fil.':kind==='bilag'?(tab&&!tab.closed?'Bilaget er åbnet som PDF.':'Bilaget er hentet som PDF.'):tab&&!tab.closed?'PDF er åbnet i en ny fane.':'PDF er hentet.'));
   }catch(e){if(tab&&!tab.closed)tab.close();if(profile?.id===uid)historyExportMessage('Kunne ikke eksportere: '+fail(e),true);}
   finally{historyExporting=false;historySelectionUpdate();}
+}
+
+// Fakturering pr. plads. Læser kun bekræftede behandlinger på afsluttede ture.
+// Ingen faktura oprettes i Apacta; dokumentet er et PDF-fakturabilag.
+let billingRows=[],billingIndex=new Map(),billingPlace='',billingDates=new Set(),billingVisible=[],billingChecks=[];
+let billingLoading=false,billingExporting=false,billingLoaded=false,billingEpoch=0,billingError='';
+function billingDay(t){return t&&Number.isFinite(new Date(t).getTime())?historyDay(t):'';}
+function billingTour(row){const t=row.rutetildelinger;return Array.isArray(t)?t[0]:t;}
+function billingTreatmentDay(t,stamp){
+  const at=stamp?Date.parse(stamp):NaN,start=t.startet?Date.parse(t.startet):NaN,end=t.afsluttet?Date.parse(t.afsluttet):NaN;
+  if(Number.isFinite(at)&&Number.isFinite(start)&&Number.isFinite(end)&&at>=start&&at<=end)return{day:billingDay(stamp),fallback:false};
+  // A correction made after a tour is NOT evidence that work occurred on correction day.
+  return{day:billingDay(t.afsluttet),fallback:true};
+}
+function billingBuildIndex(rows){
+  const sites=new Map();
+  for(const p of rows){
+    const t=billingTour(p);
+    if(!p.sted_id||!p.tildeling_id||!t||t.status!=='afsluttet'||!billingDay(t.afsluttet))continue;
+    for(const [type,performed,stamp] of [['salt',p.saltet,p.saltet_tid],['sne',p.skrabet,p.skrabet_tid]]){
+      if(performed!==true)continue;
+      const {day,fallback}=billingTreatmentDay(t,stamp);if(!day)continue;
+      if(!sites.has(p.sted_id))sites.set(p.sted_id,{id:p.sted_id,name:p.navn||'Plads uden navn',address:p.adresse||'',latest:'',days:new Map(),seen:new Set()});
+      const site=sites.get(p.sted_id),key=p.tildeling_id+'|'+type;
+      if(site.seen.has(key))continue;site.seen.add(key);
+      if(day>=site.latest){site.name=p.navn||site.name;site.address=p.adresse||'';site.latest=day;}
+      if(!site.days.has(day))site.days.set(day,{date:day,salt:0,snow:0,fallback:false,entries:[]});
+      const d=site.days.get(day);if(type==='salt')d.salt++;else d.snow++;
+      d.fallback=d.fallback||fallback;
+      d.entries.push({tour:p.tildeling_id,type,name:p.navn||'Plads uden navn',address:p.adresse||'',fallback});
+    }
+  }
+  return sites;
+}
+function billingWorkText(d){
+  if(d.salt===1&&d.snow===1)return'Saltet og skrabet';
+  if(d.salt&&d.snow)return'Saltet ('+d.salt+') · Skrabet ('+d.snow+')';
+  if(d.salt)return'Saltet'+(d.salt>1?' ('+d.salt+')':'');
+  if(d.snow)return'Skrabet'+(d.snow>1?' ('+d.snow+')':'');
+  return'Ingen bekræftet behandling';
+}
+function billingSites(){
+  const sites=new Map();
+  for(const p of cache.places.filter(p=>!p.slettet_tid)){
+    const h=billingIndex.get(p.id);
+    sites.set(p.id,{id:p.id,name:p.navn||'Plads uden navn',address:p.adresse||'',route:routeName(p.rute_id),historical:false,days:h?.days||new Map(),latest:h?.latest||''});
+  }
+  for(const h of billingIndex.values())if(!sites.has(h.id))sites.set(h.id,{...h,route:'Historisk plads',historical:true});
+  return [...sites.values()].sort((a,b)=>a.name.localeCompare(b.name,'da')||a.address.localeCompare(b.address,'da')||a.id.localeCompare(b.id));
+}
+function billingSetMessage(s,bad=false){$('billingMessage').textContent=s;$('billingMessage').className=bad?'error':'muted';}
+function resetBilling(){
+  billingEpoch++;billingRows=[];billingIndex=new Map();billingPlace='';billingDates.clear();billingVisible=[];billingChecks=[];billingLoading=false;billingExporting=false;billingLoaded=false;billingError='';
+  for(const id of ['billingSearch','billingFrom','billingTo'])$(id).value='';
+  for(const id of ['billingList','billingDays'])$(id).replaceChildren();
+  for(const id of ['billingListCount','billingPlaceName','billingPlaceAddress','billingSelected','billingSummary','billingMessage'])$(id).textContent='';
+  show('billingDetail',false);$('billingOpenPdf').disabled=true;$('billingDownloadPdf').disabled=true;$('billingRefresh').disabled=false;
+}
+async function readBillingRows(stedId=null){
+  const rows=[],size=200;
+  for(let offset=0;;offset+=size){
+    // FK ds_behandling.tildeling_id -> rutetildelinger.id. RLS is still enforced on both tables.
+    let q=db.from('ds_behandling').select('tildeling_id,sted_id,navn,adresse,saltet,skrabet,saltet_tid,skrabet_tid,rutetildelinger!inner(id,status,startet,afsluttet)')
+      .eq('rutetildelinger.status','afsluttet').or('saltet.eq.true,skrabet.eq.true').order('sted_id').order('tildeling_id');
+    if(stedId)q=q.eq('sted_id',stedId);
+    const {data,error}=await q.range(offset,offset+size-1);if(error)throw error;
+    rows.push(...(data||[]));if((data||[]).length<size)break;
+  }
+  return rows;
+}
+async function refreshBilling(){
+  if(!admin()||billingLoading||billingExporting)return;
+  const uid=profile.id,epoch=++billingEpoch;billingLoading=true;billingError='';billingSetMessage('Henter bekræftede behandlinger…');renderBilling();
+  try{
+    const rows=await readBillingRows();
+    if(profile?.id!==uid||!admin()||epoch!==billingEpoch)return;
+    billingRows=rows;billingIndex=billingBuildIndex(rows);billingLoaded=true;billingSetMessage('');
+  }catch(e){if(profile?.id===uid&&epoch===billingEpoch){billingError=fail(e);billingSetMessage('Kunne ikke hente faktureringsgrundlag: '+billingError,true);}}
+  finally{if(profile?.id===uid&&epoch===billingEpoch){billingLoading=false;renderBilling();}}
+}
+function chooseBillingPlace(id){
+  if(billingLoading||billingExporting)return;
+  if(!billingSites().some(s=>s.id===id))return;
+  if(billingPlace!==id){billingPlace=id;billingDates.clear();$('billingFrom').value='';$('billingTo').value='';billingSetMessage(billingError?'Kunne ikke hente faktureringsgrundlag: '+billingError:'',!!billingError);}
+  renderBilling();
+}
+function updateBillingControls(site){
+  const valid=site?.days||new Map();
+  for(const d of billingDates)if(!valid.has(d))billingDates.delete(d);
+  for(const c of billingChecks)c.el.checked=billingDates.has(c.date);
+  const selected=[...billingDates].map(d=>valid.get(d)).filter(Boolean);
+  const visibleSelected=billingVisible.filter(d=>billingDates.has(d)).length;
+  $('billingSelected').textContent=selected.length+' '+(selected.length===1?'dato valgt':'datoer valgt')+(visibleSelected!==selected.length?' ('+visibleSelected+' vist)':'');
+  const salt=selected.reduce((sum,d)=>sum+d.salt,0),snow=selected.reduce((sum,d)=>sum+d.snow,0);
+  $('billingSummary').textContent=selected.length?'Saltning: '+salt+' · Skrabning: '+snow:'Vælg de datoer, der skal med på bilaget.';
+  const busy=billingLoading||billingExporting,from=$('billingFrom').value,to=$('billingTo').value,invalidRange=!!(from&&to&&from>to);
+  $('billingSelectDates').disabled=busy||!billingLoaded||!!billingError||!billingVisible.length;
+  $('billingClearDates').disabled=busy||!selected.length;
+  $('billingOpenPdf').disabled=$('billingDownloadPdf').disabled=busy||invalidRange||!billingLoaded||!!billingError||!selected.length;
+  $('billingRefresh').disabled=busy;
+  for(const c of billingChecks)c.el.disabled=busy||!!billingError||!billingLoaded;
+}
+function renderBilling(){
+  if(!admin()||currentPage!=='billingPage')return;
+  const q=$('billingSearch').value.trim().toLocaleLowerCase('da');
+  const sites=billingSites(),filtered=sites.filter(s=>!q||[s.name,s.address,s.route].some(v=>String(v||'').toLocaleLowerCase('da').includes(q)));
+  const list=$('billingList');list.replaceChildren();
+  $('billingListCount').textContent=filtered.length+' af '+sites.length+' pladser';
+  if(!filtered.length)list.append(create('p','Ingen pladser matcher søgningen.','muted'));
+  for(const s of filtered){
+    const b=create('button',undefined,'billing-place');b.type='button';b.disabled=billingLoading||billingExporting;b.setAttribute('aria-pressed',String(billingPlace===s.id));
+    const header=create('div',undefined,'billing-place-top');header.append(create('strong',s.name),create('span',billingLoaded?s.days.size+' '+(s.days.size===1?'dato':'datoer'):'—','billing-days-badge'));
+    b.append(header,create('div',s.address||'Adresse ikke angivet','muted'));
+    if(s.historical)b.append(create('div','Historisk plads','billing-last'));
+    if(s.latest)b.append(create('div','Senest: '+dayText(s.latest)+' · '+billingWorkText(s.days.get(s.latest)),'billing-last'));
+    else if(billingLoaded)b.append(create('div','Ingen bekræftet behandling','billing-last'));
+    b.onclick=()=>chooseBillingPlace(s.id);list.append(b);
+  }
+  const site=sites.find(s=>s.id===billingPlace);
+  show('billingDetail',!!site);
+  show('billingPickPrompt',!site);
+  billingVisible=[];billingChecks=[];$('billingDays').replaceChildren();
+  if(!site){billingPlace='';billingDates.clear();updateBillingControls(null);return;}
+  $('billingPlaceName').textContent=site.name;$('billingPlaceAddress').textContent=site.address||'Adresse ikke angivet';
+  const from=$('billingFrom').value,to=$('billingTo').value,rangeValid=!from||!to||from<=to;
+  $('billingRangeError').textContent=rangeValid?'':'Fra-dato skal være før eller lig med til-dato.';
+  const visible=rangeValid?[...site.days.values()].filter(d=>(!from||d.date>=from)&&(!to||d.date<=to)).sort((a,b)=>b.date.localeCompare(a.date)):[];
+  billingVisible=visible.map(d=>d.date);
+  if(!visible.length)$('billingDays').append(create('p',billingLoading?'Henter datoer…':!billingLoaded?'Intet faktureringsgrundlag er indlæst endnu.':site.days.size?'Ingen behandlinger i den valgte periode.':'Ingen afsluttede, bekræftede behandlinger på pladsen.','muted'));
+  for(const d of visible){
+    const row=create('label',undefined,'billing-date-row'),check=create('input');check.type='checkbox';check.setAttribute('aria-label','Vælg '+dayText(d.date));
+    const date=create('strong',dayText(d.date)+(d.fallback?' *':'')),work=create('span',billingWorkText(d),'billing-work-label');
+    const info=create('span',undefined,'billing-date-info');info.append(date,work);
+    row.append(check,info);row.dataset.date=d.date;
+    billingChecks.push({el:check,date:d.date});check.onchange=()=>{if(billingLoading||billingExporting)return;if(check.checked)billingDates.add(d.date);else billingDates.delete(d.date);updateBillingControls(site);};
+    $('billingDays').append(row);
+  }
+  show('billingDateNote',[...site.days.values()].some(d=>d.fallback));
+  updateBillingControls(site);
+}
+$('billingSearch').oninput=()=>renderBilling();
+$('billingFrom').onchange=$('billingTo').onchange=()=>renderBilling();
+$('billingSelectDates').onclick=()=>{for(const d of billingVisible)billingDates.add(d);renderBilling();};
+$('billingClearDates').onclick=()=>{billingDates.clear();renderBilling();};
+$('billingRefresh').onclick=async()=>{if(admin()&&!billingLoading&&!billingExporting){await refreshBilling();if(currentPage==='billingPage')await refresh();}};
+$('billingOpenPdf').onclick=()=>exportBilling(true);
+$('billingDownloadPdf').onclick=()=>exportBilling(false);
+function billingSignature(days){
+  return JSON.stringify(days.slice().sort((a,b)=>a.date.localeCompare(b.date)).map(d=>[d.date,d.entries.map(e=>JSON.stringify([e.tour,e.type,e.name,e.address,e.fallback])).sort()]));
+}
+async function exportBilling(open){
+  if(!admin()||billingExporting||billingLoading||!billingLoaded||billingError||!billingPlace||!billingDates.size)return;
+  const from=$('billingFrom').value,to=$('billingTo').value;if(from&&to&&from>to){billingSetMessage('Vælg en gyldig datoperiode.',true);return;}
+  const uid=profile.id,epoch=billingEpoch,stedId=billingPlace,dates=[...billingDates].sort(),before=billingIndex.get(stedId);
+  const chosen=dates.map(d=>before?.days.get(d)).filter(Boolean);
+  if(chosen.length!==dates.length){billingSetMessage('Datoerne er ændret. Vælg dem igen.',true);renderBilling();return;}
+  let tab=null;if(open){tab=window.open('about:blank','_blank');if(tab)try{tab.opener=null;tab.document.title='Henter fakturabilag';tab.document.body.textContent='Henter fakturabilag…';}catch{}}
+  billingExporting=true;billingSetMessage('Kontrollerer de valgte datoer…');renderBilling();
+  try{
+    const rows=await readBillingRows(stedId);
+    if(profile?.id!==uid||!admin()||epoch!==billingEpoch)throw Error('Login er ændret.');
+    const fresh=billingBuildIndex(rows).get(stedId),selected=dates.map(d=>fresh?.days.get(d)).filter(Boolean);
+    billingRows=billingRows.filter(p=>p.sted_id!==stedId).concat(rows);billingIndex=billingBuildIndex(billingRows);
+    if(selected.length!==dates.length||billingSignature(selected)!==billingSignature(chosen))throw Error('Registreringerne er ændret. Kontrollér de opdaterede datoer og prøv igen.');
+    // Use the historical snapshots from the chosen dates, not a possibly renamed current place.
+    const latest=selected.at(-1),entry=latest.entries[0];
+    const site={id:stedId,name:entry.name,address:entry.address};
+    const bytes=billingPDF(site,selected);
+    const filename='fakturabilag-'+safeFileName(site.name)+'-'+dates[0]+(dates.length>1?'-til-'+dates.at(-1):'')+'-'+String(stedId).slice(0,8)+'.pdf';
+    saveReportFile(bytes,'application/pdf',filename,tab);
+    billingSetMessage(selected.length+' '+(selected.length===1?'dato':'datoer')+' medtaget. '+(tab&&!tab.closed?'Bilaget er åbnet som PDF.':'Bilaget er hentet som PDF.'));
+  }catch(e){if(tab&&!tab.closed)tab.close();if(profile?.id===uid&&epoch===billingEpoch)billingSetMessage('Kunne ikke lave bilag: '+fail(e),true);}
+  finally{if(profile?.id===uid&&epoch===billingEpoch){billingExporting=false;renderBilling();}}
+}
+// One PDF for one location; all selected dates are on one continuous table.
+function billingPDF(site,days){
+  if(!days.length)throw Error('Ingen datoer valgt.');
+  days=days.slice().sort((a,b)=>a.date.localeCompare(b.date));
+  const W=595.28,H=841.89,M=42,R=W-M,navy='0.063 0.141 0.239',ink='0.10 0.17 0.25',muted='0.32 0.40 0.48',pale='0.95 0.97 0.99',faint='0.89 0.92 0.95';
+  const pages=[];let pg,y;const num=n=>Number(n).toFixed(2);
+  const shorten=(v,n)=>{const s=String(v||'').trim();return s.length>n?s.slice(0,n-1)+'…':s;};
+  const headingName=shorten(site.name,180),headingAddress=shorten(site.address,240);
+  function rect(x,top,w,h,color){pg.push(color+' rg '+[x,H-top-h,w,h].map(num).join(' ')+' re f\n');}
+  function line(top){pg.push(faint+' RG 0.6 w '+num(M)+' '+num(H-top)+' m '+num(R)+' '+num(H-top)+' l S\n');}
+  function text(x,top,value,size=10,bold=false,color=ink){pg.push('BT /'+(bold?'F2':'F1')+' '+size+' Tf '+color+' rg 1 0 0 1 '+num(x)+' '+num(H-top-size)+' Tm '+pdfAscii(value)+' Tj ET\n');}
+  function paragraph(x,top,value,width,size=10,bold=false,color=ink,leading=size+4){const lines=reportLines(value,width,size);lines.forEach((s,i)=>text(x,top+i*leading,s,size,bold,color));return lines.length*leading;}
+  function tableHead(){rect(M,y,R-M,27,navy);text(M+10,y+8,'DATO',10,true,'1 1 1');text(M+145,y+8,'UDFØRT ARBEJDE',10,true,'1 1 1');y+=27;}
+  const hasFallback=days.some(d=>d.fallback);
+  const period=dayText(days[0].date)+(days.length>1?' – '+dayText(days.at(-1).date):'');
+  const salt=days.reduce((a,d)=>a+d.salt,0),snow=days.reduce((a,d)=>a+d.snow,0);
+  function newPage(first=false){
+    pg=[];pages.push(pg);rect(0,0,W,88,navy);
+    text(M,19,'DANSK-SNERYDNING ApS',12,true,'1 1 1');text(M,40,'Fakturabilag · vintertjeneste',20,true,'1 1 1');
+    text(M,67,'Periode: '+period+'  |  Ikke en faktura',10,false,'0.78 0.86 0.95');y=101;
+    y+=paragraph(M,y,headingName,R-M,first?20:14,true,navy,first?24:18)+4;
+    y+=paragraph(M,y,headingAddress||'Adresse ikke angivet',R-M,11,false,muted,15)+12;
+    if(first){
+      rect(M,y,R-M,32,pale);text(M+10,y+10,'Datoer: '+days.length+'  |  Saltning: '+salt+'  |  Skrabning: '+snow,11,true);y+=43;
+      if(hasFallback)y+=paragraph(M,y,'* Turens slutdato er brugt, hvor en behandlingsdato ikke kan fastslås under turen.',R-M,10,false,muted,14)+8;
+    }
+    tableHead();
+  }
+  newPage(true);
+  for(const d of days){
+    const variants=[...new Map(d.entries.map(e=>[JSON.stringify([e.name,e.address]),e])).values()].filter(e=>e.name!==headingName||e.address!==headingAddress);
+    const notes=variants.flatMap(e=>reportLines('Registreret som: '+e.name+(e.address?' · '+e.address:''),R-M-155,9));
+    const statuses=reportLines(billingWorkText(d),R-M-155,11);
+    const lines=[...statuses.map(s=>({s,bold:true,size:11})),...notes.map(s=>({s,bold:false,size:9}))];
+    let cursor=0;
+    do{
+      if(y+40>774)newPage();
+      const capacity=Math.max(1,Math.floor((774-y-16)/15)),chunk=lines.slice(cursor,cursor+capacity);const height=Math.max(34,16+chunk.length*15);
+      rect(M,y,R-M,height,days.indexOf(d)%2===0?'1 1 1':pale);
+      text(M+10,y+9,dayText(d.date)+(d.fallback?' *':'')+(cursor?' (fortsat)':''),11,true);
+      chunk.forEach((l,i)=>text(M+145,y+8+i*15,l.s,l.size,l.bold,l.bold?'0.10 0.38 0.21':muted));
+      y+=height;line(y);cursor+=chunk.length;
+      if(cursor<lines.length)newPage();
+    }while(cursor<lines.length);
+  }
+  for(let i=0;i<pages.length;i++){pg=pages[i];line(801);text(M,810,'Dansk-Snerydning ApS · Fakturabilag',9,false,muted);text(R-78,810,'Side '+(i+1)+' af '+pages.length,9,false,muted);}
+  const objects=['','<< /Type /Catalog /Pages 2 0 R >>','','<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>','<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>'];
+  const refs=[];
+  for(const p of pages){
+    const id=objects.length,stream=p.join('');refs.push(id+' 0 R');
+    objects.push('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 '+W+' '+H+'] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents '+(id+1)+' 0 R >>');
+    objects.push('<< /Length '+reportEncoder.encode(stream).length+' >>\nstream\n'+stream+'endstream');
+  }
+  objects[2]='<< /Type /Pages /Count '+pages.length+' /Kids ['+refs.join(' ')+'] >>';
+  const infoId=objects.length;objects.push('<< /Title '+pdfAscii('Dansk-Snerydning ApS - Fakturabilag')+' /Author '+pdfAscii('Dansk-Snerydning ApS')+' >>');
+  let output='%PDF-1.4\n',offsets=[0];
+  for(let i=1;i<objects.length;i++){offsets.push(output.length);output+=i+' 0 obj\n'+objects[i]+'\nendobj\n';}
+  const xref=output.length;output+='xref\n0 '+objects.length+'\n0000000000 65535 f \n'+offsets.slice(1).map(o=>String(o).padStart(10,'0')+' 00000 n \n').join('')+'trailer\n<< /Size '+objects.length+' /Root 1 0 R /Info '+infoId+' 0 R >>\nstartxref\n'+xref+'\n%%EOF\n';
+  return reportEncoder.encode(output);
 }
 
 function renderHistory(openId){
