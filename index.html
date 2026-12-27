@@ -1,60 +1,249 @@
-<!doctype html><html lang="da"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#10243d"><title>Dansk-Snerydning ApS</title><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><style>
-*{box-sizing:border-box}body{margin:0;background:#eef3f8;color:#14263d;font:16px system-ui}header{background:#10243d;color:white;padding:22px}header b{font-size:23px}main{max-width:1100px;margin:auto;padding:20px}section{background:white;border:1px solid #d6e0ea;border-radius:14px;padding:22px;margin-bottom:16px}h1,h2{margin-top:0}input,select,button{font:inherit;padding:12px;border-radius:8px;border:1px solid #aebdcd;max-width:100%}input,select{width:100%;margin:5px 0 12px}button{background:#205da8;color:white;border:0;cursor:pointer;margin:4px}button:disabled{opacity:.5}nav{display:flex;flex-wrap:wrap}label{display:block;font-weight:600}.hidden,[hidden]{display:none!important}.login{max-width:430px;margin:40px auto}.muted{color:#53677d}.error{color:#a32222;white-space:pre-wrap}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}.tile{background:#e8eff7;padding:18px;border-radius:10px}.tile strong{display:block;font-size:30px}.item{padding:12px;border-bottom:1px solid #dce5ed;overflow-wrap:anywhere}form{max-width:520px}footer{color:#53677d;font-size:13px;padding:15px} </style><header><b>❄ Dansk-Snerydning ApS</b><div>Vintertjeneste · Driftsplatform</div></header><main>
-<section id="login" class="login"><h1>Log ind</h1><form id="loginForm"><label>Brugernavn<input name="brugernavn" autocomplete="username" required></label><label>Adgangskode<input name="adgangskode" type="password" autocomplete="current-password" required></label><button>Log ind</button></form><p id="loginMsg" class="error" role="alert"></p></section>
-<div id="app" hidden><section><b id="who"></b><button id="logout">Log ud</button><nav id="nav" hidden><button data-page="overview">Overblik</button><button data-page="employees">Medarbejdere</button><button data-page="vehicles">Køretøjer</button><button data-page="routes">Ruter</button><button data-page="places">Steder</button></nav><p id="msg" class="error" role="alert"></p></section>
-<section id="worker" hidden><h2>Mine ruter</h2><p>Rutetildeling er endnu ikke installeret.</p></section>
+<!doctype html><html lang="da"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#10243d"><title>Dansk-Snerydning ApS</title><meta name="referrer" content="no-referrer"><script>if(new URLSearchParams(location.search).has("adgangskode") || new URLSearchParams(location.search).has("brugernavn")) { history.replaceState(null,"",location.pathname+location.hash); }</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><style>
+*{box-sizing:border-box}body{margin:0;background:#eef3f8;color:#14263d;font:16px system-ui}header{background:#10243d;color:white;padding:22px}header b{font-size:23px}main{max-width:1100px;margin:auto;padding:20px}section{background:white;border:1px solid #d6e0ea;border-radius:14px;padding:22px;margin-bottom:16px}h1,h2{margin-top:0}input,select,button{font:inherit;padding:12px;border-radius:8px;border:1px solid #aebdcd;max-width:100%}input,select{width:100%;margin:5px 0 12px}button{background:#205da8;color:white;border:0;cursor:pointer;margin:4px}button:disabled{opacity:.5}nav{display:flex;flex-wrap:wrap}label{display:block;font-weight:600}.hidden,[hidden]{display:none!important}.login{max-width:430px;margin:40px auto}.muted{color:#53677d}.error{color:#a32222;white-space:pre-wrap}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}.tile{background:#e8eff7;padding:18px;border-radius:10px}.tile strong{display:block;font-size:30px}.item{padding:12px;border-bottom:1px solid #dce5ed;overflow-wrap:anywhere}form{max-width:520px}footer{color:#53677d;font-size:13px;padding:15px} 
+button.tile{color:#14263d;text-align:left;margin:0;width:100%;border:1px solid #d6e0ea}
+button.tile:hover{background:#d3e4f5}button.tile:focus-visible,button:focus-visible{outline:3px solid #4ea4ed;outline-offset:3px}
+.card{border:1px solid #d6e0ea;border-left:5px solid #205da8;border-radius:12px;padding:16px;margin:12px 0;background:#f8fafc;overflow-wrap:anywhere}
+.card h3{margin:0 0 8px}.card p{margin:8px 0}.status{display:inline-block;font-size:13px;font-weight:650;padding:5px 10px;border-radius:20px;background:#dce7f3;color:#193e67}.status.startet{background:#d1f3df;color:#165c36}.status.afsluttet{background:#e5e9ef;color:#425368}
+.success{color:#166534}.secondary{background:#e0eaf5;color:#18324e}button:disabled{cursor:not-allowed}#workerList select{max-width:520px}.place-item{padding:10px 0;border-top:1px solid #d6e0ea}.place-item p{margin:4px 0;white-space:pre-wrap}details{margin-top:10px}summary{cursor:pointer;font-weight:600}.split{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:600px){main{padding:12px}section{padding:16px}header{padding:18px}button{min-height:44px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style><header><b>❄ Dansk-Snerydning ApS</b><div>Vintertjeneste · Driftsplatform</div></header><main>
+<section id="login" class="login"><h1>Log ind</h1><form id="loginForm" method="post" onsubmit="return false"><fieldset id="loginFields" disabled style="border:0;padding:0;margin:0;min-width:0"><label>Brugernavn<input id="loginUsername" autocomplete="username" required></label><label>Adgangskode<input id="loginPassword" type="password" autocomplete="current-password" required></label><button type="submit">Log ind</button></fieldset></form><p id="loginMsg" class="error" role="alert">Indlæser login…</p></section>
+<section id="recovery" class="login" hidden><h1>Vælg ny adgangskode</h1><form id="recoveryForm" method="post" onsubmit="return false"><label>Ny adgangskode<input id="newPassword" type="password" autocomplete="new-password" minlength="12" required></label><label>Gentag adgangskode<input id="repeatPassword" type="password" autocomplete="new-password" minlength="12" required></label><button type="submit">Gem adgangskode</button><button type="button" class="secondary" id="cancelRecovery">Annuller</button></form><p id="recoveryMsg" class="error" role="alert"></p></section>
+<div id="app" hidden><section><b id="who"></b><button id="logout">Log ud</button><nav id="nav" hidden><button data-page="overview">Overblik</button><button data-page="employees">Medarbejdere</button><button data-page="vehicles">Køretøjer</button><button data-page="routes">Ruter</button><button data-page="places">Steder</button><button data-page="assignments">Tildel ruter</button><button data-page="worker">Mine ruter</button></nav><p id="msg" class="error" role="alert"></p></section>
+<section class="page" id="worker" hidden><div class="split"><h2>Mine ruter</h2><button id="refreshWorker" type="button" class="secondary">Opdater</button></div><p id="workerMsg" role="status"></p><div id="workerList"></div></section>
+<section class="page" id="assignments" hidden><h2>Tildel ruter</h2><form id="assignForm" method="post" onsubmit="return false"><label>Medarbejder<select id="assignEmployee" required></select></label><label>Fast rute<select id="assignRoute" required></select></label><button type="submit">Tildel rute</button></form><p class="muted">Medarbejderen vælger selv køretøjet ved start. Den faste rute ændres ikke.</p><div class="split"><h2>Rutestatus</h2><button id="refreshAssignments" type="button" class="secondary">Opdater</button></div><div id="assignmentList"></div></section>
 <section class="page" id="overview" hidden><h1>Driftsoverblik</h1><div class="grid" id="counts"></div><p class="muted">Livekort og GPS er ikke installeret endnu.</p><button id="refresh">Opdater</button></section>
-<section class="page" id="employees" hidden><h2>Medarbejdere</h2><form id="employeeForm"><label>Navn<input name="navn" required></label><label>Brugernavn<input name="brugernavn" pattern="[a-zA-Z0-9._-]{3,40}" required></label><label>Midlertidig adgangskode<input name="adgangskode" type="password" minlength="12" autocomplete="new-password" required></label><label>Rolle<select name="rolle"><option value="medarbejder">Medarbejder</option><option value="admin">Administrator</option></select></label><button>Opret konto</button></form><div id="employeeList"></div></section>
-<section class="page" id="vehicles" hidden><h2>Køretøjer</h2><form id="vehicleForm"><label>Navn / model<input name="navn" required></label><label>Type<select name="type"><option>Sti-maskine</option><option>Kun sneskraber</option><option>Traktor med plov</option><option>Traktor med plov og salter</option><option>Saltbil</option></select></label><button>Opret køretøj</button></form><div id="vehicleList"></div></section>
-<section class="page" id="routes" hidden><h2>Faste ruter</h2><form id="routeForm"><label>Rutenavn<input name="navn" required></label><label>Farve<input name="farve" type="color" value="#205da8"></label><button>Opret rute</button></form><div id="routeList"></div></section>
-<section class="page" id="places" hidden><h2>Steder</h2><form id="placeForm"><label>Navn<input name="navn" required></label><label>Adresse<input name="adresse"></label><label>Fast rute<select name="rute_id" id="routeSelect" required></select></label><label>Prioritet<select name="prioritet"><option>Lav</option><option>Høj</option><option>VIP</option></select></label><label>Noter<input name="noter"></label><button>Opret sted</button></form><div id="placeList"></div></section></div><footer>Dansk-Snerydning ApS · Grundversion</footer></main><script>
-const SUPABASE_URL = "https://nqssabmjjseuheqxnwnx.supabase.co"; const KEY = "sb_publishable_99N9ap4zf13_b55Y7tAHBQ_C0TIQwrm";
-const db=supabase.createClient(SUPABASE_URL,KEY);const $=id=>document.getElementById(id);let profile=null;const show=(id,v)=>$(id).hidden=!v;const message=t=>$('msg').textContent=t;const formData=f=>Object.fromEntries(new FormData(f));
-function page(id){document.querySelectorAll('.page').forEach(e=>e.hidden=e.id!==id)}
-function list(id,rows,format){$(id).replaceChildren(...rows.map(r=>{const e=document.createElement('div');e.className='item';e.textContent=format(r);return e}));if(!rows.length)$(id).textContent='Ingen registreringer endnu.'}
-async function call(name,body,token){const res=await fetch(SUPABASE_URL+'/functions/v1/'+name,{method:'POST',headers:{'Content-Type':'application/json',apikey:KEY,...(token?{Authorization:'Bearer '+token}:{})},body:JSON.stringify(body)});const data=await res.json();if(!res.ok)throw Error(data.error||'Serverfejl '+res.status);return data}
-async function enter(){const {data:{user}}=await db.auth.getUser();if(!user)return;const {data,error}=await db.from('medarbejderprofiler').select('id,navn,rolle,aktiv').eq('id',user.id).single();if(error||!data?.aktiv){await db.auth.signOut();$('loginMsg').textContent='Profil mangler eller er deaktiveret.';return}profile=data;show('login',false);show('app',true);$('who').textContent=data.navn+' · '+data.rolle;const admin=data.rolle==='admin';show('nav',admin);show('worker',!admin);if(admin){page('overview');await refresh()}}
-async function refresh(){message('');try{const tables=['medarbejderprofiler','køretøjer','ruter','steder'];const result=await Promise.all(tables.map(t=>db.from(t).select('*').order('navn')));for(const r of result)if(r.error)throw r.error;const [e,v,r,s]=result.map(x=>x.data);$('counts').replaceChildren(...[e,v,r,s].map((a,i)=>{const d=document.createElement('div');d.className='tile';const n=document.createElement('strong');n.textContent=a.length;d.append(n,['Medarbejdere','Køretøjer','Ruter','Steder'][i]);return d}));list('employeeList',e,x=>`${x.navn} · ${x.brugernavn} · ${x.rolle}`);list('vehicleList',v,x=>`${x.navn} · ${x.type}`);list('routeList',r,x=>x.navn);list('placeList',s,x=>`${x.navn} · ${x.adresse||''} · ${r.find(y=>y.id===x.rute_id)?.navn||'Ingen rute'} · ${x.prioritet||''}`);$('routeSelect').replaceChildren(...r.map(x=>new Option(x.navn,x.id)));}catch(e){message(e.message||'Kunne ikke hente data')}}
-$('loginForm').onsubmit=async e=>{e.preventDefault();const f=e.currentTarget,b=f.querySelector('button');b.disabled=true;$('loginMsg').textContent='';try{const data=await call('login',formData(f));const {error}=await db.auth.setSession(data);if(error)throw error;f.reset();await enter()}catch(err){$('loginMsg').textContent=err.message}finally{b.disabled=false}};
-$('logout').onclick=async()=>{await db.auth.signOut();location.reload()};$('refresh').onclick=refresh;document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>page(b.dataset.page));
-for(const [id,table] of [['vehicleForm','køretøjer'],['routeForm','ruter'],['placeForm','steder']])$(id).onsubmit=async e=>{e.preventDefault();const f=e.currentTarget,b=f.querySelector('button');b.disabled=true;try{const {error}=await db.from(table).insert(formData(f));if(error)throw error;f.reset();await refresh()}catch(err){message(err.message)}finally{b.disabled=false}};
-$('employeeForm').onsubmit=async e=>{e.preventDefault();const f=e.currentTarget,b=f.querySelector('button');b.disabled=true;try{const {data:{session}}=await db.auth.getSession();await call('opret-medarbejder-',formData(f),session?.access_token);f.reset();await refresh()}catch(err){message(err.message)}finally{b.disabled=false}};
-db.auth.onAuthStateChange((event) => {
-  if (event === 'PASSWORD_RECOVERY') {
-    setTimeout(async () => {
-      const password = prompt('Vælg en ny adgangskode (mindst 12 tegn)');
-      if (!password || password.length < 12) {
-        alert('Adgangskoden skal være mindst 12 tegn');
-        return;
-      }
-      const { error } = await db.auth.updateUser({ password });
-      if (error) {
-        alert(error.message);
-      } else {
-        alert('Din adgangskode er nu ændret');
-        await db.auth.signOut();
-        location.replace(location.pathname);
-      }
-    }, 0);
+<section class="page" id="employees" hidden><h2>Medarbejdere</h2><form id="employeeForm" method="post" onsubmit="return false"><label>Navn<input name="navn" required></label><label>Brugernavn<input name="brugernavn" pattern="[a-zA-Z0-9._\-]{3,40}" required></label><label>Midlertidig adgangskode<input id="employeePassword" type="password" minlength="12" autocomplete="new-password" required></label><label>Rolle<select name="rolle"><option value="medarbejder">Medarbejder</option><option value="admin">Administrator</option></select></label><button>Opret konto</button></form><div id="employeeList"></div></section>
+<section class="page" id="vehicles" hidden><h2>Køretøjer</h2><form id="vehicleForm" method="post" onsubmit="return false"><label>Navn / model<input name="navn" required></label><label>Type<select name="type"><option>Sti-maskine</option><option>Kun sneskraber</option><option>Traktor med plov</option><option>Traktor med plov og salter</option><option>Saltbil</option></select></label><button>Opret køretøj</button></form><div id="vehicleList"></div></section>
+<section class="page" id="routes" hidden><h2>Faste ruter</h2><form id="routeForm" method="post" onsubmit="return false"><label>Rutenavn<input name="navn" required></label><label>Farve<input name="farve" type="color" value="#205da8"></label><button>Opret rute</button></form><div id="routeList"></div></section>
+<section class="page" id="places" hidden><h2>Steder</h2><form id="placeForm" method="post" onsubmit="return false"><label>Navn<input name="navn" required></label><label>Adresse<input name="adresse"></label><label>Fast rute<select name="rute_id" id="routeSelect" required></select></label><label>Prioritet<select name="prioritet"><option>Lav</option><option>Høj</option><option>VIP</option></select></label><label>Noter<input name="noter"></label><button>Opret sted</button></form><div id="placeList"></div></section></div><footer>Dansk-Snerydning ApS · Rutetildeling</footer></main><script>
+"use strict";
+const SUPABASE_URL = "https://nqssabmjjseuheqxnwnx.supabase.co";
+const KEY = "sb_publishable_99N9ap4zf13_b55Y7tAHBQ_C0TIQwrm";
+const $=id=>document.getElementById(id);
+const show=(id,v)=>$(id).hidden=!v;
+const message=(t,good=false)=>{$('msg').textContent=t;$('msg').className=good?'success':'error'};
+const formData=f=>Object.fromEntries(new FormData(f));
+const create=(tag,value,cls)=>{const e=document.createElement(tag);if(value!==undefined)e.textContent=value;if(cls)e.className=cls;return e};
+const admin=()=>profile?.rolle==='admin';
+let db,profile=null,currentPage=null,recovering=false,loadId=0;
+let cache={employees:[],vehicles:[],routes:[],places:[],assignments:[],busy:[]};
+function fail(e){return e?.message||'Der opstod en fejl.'}
+const formatTime=t=>t?new Date(t).toLocaleString('da-DK',{timeZone:'Europe/Copenhagen',dateStyle:'short',timeStyle:'short'}):'—';
+const statusLabel={tildelt:'Afventer start',startet:'I gang',afsluttet:'Afsluttet'};
+const routeName=id=>cache.routes.find(r=>r.id===id)?.navn||'Rute (navn ikke tilgængeligt)';
+const vehicleName=id=>cache.vehicles.find(v=>v.id===id)?.navn||(id?'Køretøj (navn ikke tilgængeligt)':'Ikke valgt');
+const employeeName=id=>cache.employees.find(e=>e.id===id)?.navn||(profile?.id===id?profile.navn:'Medarbejder');
+function page(id){
+  if(!profile||recovering)return;
+  if(!admin()&&id!=='worker')return;
+  currentPage=id;
+  document.querySelectorAll('.page').forEach(e=>e.hidden=e.id!==id);
+  document.querySelectorAll('[data-page]').forEach(b=>b.setAttribute('aria-current',b.dataset.page===id?'page':'false'));
+}
+function list(id,rows,format){
+  $(id).replaceChildren(...rows.map(r=>create('div',format(r),'item')));
+  if(!rows.length)$(id).textContent='Ingen registreringer endnu.';
+}
+function options(id,rows,placeholder,format=x=>x.navn){
+  const el=$(id),before=el.value;
+  el.replaceChildren(new Option(placeholder,''),...rows.map(x=>new Option(format(x),x.id)));
+  if(rows.some(x=>x.id===before))el.value=before;
+}
+async function call(name,body,token){
+  const res=await fetch(SUPABASE_URL+'/functions/v1/'+name,{method:'POST',headers:{'Content-Type':'application/json',apikey:KEY,...(token?{Authorization:'Bearer '+token}:{})},body:JSON.stringify(body)});
+  const data=await res.json().catch(()=>({}));
+  if(!res.ok)throw Error(data.error||data.message||'Serverfejl '+res.status);
+  return data;
+}
+function resetPrivate(){
+  loadId++;profile=null;currentPage=null;cache={employees:[],vehicles:[],routes:[],places:[],assignments:[],busy:[]};
+  for(const id of ['employeeList','vehicleList','routeList','placeList','assignmentList','workerList','counts'])$(id).replaceChildren();
+  for(const id of ['employeeForm','vehicleForm','routeForm','placeForm','assignForm','loginForm','recoveryForm'])$(id).reset();
+  for(const id of ['assignEmployee','assignRoute','routeSelect'])$(id).replaceChildren();
+  document.querySelectorAll('.page').forEach(el=>el.hidden=true);
+  show('app',false);show('nav',false);message('');
+}
+function lockScreen(msg=''){
+  recovering=false;resetPrivate();show('recovery',false);show('login',true);
+  $('loginMsg').textContent=msg;
+}
+async function enter(){
+  if(recovering)return;
+  const {data:{user},error:authError}=await db.auth.getUser();
+  if(!user||authError){lockScreen('Log ind med dit brugernavn og din adgangskode.');return;}
+  const {data,error}=await db.from('medarbejderprofiler').select('id,navn,rolle,aktiv').eq('id',user.id).single();
+  if(recovering)return;
+  if(error||!data?.aktiv){await db.auth.signOut({scope:'local'});lockScreen('Profil mangler eller er deaktiveret.');return;}
+  profile=data;show('login',false);show('app',true);show('nav',admin());
+  $('who').textContent=data.navn+' · '+(admin()?'Administrator':'Medarbejder');
+  page(admin()?'overview':'worker');await refresh();
+}
+function renderAdmin(){
+  const {employees:e,vehicles:v,routes:r,places:s,assignments:a}=cache;
+  const specs=[[e.length,'Medarbejdere','employees'],[v.length,'Køretøjer','vehicles'],[r.length,'Ruter','routes'],[s.length,'Steder','places'],[a.filter(t=>t.status!=='afsluttet').length,'Aktive tildelinger','assignments']];
+  $('counts').replaceChildren(...specs.map(([n,label,target])=>{
+    const b=create('button',undefined,'tile');b.type='button';b.append(create('strong',n),document.createTextNode(label+' →'));b.onclick=()=>page(target);return b;
+  }));
+  list('employeeList',e,x=>x.navn+' · '+x.brugernavn+' · '+x.rolle+' · '+(x.aktiv?'Aktiv':'Deaktiveret'));
+  list('vehicleList',v,x=>x.navn+' · '+x.type+' · '+(!x.aktiv?'Deaktiveret':cache.busy.includes(x.id)?'Optaget':'Ledig'));
+  list('routeList',r,x=>x.navn);
+  list('placeList',s,x=>x.navn+' · '+(x.adresse||'')+' · '+routeName(x.rute_id)+' · '+(x.prioritet||''));
+  options('routeSelect',r,'Vælg rute');
+  options('assignEmployee',e.filter(x=>x.aktiv),'Vælg medarbejder',x=>x.navn+' · '+x.brugernavn);
+  options('assignRoute',r.filter(x=>x.aktiv),'Vælg fast rute');
+  const box=$('assignmentList');box.replaceChildren();
+  if(!a.length)box.append(create('p','Ingen ruter tildelt endnu.','muted'));
+  for(const t of a){
+    const c=create('article',undefined,'card');
+    c.append(create('h3',routeName(t.rute_id)),create('span',statusLabel[t.status]||t.status,'status '+t.status));
+    c.append(create('p','Medarbejder: '+employeeName(t.medarbejder_id)),create('p','Køretøj: '+vehicleName(t['køretøj_id'])),create('p','Start: '+formatTime(t.startet)+' · Slut: '+formatTime(t.afsluttet)));
+    box.append(c);
   }
-});
-enter().catch(e=>$('loginMsg').textContent=e.message);
-  document.getElementById('counts').addEventListener('click', (e) => {
-  const felter = [...document.getElementById('counts').children];
-  const index = felter.findIndex(felt => felt.contains(e.target));
-  const sider = ['employees', 'vehicles', 'routes', 'places'];
-  if (index >= 0 && sider[index]) page(sider[index]);
-});
-
-const klikStyle = document.createElement('style');
-klikStyle.textContent = `
-#counts > * {
-  cursor: pointer;
-  transition: background 0.2s;
 }
-#counts > *:hover {
-  background: #d3e4f5;
+function renderWorker(){
+  const box=$('workerList');
+  const selected=new Map([...box.querySelectorAll('select[data-assignment]')].map(s=>[s.dataset.assignment,s.value]));
+  box.replaceChildren();
+  const own=cache.assignments.filter(t=>t.medarbejder_id===profile.id);
+  const open=own.filter(t=>t.status==='tildelt'||t.status==='startet');
+  if(!open.length)box.append(create('p','Du har ingen aktive tildelte ruter.','muted'));
+  for(const t of open){
+    const c=create('article',undefined,'card');
+    const route=cache.routes.find(r=>r.id===t.rute_id);
+    if(/^#[0-9a-f]{6}$/i.test(route?.farve||''))c.style.borderLeftColor=route.farve;
+    c.append(create('h3',routeName(t.rute_id)),create('span',statusLabel[t.status]||t.status,'status '+t.status));
+    const places=cache.places.filter(p=>p.rute_id===t.rute_id);
+    const details=create('details');details.open=t.status==='startet';
+    details.append(create('summary',places.length+' pladser'));
+    if(!places.length)details.append(create('p','Der er endnu ingen pladser på ruten.','muted'));
+    for(const p of places){
+      const item=create('div',undefined,'place-item');
+      item.append(create('strong',p.navn),create('p',p.adresse||'Ingen adresse'),create('p','Prioritet: '+(p.prioritet||'Ikke angivet')));
+      if(p.noter){const info=create('details');info.append(create('summary','Beskrivelse og adgang'),create('p',p.noter));item.append(info);}
+      details.append(item);
+    }
+    c.append(details);
+    if(t.status==='tildelt'){
+      const label=create('label','Vælg dit køretøj'),select=create('select');
+      select.id='vehicle-'+t.id;select.dataset.assignment=t.id;label.htmlFor=select.id;
+      select.append(new Option('Vælg køretøj',''));
+      for(const v of cache.vehicles.filter(v=>v.aktiv)){
+        const busy=cache.busy.includes(v.id);
+        const option=new Option(v.navn+' · '+v.type+' · '+(busy?'Optaget':'Ledig'),v.id);option.disabled=busy;select.append(option);
+      }
+      const previous=selected.get(t.id);
+      if(previous&&[...select.options].some(o=>o.value===previous&&!o.disabled))select.value=previous;
+      const start=create('button','Start rute');start.type='button';
+      start.disabled=!select.value||!route||route.aktiv===false;
+      select.onchange=()=>start.disabled=!select.value||!route||route.aktiv===false;
+      start.onclick=()=>routeAction(start,'start_rute',{p_tildeling_id:t.id,p_koeretoej_id:select.value},'God tur💪🏻');
+      c.append(label,select,start);
+      if(!cache.vehicles.some(v=>v.aktiv&&!cache.busy.includes(v.id)))c.append(create('p','Ingen ledige køretøjer. Tryk Opdater, når et køretøj er ledigt.','muted'));
+    }else{
+      c.append(create('p','Køretøj: '+vehicleName(t['køretøj_id'])),create('p','Startet: '+formatTime(t.startet)));
+      const finish=create('button','Afslut rute');finish.type='button';
+      finish.onclick=()=>{if(confirm('Vil du afslutte denne rute? Køretøjet bliver ledigt igen.'))routeAction(finish,'afslut_rute',{p_tildeling_id:t.id},'Ruten er afsluttet.');};
+      c.append(finish);
+    }
+    box.append(c);
+  }
+  const done=own.filter(t=>t.status==='afsluttet');
+  if(done.length){const history=create('details');history.append(create('summary','Afsluttede ture ('+done.length+')'));
+    for(const t of done)history.append(create('p',routeName(t.rute_id)+' · Afsluttet '+formatTime(t.afsluttet)));
+    box.append(history);
+  }
 }
-`;
-document.head.appendChild(klikStyle);
+async function routeAction(button,rpc,args,success){
+  if(!profile||button.disabled)return;
+  button.disabled=true;$('workerMsg').textContent='Gemmer…';
+  let ok=false;
+  try{
+    const {error}=await db.rpc(rpc,args);if(error)throw error;ok=true;
+    $('workerMsg').textContent=success;$('workerMsg').className='success';
+    await refresh();
+  }catch(e){$('workerMsg').textContent=e?.code==='23505'?'Køretøjet er allerede optaget. Vælg et andet.':fail(e);$('workerMsg').className='error';await refresh();}
+  finally{if(!ok&&button.isConnected)button.disabled=false;}
+}
+async function refresh(){
+  if(!profile)return false;
+  const id=++loadId,uid=profile.id,isAdmin=admin();
+  try{
+    const results=await Promise.all([
+      isAdmin?db.from('medarbejderprofiler').select('id,navn,brugernavn,rolle,aktiv').order('navn'):Promise.resolve({data:[]}),
+      db.from('køretøjer').select('*').order('navn'),
+      db.from('ruter').select('*').order('navn'),
+      db.from('steder').select('*').order('navn'),
+      isAdmin?db.from('rutetildelinger').select('*').order('oprettet',{ascending:false}):db.from('rutetildelinger').select('*').eq('medarbejder_id',uid).order('oprettet',{ascending:false}),
+      db.rpc('optagede_koeretoejer')
+    ]);
+    if(id!==loadId||profile?.id!==uid)return false;
+    for(const res of results)if(res.error)throw res.error;
+    const [employees,vehicles,routes,places,assignments,busy]=results.map(x=>x.data||[]);
+    cache={employees,vehicles,routes,places,assignments,busy:busy.map(x=>x.koeretoej_id)};
+    if(isAdmin)renderAdmin();renderWorker();message('');return true;
+  }catch(e){if(id===loadId){message('Kunne ikke hente oplysninger: '+fail(e));}return false;}
+}
+function formWork(id,action,report){
+  const f=$(id);
+  f.onsubmit=async e=>{
+    e.preventDefault();const button=f.querySelector('button[type="submit"],button');if(button.disabled)return;
+    button.disabled=true;report('');
+    try{await action(f)}catch(err){report(fail(err))}finally{button.disabled=false}
+  };
+}
+function mustAdmin(){if(!admin())throw Error('Kun administrator har adgang.')}
+function maySubmit(){if(!profile)throw Error('Log ind først.')}
+formWork('loginForm',async f=>{
+  const username=$('loginUsername').value.trim(),password=$('loginPassword').value;
+  try{
+    const data=await call('login',{brugernavn:username,adgangskode:password});
+    const {error}=await db.auth.setSession({access_token:data.access_token,refresh_token:data.refresh_token});if(error)throw error;
+    f.reset();await enter();
+  }finally{$('loginPassword').value='';}
+},t=>$('loginMsg').textContent=t);
+formWork('employeeForm',async f=>{
+  mustAdmin();const body={...formData(f),adgangskode:$('employeePassword').value};const {data:{session}}=await db.auth.getSession();
+  if(!session)throw Error('Log ind igen.');
+  try{await call('opret-medarbejder-',body,session.access_token);}finally{$('employeePassword').value='';}
+  f.reset();if(await refresh())message('Medarbejderen er oprettet.',true);
+},message);
+for(const [id,table] of [['vehicleForm','køretøjer'],['routeForm','ruter'],['placeForm','steder']]){
+  formWork(id,async f=>{mustAdmin();const {error}=await db.from(table).insert(formData(f));if(error)throw error;f.reset();if(await refresh())message('Gemt.',true);},message);
+}
+formWork('assignForm',async f=>{
+  mustAdmin();const medarbejder_id=$('assignEmployee').value,rute_id=$('assignRoute').value;
+  if(!cache.employees.some(x=>x.id===medarbejder_id&&x.aktiv)||!cache.routes.some(x=>x.id===rute_id&&x.aktiv))throw Error('Vælg en aktiv medarbejder og rute.');
+  if(cache.assignments.some(t=>t.medarbejder_id===medarbejder_id&&t.rute_id===rute_id&&t.status!=='afsluttet'))throw Error('Denne medarbejder har allerede en aktiv tildeling af ruten.');
+  const {error}=await db.from('rutetildelinger').insert({medarbejder_id,rute_id,status:'tildelt'});if(error)throw error;
+  f.reset();if(await refresh())message('Ruten er tildelt.',true);
+},message);
+$('logout').onclick=async()=>{try{await db.auth.signOut({scope:'local'});}finally{lockScreen();location.replace(location.pathname);}};
+for(const id of ['refresh','refreshWorker','refreshAssignments'])$(id).onclick=()=>refresh();
+document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>{page(b.dataset.page);if(['assignments','worker'].includes(b.dataset.page))refresh();});
+async function openRecovery(){
+  recovering=true;resetPrivate();show('login',false);show('recovery',true);$('recoveryMsg').textContent='';
+}
+formWork('recoveryForm',async f=>{
+  if(!recovering)throw Error('Brug et nyt nulstillingslink.');
+  const password=$('newPassword').value;
+  if(password.length<12||password!==$('repeatPassword').value)throw Error('Adgangskoderne skal være ens og mindst 12 tegn.');
+  try{const {error}=await db.auth.updateUser({password});if(error)throw error;await db.auth.signOut({scope:'local'});history.replaceState(null,'',location.pathname);lockScreen('Din adgangskode er ændret. Log ind igen.');}
+  finally{f.reset();}
+},t=>$('recoveryMsg').textContent=t);
+$('cancelRecovery').onclick=async()=>{await db.auth.signOut({scope:'local'});history.replaceState(null,'',location.pathname);lockScreen('Nulstilling annulleret.');};
+try{
+  if(!window.supabase)throw Error('Login kunne ikke indlæses. Genindlæs siden.');
+  const recoveryLink=new URLSearchParams(location.hash.slice(1)).get('type')==='recovery';
+  recovering=recoveryLink;
+  db=supabase.createClient(SUPABASE_URL,KEY);
+  db.auth.onAuthStateChange(event=>{
+    if(event==='PASSWORD_RECOVERY'){recovering=true;setTimeout(openRecovery,0);}
+    if(event==='SIGNED_OUT')setTimeout(()=>{if(!recovering)lockScreen();},0);
+  });
+  $('loginFields').disabled=false;
+  $('loginMsg').textContent='';
+  if(recoveryLink){show('login',false);show('recovery',true);$('recoveryMsg').textContent='Kontrollerer nulstillingslink…';db.auth.getSession().then(({data,error})=>{if(error||!data.session){lockScreen('Nulstillingslinket er ugyldigt eller udløbet.');}else openRecovery();}).catch(()=>lockScreen('Nulstillingslinket kunne ikke åbnes.'));}
+  else enter().catch(e=>lockScreen(fail(e)));
+}catch(e){$('loginFields').disabled=true;$('loginMsg').textContent=fail(e);}
 </script></html>
