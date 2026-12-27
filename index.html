@@ -74,6 +74,11 @@ button.tile:hover{background:#d3e4f5}button.tile:focus-visible,button:focus-visi
 .route-preview{padding:10px;background:#edf3f9;border-radius:8px;margin-bottom:12px}
 #routeEditor{scroll-margin-top:16px}#routeEditStatus:empty,#routeEditMsg:empty{display:none}
 @media(max-width:600px){.route-card-actions{justify-content:flex-start}}
+/* V20: neutral baggrund, maskinens faktiske karrosseri har valgt farve. */
+.machine-icon{display:block;width:100%;height:100%;overflow:visible}
+.vehicle-emoji{width:54px;min-width:54px;height:44px;background:#fff;border:1px solid #d5e0ec;padding:4px;box-sizing:border-box}
+.live-vehicle{width:43px;height:34px;background:#fff;border:1px solid #d5e0ec;padding:2px;box-sizing:border-box}
+.live-marker span{display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:48px;height:38px;padding:2px;background:#fff;border:1px solid #94a3b8;border-radius:10px}
 </style><header><b>❄ Dansk-Snerydning ApS</b><div>Vintertjeneste · Driftsplatform</div></header><main>
 <section id="login" class="login"><h1>Log ind</h1><form id="loginForm" method="post" onsubmit="return false"><fieldset id="loginFields" disabled style="border:0;padding:0;margin:0;min-width:0"><label>Brugernavn<input id="loginUsername" autocomplete="username" required></label><label>Adgangskode<input id="loginPassword" type="password" autocomplete="current-password" required></label><button type="submit">Log ind</button></fieldset></form><p id="loginMsg" class="error" role="alert">Indlæser login…</p></section>
 <section id="recovery" class="login" hidden><h1>Vælg ny adgangskode</h1><form id="recoveryForm" method="post" onsubmit="return false"><label>Ny adgangskode<input id="newPassword" type="password" autocomplete="new-password" minlength="12" required></label><label>Gentag adgangskode<input id="repeatPassword" type="password" autocomplete="new-password" minlength="12" required></label><button type="submit">Gem adgangskode</button><button type="button" class="secondary" id="cancelRecovery">Annuller</button></form><p id="recoveryMsg" class="error" role="alert"></p></section>
@@ -132,8 +137,8 @@ button.tile:hover{background:#d3e4f5}button.tile:focus-visible,button:focus-visi
 <label>Rutetype<select name="ruteprofil" id="vehicleNewProfile" required><option value="">Vælg rutetype</option><option value="traktor">Traktor (traktorregler)</option><option value="bil">Bil (bilregler)</option></select></label>
 <p class="muted vehicle-hint">Bruges som grundlag for fremtidig beregning af rute og køretid.</p>
 <label>Kortsymbol<select name="kort_emoji" id="vehicleNewEmoji"><option value="">Automatisk efter rutetype</option><option value="🚜">🚜 Traktor</option><option value="🚗">🚗 Bil</option><option value="🚙">🚙 Terrængående bil</option><option value="🛻">🛻 Pickup</option><option value="🚐">🚐 Varevogn</option><option value="🚚">🚚 Lastbil</option><option value="🚛">🚛 Tung lastbil</option></select></label>
-<label>Maskinfarve<select name="kort_farve" id="vehicleNewColor"><option value="">Automatisk efter maskinens navn</option><option value="groen">Grøn</option><option value="blaa">Blå</option><option value="roed">Rød</option><option value="gul">Gul</option></select></label>
-<div class="vehicle-preview"><span id="vehicleNewPreview" class="vehicle-emoji"></span><span class="muted">Sådan vises køretøjet på live-kortet.</span></div><button type="submit">Opret køretøj</button></form></details>
+<label>Maskinfarve<select name="kort_farve" id="vehicleNewColor"><option value="">Automatisk efter maskinens navn</option><option value="groen">🟢 Grøn</option><option value="blaa">🔵 Blå</option><option value="roed">🔴 Rød</option><option value="gul">🟡 Gul</option></select></label>
+<div class="vehicle-preview"><span id="vehicleNewPreview" class="vehicle-emoji"></span><span class="muted">Selve maskinen skifter farve på live-kortet.</span></div><button type="submit">Opret køretøj</button></form></details>
 <p id="vehicleMsg" role="status" aria-live="polite"></p>
 <div id="vehicleEditor" class="card" hidden><div class="split"><h3 id="vehicleEditTitle">Redigér køretøj</h3><button type="button" id="vehicleEditCancel" class="secondary">Luk</button></div>
 <form id="vehicleEditForm" method="post" onsubmit="return false"><label>Navn / model<input name="navn" required maxlength="120"></label>
@@ -141,8 +146,8 @@ button.tile:hover{background:#d3e4f5}button.tile:focus-visible,button:focus-visi
 <label>Rutetype<select name="ruteprofil" id="vehicleEditProfile" required><option value="">Vælg rutetype</option><option value="traktor">Traktor (traktorregler)</option><option value="bil">Bil (bilregler)</option></select></label>
 <p class="muted vehicle-hint">Bruges som grundlag for fremtidig beregning af rute og køretid.</p>
 <label>Kortsymbol<select name="kort_emoji" id="vehicleEditEmoji"><option value="">Automatisk efter rutetype</option><option value="🚜">🚜 Traktor</option><option value="🚗">🚗 Bil</option><option value="🚙">🚙 Terrængående bil</option><option value="🛻">🛻 Pickup</option><option value="🚐">🚐 Varevogn</option><option value="🚚">🚚 Lastbil</option><option value="🚛">🚛 Tung lastbil</option></select></label>
-<label>Maskinfarve<select name="kort_farve" id="vehicleEditColor"><option value="">Automatisk efter maskinens navn</option><option value="groen">Grøn</option><option value="blaa">Blå</option><option value="roed">Rød</option><option value="gul">Gul</option></select></label>
-<div class="vehicle-preview"><span id="vehicleEditPreview" class="vehicle-emoji"></span><span class="muted">Sådan vises køretøjet på live-kortet.</span></div><button type="submit">Gem ændringer</button></form><p id="vehicleEditMsg" role="status" aria-live="polite"></p></div>
+<label>Maskinfarve<select name="kort_farve" id="vehicleEditColor"><option value="">Automatisk efter maskinens navn</option><option value="groen">🟢 Grøn</option><option value="blaa">🔵 Blå</option><option value="roed">🔴 Rød</option><option value="gul">🟡 Gul</option></select></label>
+<div class="vehicle-preview"><span id="vehicleEditPreview" class="vehicle-emoji"></span><span class="muted">Selve maskinen skifter farve på live-kortet.</span></div><button type="submit">Gem ændringer</button></form><p id="vehicleEditMsg" role="status" aria-live="polite"></p></div>
 <h3>Aktive køretøjer</h3><div id="vehicleList"></div>
 <details id="vehicleArchive"><summary id="vehicleArchiveTitle">Tidligere køretøjer</summary><p class="muted">Deaktiverede køretøjer bliver ikke tilbudt ved rutestart. Tidligere kørte ruter bevares.</p><div id="vehicleArchiveList"></div></details>
 </section>
@@ -244,7 +249,7 @@ button.tile:hover{background:#d3e4f5}button.tile:focus-visible,button:focus-visi
 </div></div></div>
 <div class="billing-box"><div class="split"><h2>Apacta-overførsel</h2><button id="apRefresh" type="button" class="secondary">Opdater status</button></div><div class="billing-actions"><button id="apMailTest" type="button" class="secondary">Test mailforbindelse</button></div><p id="apMessage" role="status" class="muted"></p><p id="apCount" class="muted"></p><button id="apClear" type="button" class="secondary">Ryd udvalg</button><div id="apBasket"></div><p class="muted">Et PDF-bilag pr. sag sendes til sagens interne mail. Kontrollér modtagelsen i Apacta. Der oprettes ingen faktura.</p><details><summary><strong>Overførte bilag og fakturastatus</strong></summary><div id="apHistory"></div></details></div>
 </section>
-<section class="page" id="places" hidden><div class="split"><h2>Steder</h2><button type="button" class="secondary" data-page="driveHub">← Kørsel</button></div><form id="placeForm" method="post" onsubmit="return false"><label>Navn<input name="navn" required></label><label>Adresse<input name="adresse"></label><label>Fast rute<select name="rute_id" id="routeSelect" required></select></label><label>Prioritet<select name="prioritet"><option>Lav</option><option>Høj</option><option>VIP</option><option>Spare</option><option>Kun sne</option></select></label><label>Noter<input name="noter"></label><button>Opret sted</button></form><div class="place-search"><label>Søg efter pladser<input id="placeSearch" type="search" placeholder="Navn, adresse, rute eller prioritet" autocomplete="off"></label><p class="muted" id="placeSearchCount" role="status"></p></div><div id="placeList"></div></section></div><footer>Dansk-Snerydning ApS · Ruter, pladsgennemgang og GPS, driftsoverblik og fakturering · V19</footer></main><script>
+<section class="page" id="places" hidden><div class="split"><h2>Steder</h2><button type="button" class="secondary" data-page="driveHub">← Kørsel</button></div><form id="placeForm" method="post" onsubmit="return false"><label>Navn<input name="navn" required></label><label>Adresse<input name="adresse"></label><label>Fast rute<select name="rute_id" id="routeSelect" required></select></label><label>Prioritet<select name="prioritet"><option>Lav</option><option>Høj</option><option>VIP</option><option>Spare</option><option>Kun sne</option></select></label><label>Noter<input name="noter"></label><button>Opret sted</button></form><div class="place-search"><label>Søg efter pladser<input id="placeSearch" type="search" placeholder="Navn, adresse, rute eller prioritet" autocomplete="off"></label><p class="muted" id="placeSearchCount" role="status"></p></div><div id="placeList"></div></section></div><footer>Dansk-Snerydning ApS · Ruter, pladsgennemgang og GPS, driftsoverblik og fakturering · V20</footer></main><script>
 "use strict";
 const SUPABASE_URL = "https://nqssabmjjseuheqxnwnx.supabase.co";
 const KEY = "sb_publishable_99N9ap4zf13_b55Y7tAHBQ_C0TIQwrm";
@@ -411,12 +416,44 @@ function vehicleColor(v={}){
   const name=String(v.navn||'').toLowerCase();
   return /case/.test(name)?vehicleColors.roed:/john deere|fendt/.test(name)?vehicleColors.groen:/new holland|ford/.test(name)?vehicleColors.blaa:'#334e75';
 }
+/* Farvelæg selve maskinens karrosseri i stedet for emojiens baggrund.
+   Alle symboler og farver er fast defineret her; ingen brugerdata indsættes som HTML. */
+function vehicleIconMarkup(symbol,color){
+  const paint=Object.values(vehicleColors).includes(color)||color==='#334e75'?color:'#334e75';
+  const tyre=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#243040" stroke="#111827" stroke-width="1"/><circle cx="${x}" cy="${y}" r="${r*.44}" fill="#cbd5e1" stroke="#64748b" stroke-width=".7"/>`;
+  let body='';
+  switch(symbol){
+    case '🚜':
+      body=`<path d="M7 21V10h14l4 4v5h14l4 4v4H6z" fill="${paint}"/><path d="M10 10V4h13l4 4v11H10z" fill="${paint}"/><path d="M13 7h8l3 3v6H13z" fill="#dbeafe"/><path d="M8 4h16" stroke="#243040" stroke-width="2.1"/><path d="M33 18v-6h2v6" fill="#475569"/><path d="M28 21h11" stroke="#ffffff" opacity=".65"/><path d="M40 23h3v3h-3z" fill="#f8fafc"/>${tyre(12,25,7)}${tyre(36,26,4.7)}`;
+      break;
+    case '🚗':
+    case '🚙':
+      body=`<path d="${symbol==='🚙'?'M4 23V13l4-7h25l8 9 2 3v8H4z':'M4 23v-5l7-3 7-8h14l9 9 3 2v8H4z'}" fill="${paint}"/><path d="${symbol==='🚙'?'M10 9h10v7H7zm13 0h8l7 7H23z':'M18 10h5v6H12zm8 0h5l7 6H26z'}" fill="#dbeafe"/><path d="M5 19h4m30 0h4" stroke="#f8fafc" stroke-width="2"/><path d="M25 19h3" stroke="#f8fafc"/>${tyre(12,26,4.8)}${tyre(36,26,4.8)}`;
+      break;
+    case '🛻':
+      body=`<path d="M4 15h15V8h12l9 8 4 2v8H4z" fill="${paint}"/><path d="M22 10h8l7 7H22z" fill="#dbeafe"/><path d="M5 15h14v4H5z" fill="#475569"/><path d="M39 19h4" stroke="#f8fafc" stroke-width="2"/>${tyre(12,26,4.8)}${tyre(36,26,4.8)}`;
+      break;
+    case '🚐':
+      body=`<path d="M4 26V9q0-3 3-3h24l10 9 3 4v7z" fill="${paint}"/><path d="M9 10h10v7H9zm13 0h8l7 7H22z" fill="#dbeafe"/><path d="M20 18v6m20-5h3" stroke="#f8fafc"/>${tyre(12,26,4.8)}${tyre(36,26,4.8)}`;
+      break;
+    case '🚚':
+    case '🚛':
+      body=`<rect x="3" y="6" width="25" height="17" rx="1.3" fill="${paint}"/><path d="M30 11h7l7 7v8H29z" fill="${paint}"/><path d="M32 13h4l5 5h-9z" fill="#dbeafe"/><path d="M3 23h41v3H3z" fill="#475569"/><path d="M6 9h19" stroke="#ffffff" opacity=".65"/>${tyre(11,26,4.5)}${symbol==='🚛'?tyre(22,26,4.5):''}${tyre(37,26,4.5)}`;
+      break;
+    default:
+      return vehicleIconMarkup('🚗',paint);
+  }
+  return `<svg class="machine-icon" viewBox="0 0 48 34" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><g stroke="#243040" stroke-width=".9" stroke-linejoin="round" stroke-linecap="round">${body}</g></svg>`;
+}
+function paintVehicleIcon(element,symbol,color){
+  element.innerHTML=vehicleIconMarkup(symbol,color);
+}
 function vehicleProfileLabel(v){return v.ruteprofil==='traktor'?'Traktorregler':v.ruteprofil==='bil'?'Bilregler':'Rutetype ikke valgt';}
 function vehicleMessage(t,ok=false){for(const id of ['vehicleMsg','vehicleEditMsg']){$(id).textContent=t;$(id).className=ok?'success':'error';}}
 function vehiclePreview(prefix){
   const profileValue=$(prefix+'Profile').value,emoji=$(prefix+'Emoji').value;
   const v={ruteprofil:profileValue,kort_emoji:emoji,type:$(prefix+'Type').value,kort_farve:$(prefix+'Color').value,navn:$(prefix==='vehicleNew'?'vehicleForm':'vehicleEditForm').elements.navn.value};
-  const preview=$(prefix+'Preview');preview.textContent=vehicleEmoji(v);preview.style.background=vehicleColor(v);
+  const preview=$(prefix+'Preview');paintVehicleIcon(preview,vehicleEmoji(v),vehicleColor(v));
   preview.title=validVehicleColor(v.kort_farve)?vehicleColorLabels[v.kort_farve]:'Automatisk farve';
 }
 function closeVehicleEditor(){editingVehicleId='';$('vehicleEditForm').reset();show('vehicleEditor',false);}
@@ -455,7 +492,7 @@ function renderVehicles(rows){
     for(const v of items){
       const busy=cache.busy.includes(v.id)||cache.assignments.some(t=>t.status==='startet'&&t['køretøj_id']===v.id);
       const c=create('article',undefined,'card'),head=create('div',undefined,'split'),title=create('div',undefined,'vehicle-card-title');
-      const icon=create('span',vehicleEmoji(v),'vehicle-emoji');icon.style.background=vehicleColor(v);icon.title=validVehicleColor(v.kort_farve)?vehicleColorLabels[v.kort_farve]:'Automatisk farve';title.append(icon,create('h3',v.navn));head.append(title,create('span',v.aktiv?(busy?'Optaget':'Ledig'):'Deaktiveret','status '+(busy?'startet':!v.aktiv?'afsluttet':'')));
+      const icon=create('span',undefined,'vehicle-emoji');paintVehicleIcon(icon,vehicleEmoji(v),vehicleColor(v));icon.title=validVehicleColor(v.kort_farve)?vehicleColorLabels[v.kort_farve]:'Automatisk farve';title.append(icon,create('h3',v.navn));head.append(title,create('span',v.aktiv?(busy?'Optaget':'Ledig'):'Deaktiveret','status '+(busy?'startet':!v.aktiv?'afsluttet':'')));
       c.append(head,create('p',v.type+' · '+vehicleProfileLabel(v)+' · '+(validVehicleColor(v.kort_farve)?vehicleColorLabels[v.kort_farve]:'Automatisk farve')));
       if(!v.ruteprofil)c.append(create('p','Redigér for at vælge traktor- eller bilregler.','muted'));
       const actions=create('div'),edit=create('button','Redigér','secondary');edit.type='button';edit.onclick=()=>openVehicleEditor(v);actions.append(edit);
@@ -540,7 +577,7 @@ function renderWorker(){
       select.append(new Option('Vælg køretøj',''));
       for(const v of cache.vehicles.filter(v=>v.aktiv)){
         const busy=cache.busy.includes(v.id);
-        const option=new Option(vehicleEmoji(v)+' '+v.navn+' · '+v.type+' · '+(busy?'Optaget':'Ledig'),v.id);option.disabled=busy;select.append(option);
+        const option=new Option(v.navn+' · '+v.type+(validVehicleColor(v.kort_farve)?' · '+vehicleColorLabels[v.kort_farve]:'')+' · '+(busy?'Optaget':'Ledig'),v.id);option.disabled=busy;select.append(option);
       }
       const previous=selected.get(t.id);
       if(previous&&[...select.options].some(o=>o.value===previous&&!o.disabled))select.value=previous;
@@ -2113,7 +2150,7 @@ function renderFleetAdmin(fit=false){
     const sig=signals.get(r.tildeling_id),n=Math.max(0,Number(r.antal)||0),done=Math.max(0,Number(r.faerdige)||0),percent=n?Math.min(100,Math.round(100*done/n)):0,sym=fleetSymbol(r);
     const b=create('button',undefined,'live-driver'),on=fleetFilter.type==='tour'&&fleetFilter.id===r.tildeling_id;
     b.type='button';b.style.borderLeftColor=fleetRouteColor(r);b.setAttribute('aria-pressed',String(on));
-    const top=create('div',undefined,'live-driver-head'),veh=create('span',sym.symbol,'live-vehicle');veh.style.background=sym.color;
+    const top=create('div',undefined,'live-driver-head'),veh=create('span',undefined,'live-vehicle');paintVehicleIcon(veh,sym.symbol,sym.color);
     top.append(veh,create('strong',r.medarbejder),create('span',percent+' %','live-pct'));
     const bar=create('div',undefined,'work-progress'),fill=create('span');fill.style.width=percent+'%';bar.append(fill);
     const signal=create('span',undefined,'live-signal '+(sig.good?'good':sig.valid?'warn':'off'));
@@ -2139,7 +2176,7 @@ function renderFleetAdmin(fit=false){
   for(const r of shown){
     const sig=signals.get(r.tildeling_id);if(!sig.valid)continue;
     const sym=fleetSymbol(r),xy=[r.lat,r.lng];
-    const marker=window.L.marker(xy,{zIndexOffset:1000,opacity:sig.fresh?1:.55,icon:window.L.divIcon({className:'live-marker',html:'<span style="background:'+sym.color+'">'+sym.symbol+'</span>',iconSize:[38,33],iconAnchor:[19,16]})}).addTo(state.markers);
+    const marker=window.L.marker(xy,{zIndexOffset:1000,opacity:sig.fresh?1:.55,icon:window.L.divIcon({className:'live-marker',html:'<span>'+vehicleIconMarkup(sym.symbol,sym.color)+'</span>',iconSize:[48,38],iconAnchor:[24,19]})}).addTo(state.markers);
     const label=create('span',r.medarbejder+' · '+r.rute+' · '+(Number(r.antal)?Math.round(100*Number(r.faerdige)/Number(r.antal)):0)+' %');
     marker.bindTooltip(label,{direction:'top',offset:[0,-15]});marker.on('click',()=>setFleetFilter('tour',r.tildeling_id));
   }
@@ -2174,10 +2211,10 @@ function renderWorkerFleet(rows,fit=false){
   for(const r of rows){
     const percent=Number(r.antal)?Math.round(100*Number(r.faerdige)/Number(r.antal)):0;
     const valid=validPoint(r.lat,r.lng),fresh=valid&&Date.now()-new Date(r.sidst_set).getTime()<45000,sym=fleetSymbol(r);
-    const line=create('div',undefined,'fleet-item'),info=create('div'),heading=create('div',undefined,'vehicle-card-title'),icon=create('span',sym.symbol,'live-vehicle');icon.style.background=sym.color;heading.append(icon,create('strong',r.medarbejder));info.append(heading,create('p',r.rute+' · '+(r.koeretoej||''),'muted'),create('p',r.faerdige+' af '+r.antal+' færdige · '+percent+' %'),create('p',valid?(fresh?'GPS aktiv':'Sidst set')+' · '+formatTime(r.sidst_set)+' · ±'+Math.round(r.accuracy)+' m':'Ingen frisk GPS-position','muted'));line.append(info);
+    const line=create('div',undefined,'fleet-item'),info=create('div'),heading=create('div',undefined,'vehicle-card-title'),icon=create('span',undefined,'live-vehicle');paintVehicleIcon(icon,sym.symbol,sym.color);heading.append(icon,create('strong',r.medarbejder));info.append(heading,create('p',r.rute+' · '+(r.koeretoej||''),'muted'),create('p',r.faerdige+' af '+r.antal+' færdige · '+percent+' %'),create('p',valid?(fresh?'GPS aktiv':'Sidst set')+' · '+formatTime(r.sidst_set)+' · ±'+Math.round(r.accuracy)+' m':'Ingen frisk GPS-position','muted'));line.append(info);
     if(state&&valid){
       const xy=[r.lat,r.lng];points.push(xy);if(r.medarbejder_id===profile.id)own=xy;
-      const marker=window.L.marker(xy,{opacity:fresh?1:.6,icon:window.L.divIcon({className:'live-marker',html:'<span style="background:'+sym.color+'">'+sym.symbol+'</span>',iconSize:[38,33],iconAnchor:[19,16]})}).addTo(state.markers);
+      const marker=window.L.marker(xy,{opacity:fresh?1:.6,icon:window.L.divIcon({className:'live-marker',html:'<span>'+vehicleIconMarkup(sym.symbol,sym.color)+'</span>',iconSize:[48,38],iconAnchor:[24,19]})}).addTo(state.markers);
       marker.bindTooltip(create('span',r.medarbejder+' · '+percent+' %'));
       const b=create('button','Vis','secondary');b.onclick=()=>{$('followGPS').checked=false;state.map.setView(xy,16);};line.append(b);
     }
