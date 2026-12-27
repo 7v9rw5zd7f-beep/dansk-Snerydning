@@ -24,6 +24,22 @@ button.tile:hover{background:#d3e4f5}button.tile:focus-visible,button:focus-visi
 .prio{font-weight:650}.prio.vip{color:#972423}.prio.high{color:#925410}
 .selected-total{font-weight:700;color:#18324e}
 @media(max-width:720px){.route-columns{grid-template-columns:1fr}.route-panel .place-scroll{max-height:370px}}
+
+.prio.spare{color:#5d527e}.review-route{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.review-route h3{margin:0 0 7px}.review-route p{margin:0}
+.review-progress{height:9px;background:#dce7f3;border-radius:20px;overflow:hidden;margin:12px 0}
+.review-progress span{display:block;height:100%;background:#20a568;transition:width .2s}
+.review-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:16px;margin-top:16px}
+.review-list{max-height:590px;overflow:auto;min-width:0}
+.review-item{display:block;text-align:left;width:100%;background:white;color:#14263d;border:1px solid #d6e0ea;border-left:5px solid #205da8;margin:0 0 6px;padding:12px;white-space:normal;overflow-wrap:anywhere}
+.review-item.active{background:#e2eefc;outline:2px solid #205da8;outline-offset:-2px}
+.review-item p{margin:4px 0;font-size:13px}.review-item strong{display:block}
+.review-editor{border:1px solid #d6e0ea;background:#f8fafc;padding:16px;border-radius:12px;min-width:0}
+.review-editor textarea{width:100%;border:1px solid #aebdcd;border-radius:8px;font:inherit;padding:12px;min-height:110px;margin:5px 0 12px}
+.review-actions{display:flex;flex-wrap:wrap;gap:8px}.review-actions button{margin:0}
+.review-editor .checkline{display:flex;align-items:center;gap:10px;font-weight:600;margin:8px 0 15px}
+.review-editor .checkline input{width:21px;height:21px;margin:0;accent-color:#205da8}
+@media(max-width:720px){.review-layout{grid-template-columns:1fr}.review-list{max-height:260px}}
 </style><header><b>❄ Dansk-Snerydning ApS</b><div>Vintertjeneste · Driftsplatform</div></header><main>
 <section id="login" class="login"><h1>Log ind</h1><form id="loginForm" method="post" onsubmit="return false"><fieldset id="loginFields" disabled style="border:0;padding:0;margin:0;min-width:0"><label>Brugernavn<input id="loginUsername" autocomplete="username" required></label><label>Adgangskode<input id="loginPassword" type="password" autocomplete="current-password" required></label><button type="submit">Log ind</button></fieldset></form><p id="loginMsg" class="error" role="alert">Indlæser login…</p></section>
 <section id="recovery" class="login" hidden><h1>Vælg ny adgangskode</h1><form id="recoveryForm" method="post" onsubmit="return false"><label>Ny adgangskode<input id="newPassword" type="password" autocomplete="new-password" minlength="12" required></label><label>Gentag adgangskode<input id="repeatPassword" type="password" autocomplete="new-password" minlength="12" required></label><button type="submit">Gem adgangskode</button><button type="button" class="secondary" id="cancelRecovery">Annuller</button></form><p id="recoveryMsg" class="error" role="alert"></p></section>
@@ -56,8 +72,31 @@ button.tile:hover{background:#d3e4f5}button.tile:focus-visible,button:focus-visi
 <section class="page" id="overview" hidden><h1>Driftsoverblik</h1><div class="grid" id="counts"></div><p class="muted">Livekort og GPS er ikke installeret endnu.</p><button id="refresh">Opdater</button></section>
 <section class="page" id="employees" hidden><h2>Medarbejdere</h2><form id="employeeForm" method="post" onsubmit="return false"><label>Navn<input name="navn" required></label><label>Brugernavn<input name="brugernavn" pattern="[a-zA-Z0-9._\-]{3,40}" required></label><label>Midlertidig adgangskode<input id="employeePassword" type="password" minlength="12" autocomplete="new-password" required></label><label>Rolle<select name="rolle"><option value="medarbejder">Medarbejder</option><option value="admin">Administrator</option></select></label><button>Opret konto</button></form><div id="employeeList"></div></section>
 <section class="page" id="vehicles" hidden><h2>Køretøjer</h2><form id="vehicleForm" method="post" onsubmit="return false"><label>Navn / model<input name="navn" required></label><label>Type<select name="type"><option>Sti-maskine</option><option>Kun sneskraber</option><option>Traktor med plov</option><option>Traktor med plov og salter</option><option>Saltbil</option></select></label><button>Opret køretøj</button></form><div id="vehicleList"></div></section>
-<section class="page" id="routes" hidden><h2>Faste ruter</h2><form id="routeForm" method="post" onsubmit="return false"><label>Rutenavn<input name="navn" required></label><label>Farve<input name="farve" type="color" value="#205da8"></label><button>Opret rute</button></form><div id="routeList"></div></section>
-<section class="page" id="places" hidden><h2>Steder</h2><form id="placeForm" method="post" onsubmit="return false"><label>Navn<input name="navn" required></label><label>Adresse<input name="adresse"></label><label>Fast rute<select name="rute_id" id="routeSelect" required></select></label><label>Prioritet<select name="prioritet"><option>Lav</option><option>Høj</option><option>VIP</option></select></label><label>Noter<input name="noter"></label><button>Opret sted</button></form><div id="placeList"></div></section></div><footer>Dansk-Snerydning ApS · Rutetildeling med pladsudvalg</footer></main><script>
+<section class="page" id="routes" hidden><h2>Faste ruter</h2><form id="routeForm" method="post" onsubmit="return false"><label>Rutenavn<input name="navn" required></label><label>Farve<input name="farve" type="color" value="#205da8"></label><button>Opret rute</button></form><div id="routeList"></div>
+<div id="reviewPanel" hidden>
+  <div class="split"><h2 id="reviewHeading">Gennemgå pladser</h2><button id="closeReview" class="secondary" type="button">Luk gennemgang</button></div>
+  <label>Fast rute<select id="reviewRoute"></select></label>
+  <div class="split"><strong id="reviewProgressText"></strong><span id="reviewPosition" class="muted"></span></div>
+  <div class="review-progress"><span id="reviewProgressBar"></span></div>
+  <div class="review-layout">
+    <div id="reviewList" class="review-list"></div>
+    <div class="review-editor" id="reviewEditor" hidden>
+      <h3 id="reviewPlaceHeading">Redigér plads</h3>
+      <form id="reviewForm" method="post" onsubmit="return false">
+        <label>Pladsnavn<input id="reviewName" maxlength="300" required></label>
+        <label>Adresse<input id="reviewAddress" maxlength="500"></label>
+        <label>Prioritet<select id="reviewPriority"><option>Lav</option><option>Høj</option><option>VIP</option><option>Spare</option></select></label>
+        <label>Beskrivelse / adgang<textarea id="reviewNotes" maxlength="12000"></textarea></label>
+        <label class="checkline"><input id="reviewDone" type="checkbox"> Gennemgået</label>
+        <div class="review-actions"><button type="submit" id="saveReview">Gem ændringer</button><button type="button" id="confirmReview">Godkend og næste</button></div>
+      </form>
+      <p class="muted">Gennemgået betyder, at oplysningerne er kontrolleret. GPS og indtegning kommer senere.</p>
+      <div class="review-actions"><button type="button" class="secondary" id="prevPlace">← Forrige</button><button type="button" class="secondary" id="nextPlace">Næste →</button></div>
+    </div>
+  </div>
+  <p id="reviewMsg" role="status"></p>
+</div></section>
+<section class="page" id="places" hidden><h2>Steder</h2><form id="placeForm" method="post" onsubmit="return false"><label>Navn<input name="navn" required></label><label>Adresse<input name="adresse"></label><label>Fast rute<select name="rute_id" id="routeSelect" required></select></label><label>Prioritet<select name="prioritet"><option>Lav</option><option>Høj</option><option>VIP</option><option>Spare</option></select></label><label>Noter<input name="noter"></label><button>Opret sted</button></form><div id="placeList"></div></section></div><footer>Dansk-Snerydning ApS · Ruter og pladsgennemgang</footer></main><script>
 "use strict";
 const SUPABASE_URL = "https://nqssabmjjseuheqxnwnx.supabase.co";
 const KEY = "sb_publishable_99N9ap4zf13_b55Y7tAHBQ_C0TIQwrm";
@@ -69,6 +108,7 @@ const create=(tag,value,cls)=>{const e=document.createElement(tag);if(value!==un
 const admin=()=>profile?.rolle==='admin';
 let db,profile=null,currentPage=null,recovering=false,loadId=0;
 let draftBase='',draft=new Map(),assigning=false;
+let reviewRouteId='',reviewPlaceId='',reviewDirty=false,reviewSaving=false;
 let cache={employees:[],vehicles:[],routes:[],places:[],assignments:[],busy:[],snapshots:[]};
 function fail(e){return e?.message||'Der opstod en fejl.'}
 const formatTime=t=>t?new Date(t).toLocaleString('da-DK',{timeZone:'Europe/Copenhagen',dateStyle:'short',timeStyle:'short'}):'—';
@@ -99,10 +139,10 @@ async function call(name,body,token){
   return data;
 }
 function resetPrivate(){
-  loadId++;draftBase='';draft.clear();assignMessage('');profile=null;currentPage=null;cache={employees:[],vehicles:[],routes:[],places:[],assignments:[],busy:[],snapshots:[]};
-  for(const id of ['employeeList','vehicleList','routeList','placeList','assignmentList','workerList','counts','draftList','sourceList'])$(id).replaceChildren();
-  for(const id of ['employeeForm','vehicleForm','routeForm','placeForm','assignForm','loginForm','recoveryForm'])$(id).reset();
-  for(const id of ['assignEmployee','assignRoute','sourceRoute','routeSelect'])$(id).replaceChildren();
+  loadId++;draftBase='';draft.clear();assignMessage('');reviewRouteId='';reviewPlaceId='';reviewDirty=false;reviewMessage('');show('reviewPanel',false);show('reviewEditor',false);profile=null;currentPage=null;cache={employees:[],vehicles:[],routes:[],places:[],assignments:[],busy:[],snapshots:[]};
+  for(const id of ['employeeList','vehicleList','routeList','placeList','assignmentList','workerList','counts','draftList','sourceList','reviewList'])$(id).replaceChildren();
+  for(const id of ['employeeForm','vehicleForm','routeForm','placeForm','assignForm','loginForm','recoveryForm','reviewForm'])$(id).reset();
+  for(const id of ['assignEmployee','assignRoute','sourceRoute','routeSelect','reviewRoute'])$(id).replaceChildren();
   document.querySelectorAll('.page').forEach(el=>el.hidden=true);
   show('app',false);show('nav',false);message('');
 }
@@ -129,8 +169,9 @@ function renderAdmin(){
   }));
   list('employeeList',e,x=>x.navn+' · '+x.brugernavn+' · '+x.rolle+' · '+(x.aktiv?'Aktiv':'Deaktiveret'));
   list('vehicleList',v,x=>x.navn+' · '+x.type+' · '+(!x.aktiv?'Deaktiveret':cache.busy.includes(x.id)?'Optaget':'Ledig'));
-  list('routeList',r,x=>x.navn);
-  list('placeList',s,x=>x.navn+' · '+(x.adresse||'')+' · '+routeName(x.rute_id)+' · '+(x.prioritet||''));
+  renderRouteReviewList();
+  renderAllPlaces();
+  if(reviewRouteId)renderReview(false);
   options('routeSelect',r,'Vælg rute');
   options('assignEmployee',e.filter(x=>x.aktiv),'Vælg medarbejder',x=>x.navn+' · '+x.brugernavn);
   options('assignRoute',r.filter(x=>x.aktiv),'Vælg fast rute');
@@ -269,10 +310,109 @@ formWork('employeeForm',async f=>{
 for(const [id,table] of [['vehicleForm','køretøjer'],['routeForm','ruter'],['placeForm','steder']]){
   formWork(id,async f=>{mustAdmin();const {error}=await db.from(table).insert(formData(f));if(error)throw error;f.reset();if(await refresh())message('Gemt.',true);},message);
 }
+function placesForRoute(id){
+  return cache.places.filter(p=>p.rute_id===id).sort((a,b)=>{
+    const x=a.import_raekkefoelge??Number.MAX_SAFE_INTEGER,y=b.import_raekkefoelge??Number.MAX_SAFE_INTEGER;
+    return x-y||String(a.navn).localeCompare(String(b.navn),'da')||String(a.id).localeCompare(String(b.id));
+  });
+}
+function reviewMessage(t,ok=false){$('reviewMsg').textContent=t;$('reviewMsg').className=ok?'success':'error';}
+function renderRouteReviewList(){
+  const el=$('routeList');el.replaceChildren();
+  if(!cache.routes.length)el.append(create('p','Ingen ruter endnu.','muted'));
+  for(const r of cache.routes){
+    const ps=placesForRoute(r.id),done=ps.filter(p=>p.gennemgaaet).length;
+    const card=create('article',undefined,'card review-route');
+    if(/^#[0-9a-f]{6}$/i.test(r.farve||''))card.style.borderLeftColor=r.farve;
+    const info=create('div');info.append(create('h3',r.navn),create('p',done+' af '+ps.length+' pladser gennemgået','muted'));
+    const b=create('button','Gennemgå pladser');b.type='button';b.onclick=()=>openReview(r.id);
+    card.append(info,b);el.append(card);
+  }
+  options('reviewRoute',cache.routes,'Vælg fast rute');
+  if(reviewRouteId)$('reviewRoute').value=reviewRouteId;
+}
+function renderAllPlaces(){
+  const el=$('placeList');el.replaceChildren();
+  if(!cache.places.length)el.append(create('p','Ingen registreringer endnu.','muted'));
+  for(const p of cache.places){
+    const card=create('div',undefined,'item split'),info=create('div');
+    info.append(create('strong',p.navn),create('p',(p.adresse||'Adresse mangler')+' · '+routeName(p.rute_id)+' · '+(p.prioritet||'')+' · '+(p.gennemgaaet?'Gennemgået':'Ikke gennemgået'),'muted'));
+    const b=create('button','Redigér','secondary');b.type='button';b.onclick=()=>openReview(p.rute_id,p.id);card.append(info,b);el.append(card);
+  }
+}
+function canLeaveReview(){return !reviewSaving&&(!reviewDirty||confirm('Du har ugemte ændringer. Vil du fortsætte uden at gemme?'));}
+function openReview(rid,pid){
+  if(!admin()||!canLeaveReview())return;
+  if(!cache.routes.some(r=>r.id===rid))return;
+  reviewRouteId=rid;const ps=placesForRoute(rid);
+  reviewPlaceId=ps.some(p=>p.id===pid)?pid:(ps.find(p=>!p.gennemgaaet)||ps[0])?.id||'';
+  reviewDirty=false;reviewMessage('');page('routes');renderReview(true);
+  if($('reviewPanel').scrollIntoView)$('reviewPanel').scrollIntoView({block:'start',behavior:'smooth'});
+}
+function selectReviewPlace(pid){
+  if(pid===reviewPlaceId)return;
+  if(!canLeaveReview())return;
+  if(!placesForRoute(reviewRouteId).some(p=>p.id===pid))return;
+  reviewPlaceId=pid;reviewDirty=false;reviewMessage('');renderReview(true);
+}
+function renderReview(fill){
+  if(!admin()||!reviewRouteId)return;
+  if(!cache.routes.some(r=>r.id===reviewRouteId)){reviewRouteId='';reviewPlaceId='';show('reviewPanel',false);return;}
+  show('reviewPanel',true);$('reviewRoute').value=reviewRouteId;
+  $('reviewHeading').textContent=routeName(reviewRouteId)+' – gennemgå pladser';
+  const ps=placesForRoute(reviewRouteId),done=ps.filter(p=>p.gennemgaaet).length;
+  if(!ps.some(p=>p.id===reviewPlaceId)){reviewPlaceId=ps[0]?.id||'';fill=true;reviewDirty=false;}
+  $('reviewProgressText').textContent=done+' af '+ps.length+' gennemgået';$('reviewProgressBar').style.width=(ps.length?100*done/ps.length:0)+'%';
+  const box=$('reviewList');box.replaceChildren();
+  for(const p of ps){
+    const b=create('button',undefined,'review-item'+(p.id===reviewPlaceId?' active':''));b.type='button';b.disabled=reviewSaving;b.style.borderLeftColor=colorFor(p);
+    b.append(create('strong',(p.gennemgaaet?'✓ ':'')+p.navn),create('p',(p.adresse||'Adresse mangler')+' · '+(p.prioritet||'Ikke angivet')),create('p',p.gennemgaaet?'Gennemgået':'Ikke gennemgået','muted'));
+    b.onclick=()=>selectReviewPlace(p.id);box.append(b);
+  }
+  const i=ps.findIndex(p=>p.id===reviewPlaceId);$('reviewPosition').textContent=i<0?'':('Plads '+(i+1)+' af '+ps.length);
+  show('reviewEditor',i>=0);
+  if(i<0){box.append(create('p','Denne rute har ingen pladser.','muted'));return;}
+  const p=ps[i];$('reviewPlaceHeading').textContent=p.navn;
+  $('prevPlace').disabled=reviewSaving||i===0;$('nextPlace').disabled=reviewSaving||i===ps.length-1;
+  if(fill||!reviewDirty){
+    $('reviewName').value=p.navn||'';$('reviewAddress').value=p.adresse||'';
+    $('reviewPriority').value=['Lav','Høj','VIP','Spare'].find(x=>x.toLowerCase()===String(p.prioritet).toLowerCase())||'Lav';
+    $('reviewNotes').value=p.noter||'';$('reviewDone').checked=p.gennemgaaet===true;reviewDirty=false;
+  }
+}
+$('reviewRoute').onchange=()=>{const rid=$('reviewRoute').value;if(rid!==reviewRouteId){openReview(rid);$('reviewRoute').value=reviewRouteId;}};
+$('closeReview').onclick=()=>{if(canLeaveReview()){reviewRouteId='';reviewPlaceId='';reviewDirty=false;$('reviewForm').reset();show('reviewPanel',false);}};
+for(const id of ['reviewName','reviewAddress','reviewPriority','reviewNotes','reviewDone']){$(id).oninput=()=>{reviewDirty=true;};$(id).onchange=()=>{reviewDirty=true;};}
+$('prevPlace').onclick=()=>{const ps=placesForRoute(reviewRouteId),i=ps.findIndex(p=>p.id===reviewPlaceId);if(i>0)selectReviewPlace(ps[i-1].id);};
+$('nextPlace').onclick=()=>{const ps=placesForRoute(reviewRouteId),i=ps.findIndex(p=>p.id===reviewPlaceId);if(i>=0&&i<ps.length-1)selectReviewPlace(ps[i+1].id);};
+async function savePlaceReview(andNext){
+  if(!admin()||reviewSaving||!reviewPlaceId)return;
+  if(!$('reviewForm').reportValidity())return;
+  const uid=profile.id,rid=reviewRouteId,pid=reviewPlaceId;
+  const ps=placesForRoute(rid),i=ps.findIndex(p=>p.id===pid);
+  const fields={p_sted_id:pid,p_navn:$('reviewName').value.trim(),p_adresse:$('reviewAddress').value.trim(),p_prioritet:$('reviewPriority').value,p_noter:$('reviewNotes').value,p_gennemgaaet:andNext||$('reviewDone').checked};
+  if(!fields.p_navn){reviewMessage('Pladsnavnet må ikke være tomt.');return;}
+  reviewSaving=true;const controls=['reviewRoute','closeReview','saveReview','confirmReview','prevPlace','nextPlace','reviewName','reviewAddress','reviewPriority','reviewNotes','reviewDone'];for(const id of controls)$(id).disabled=true;
+  renderReview(false);reviewMessage('Gemmer…');
+  try{
+    const {error}=await db.rpc('rediger_plads',fields);if(error)throw error;
+    if(profile?.id!==uid)return;
+    const record=cache.places.find(p=>p.id===pid);
+    if(record)Object.assign(record,{navn:fields.p_navn,adresse:fields.p_adresse,prioritet:fields.p_prioritet,noter:fields.p_noter,gennemgaaet:fields.p_gennemgaaet});
+    reviewDirty=false;
+    const next=ps[i+1];
+    if(andNext&&next)reviewPlaceId=next.id;
+    await refresh();
+    if(profile?.id===uid)reviewMessage(andNext&&!next?'Gemt. Du er nået til sidste plads på ruten.':'Pladsen er gemt.',true);
+  }catch(err){if(profile?.id===uid)reviewMessage(fail(err));}
+  finally{reviewSaving=false;for(const id of controls)$(id).disabled=false;if(profile?.id===uid)renderReview(false);}
+}
+$('reviewForm').onsubmit=e=>{e.preventDefault();return savePlaceReview(false);};
+$('confirmReview').onclick=()=>savePlaceReview(true);
 function assignMessage(t,good=false){$('assignmentMsg').textContent=t;$('assignmentMsg').className=good?'success':'error';}
 function eligiblePlaces(){return cache.places.filter(p=>cache.routes.some(r=>r.id===p.rute_id&&r.aktiv));}
 function colorFor(p){const color=p.farve||cache.routes.find(r=>r.id===p.rute_id)?.farve;return /^#[0-9a-f]{6}$/i.test(color||'')?color:'#205da8';}
-function priority(p){const name=p.prioritet||'Ikke angivet';const k=name.toLowerCase();return create('p','Prioritet: '+name,'prio '+(k==='vip'?'vip':k==='høj'?'high':''));}
+function priority(p){const name=p.prioritet||'Ikke angivet';const k=name.toLowerCase();return create('p','Prioritet: '+name,'prio '+(k==='vip'?'vip':k==='høj'?'high':k==='spare'?'spare':''));}
 function createPlaceInfo(p,snapshot){
   const item=create('div',undefined,'draft-place');item.style.borderLeftColor=colorFor(p);
   const info=create('div',undefined,'info');info.append(create('h4',p.navn),create('p',p.adresse||'Ingen adresse'),priority(p),create('p',snapshot?p.oprindelig_rute_navn:routeName(p.rute_id),'origin-tag'));
@@ -285,7 +425,7 @@ function changeBase(){
   if(wanted===draftBase)return;
   if(draftBase&&draft.size&&!confirm('Skift fast rute? Det nuværende pladsudvalg bliver nulstillet.')){$('assignRoute').value=draftBase;return;}
   draftBase=wanted;draft.clear();
-  for(const p of eligiblePlaces().filter(p=>p.rute_id===draftBase))draft.set(p.id,true);
+  for(const p of placesForRoute(draftBase).filter(p=>eligiblePlaces().some(x=>x.id===p.id)))draft.set(p.id,true);
   options('sourceRoute',cache.routes.filter(r=>r.aktiv&&r.id!==draftBase),'Vælg en anden rute');
   assignMessage('');renderDraft();
 }
@@ -320,7 +460,7 @@ function renderSource(){
   if(!draftBase){right.append(create('p','Vælg medarbejderens faste rute først.','muted'));return;}
   const source=$('sourceRoute').value;
   if(!source){right.append(create('p','Vælg en anden fast rute.','muted'));return;}
-  const list=eligiblePlaces().filter(p=>p.rute_id===source);
+  const list=placesForRoute(source).filter(p=>eligiblePlaces().some(x=>x.id===p.id));
   if(!list.length)right.append(create('p','Ingen pladser på denne rute.','muted'));
   for(const p of list){
     const card=createPlaceInfo(p,false);const isAdded=draft.get(p.id)===true;
