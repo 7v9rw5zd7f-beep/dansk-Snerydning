@@ -132,6 +132,7 @@ button.tile:hover{background:#d3e4f5}button.tile:focus-visible,button:focus-visi
 <label>Rutetype<select name="ruteprofil" id="vehicleNewProfile" required><option value="">Vælg rutetype</option><option value="traktor">Traktor (traktorregler)</option><option value="bil">Bil (bilregler)</option></select></label>
 <p class="muted vehicle-hint">Bruges som grundlag for fremtidig beregning af rute og køretid.</p>
 <label>Kortsymbol<select name="kort_emoji" id="vehicleNewEmoji"><option value="">Automatisk efter rutetype</option><option value="🚜">🚜 Traktor</option><option value="🚗">🚗 Bil</option><option value="🚙">🚙 Terrængående bil</option><option value="🛻">🛻 Pickup</option><option value="🚐">🚐 Varevogn</option><option value="🚚">🚚 Lastbil</option><option value="🚛">🚛 Tung lastbil</option></select></label>
+<label>Maskinfarve<select name="kort_farve" id="vehicleNewColor"><option value="">Automatisk efter maskinens navn</option><option value="groen">Grøn</option><option value="blaa">Blå</option><option value="roed">Rød</option><option value="gul">Gul</option></select></label>
 <div class="vehicle-preview"><span id="vehicleNewPreview" class="vehicle-emoji"></span><span class="muted">Sådan vises køretøjet på live-kortet.</span></div><button type="submit">Opret køretøj</button></form></details>
 <p id="vehicleMsg" role="status" aria-live="polite"></p>
 <div id="vehicleEditor" class="card" hidden><div class="split"><h3 id="vehicleEditTitle">Redigér køretøj</h3><button type="button" id="vehicleEditCancel" class="secondary">Luk</button></div>
@@ -140,6 +141,7 @@ button.tile:hover{background:#d3e4f5}button.tile:focus-visible,button:focus-visi
 <label>Rutetype<select name="ruteprofil" id="vehicleEditProfile" required><option value="">Vælg rutetype</option><option value="traktor">Traktor (traktorregler)</option><option value="bil">Bil (bilregler)</option></select></label>
 <p class="muted vehicle-hint">Bruges som grundlag for fremtidig beregning af rute og køretid.</p>
 <label>Kortsymbol<select name="kort_emoji" id="vehicleEditEmoji"><option value="">Automatisk efter rutetype</option><option value="🚜">🚜 Traktor</option><option value="🚗">🚗 Bil</option><option value="🚙">🚙 Terrængående bil</option><option value="🛻">🛻 Pickup</option><option value="🚐">🚐 Varevogn</option><option value="🚚">🚚 Lastbil</option><option value="🚛">🚛 Tung lastbil</option></select></label>
+<label>Maskinfarve<select name="kort_farve" id="vehicleEditColor"><option value="">Automatisk efter maskinens navn</option><option value="groen">Grøn</option><option value="blaa">Blå</option><option value="roed">Rød</option><option value="gul">Gul</option></select></label>
 <div class="vehicle-preview"><span id="vehicleEditPreview" class="vehicle-emoji"></span><span class="muted">Sådan vises køretøjet på live-kortet.</span></div><button type="submit">Gem ændringer</button></form><p id="vehicleEditMsg" role="status" aria-live="polite"></p></div>
 <h3>Aktive køretøjer</h3><div id="vehicleList"></div>
 <details id="vehicleArchive"><summary id="vehicleArchiveTitle">Tidligere køretøjer</summary><p class="muted">Deaktiverede køretøjer bliver ikke tilbudt ved rutestart. Tidligere kørte ruter bevares.</p><div id="vehicleArchiveList"></div></details>
@@ -242,7 +244,7 @@ button.tile:hover{background:#d3e4f5}button.tile:focus-visible,button:focus-visi
 </div></div></div>
 <div class="billing-box"><div class="split"><h2>Apacta-overførsel</h2><button id="apRefresh" type="button" class="secondary">Opdater status</button></div><div class="billing-actions"><button id="apMailTest" type="button" class="secondary">Test mailforbindelse</button></div><p id="apMessage" role="status" class="muted"></p><p id="apCount" class="muted"></p><button id="apClear" type="button" class="secondary">Ryd udvalg</button><div id="apBasket"></div><p class="muted">Et PDF-bilag pr. sag sendes til sagens interne mail. Kontrollér modtagelsen i Apacta. Der oprettes ingen faktura.</p><details><summary><strong>Overførte bilag og fakturastatus</strong></summary><div id="apHistory"></div></details></div>
 </section>
-<section class="page" id="places" hidden><div class="split"><h2>Steder</h2><button type="button" class="secondary" data-page="driveHub">← Kørsel</button></div><form id="placeForm" method="post" onsubmit="return false"><label>Navn<input name="navn" required></label><label>Adresse<input name="adresse"></label><label>Fast rute<select name="rute_id" id="routeSelect" required></select></label><label>Prioritet<select name="prioritet"><option>Lav</option><option>Høj</option><option>VIP</option><option>Spare</option><option>Kun sne</option></select></label><label>Noter<input name="noter"></label><button>Opret sted</button></form><div class="place-search"><label>Søg efter pladser<input id="placeSearch" type="search" placeholder="Navn, adresse, rute eller prioritet" autocomplete="off"></label><p class="muted" id="placeSearchCount" role="status"></p></div><div id="placeList"></div></section></div><footer>Dansk-Snerydning ApS · Ruter, pladsgennemgang og GPS, driftsoverblik og fakturering · V18</footer></main><script>
+<section class="page" id="places" hidden><div class="split"><h2>Steder</h2><button type="button" class="secondary" data-page="driveHub">← Kørsel</button></div><form id="placeForm" method="post" onsubmit="return false"><label>Navn<input name="navn" required></label><label>Adresse<input name="adresse"></label><label>Fast rute<select name="rute_id" id="routeSelect" required></select></label><label>Prioritet<select name="prioritet"><option>Lav</option><option>Høj</option><option>VIP</option><option>Spare</option><option>Kun sne</option></select></label><label>Noter<input name="noter"></label><button>Opret sted</button></form><div class="place-search"><label>Søg efter pladser<input id="placeSearch" type="search" placeholder="Navn, adresse, rute eller prioritet" autocomplete="off"></label><p class="muted" id="placeSearchCount" role="status"></p></div><div id="placeList"></div></section></div><footer>Dansk-Snerydning ApS · Ruter, pladsgennemgang og GPS, driftsoverblik og fakturering · V19</footer></main><script>
 "use strict";
 const SUPABASE_URL = "https://nqssabmjjseuheqxnwnx.supabase.co";
 const KEY = "sb_publishable_99N9ap4zf13_b55Y7tAHBQ_C0TIQwrm";
@@ -401,11 +403,21 @@ function vehicleEmoji(v={}){
   const type=String(v.type||'').toLowerCase(),name=String(v.navn||'').toLowerCase();
   return type.includes('traktor')||type.includes('skraber')||/case|john deere|fendt|new holland|ford/.test(name)?'🚜':'🚗';
 }
+const vehicleColors=Object.freeze({groen:'#268743',blaa:'#225fae',roed:'#b9272e',gul:'#eab308'});
+const vehicleColorLabels=Object.freeze({groen:'Grøn',blaa:'Blå',roed:'Rød',gul:'Gul'});
+function validVehicleColor(value){return typeof value==='string'&&Object.hasOwn(vehicleColors,value);}
+function vehicleColor(v={}){
+  if(validVehicleColor(v.kort_farve))return vehicleColors[v.kort_farve];
+  const name=String(v.navn||'').toLowerCase();
+  return /case/.test(name)?vehicleColors.roed:/john deere|fendt/.test(name)?vehicleColors.groen:/new holland|ford/.test(name)?vehicleColors.blaa:'#334e75';
+}
 function vehicleProfileLabel(v){return v.ruteprofil==='traktor'?'Traktorregler':v.ruteprofil==='bil'?'Bilregler':'Rutetype ikke valgt';}
 function vehicleMessage(t,ok=false){for(const id of ['vehicleMsg','vehicleEditMsg']){$(id).textContent=t;$(id).className=ok?'success':'error';}}
 function vehiclePreview(prefix){
   const profileValue=$(prefix+'Profile').value,emoji=$(prefix+'Emoji').value;
-  $(prefix+'Preview').textContent=vehicleEmoji({ruteprofil:profileValue,kort_emoji:emoji,type:$(prefix+'Type').value});
+  const v={ruteprofil:profileValue,kort_emoji:emoji,type:$(prefix+'Type').value,kort_farve:$(prefix+'Color').value,navn:$(prefix==='vehicleNew'?'vehicleForm':'vehicleEditForm').elements.navn.value};
+  const preview=$(prefix+'Preview');preview.textContent=vehicleEmoji(v);preview.style.background=vehicleColor(v);
+  preview.title=validVehicleColor(v.kort_farve)?vehicleColorLabels[v.kort_farve]:'Automatisk farve';
 }
 function closeVehicleEditor(){editingVehicleId='';$('vehicleEditForm').reset();show('vehicleEditor',false);}
 function openVehicleEditor(v){
@@ -415,16 +427,16 @@ function openVehicleEditor(v){
   const types=f.elements.type;for(const opt of [...types.options])if(opt.dataset.legacy)opt.remove();
   if(v.type&&![...types.options].some(o=>o.value===v.type)){const opt=new Option(v.type,v.type);opt.dataset.legacy='1';types.add(opt);}
   types.value=v.type||types.options[0]?.value||'';
-  f.elements.ruteprofil.value=v.ruteprofil||'';f.elements.kort_emoji.value=vehicleIcons.includes(v.kort_emoji)?v.kort_emoji:'';
+  f.elements.ruteprofil.value=v.ruteprofil||'';f.elements.kort_emoji.value=vehicleIcons.includes(v.kort_emoji)?v.kort_emoji:'';f.elements.kort_farve.value=validVehicleColor(v.kort_farve)?v.kort_farve:'';
   $('vehicleEditTitle').textContent='Redigér '+v.navn;vehicleMessage('');vehiclePreview('vehicleEdit');show('vehicleEditor',true);$('vehicleEditor').scrollIntoView({behavior:'smooth',block:'start'});
 }
 async function vehicleAction(action,id,values,success){
   mustAdmin();if(vehicleBusy)return false;
   vehicleBusy=true;vehicleMessage('');const uid=profile.id;
   try{
-    const b={p_handling:action,p_id:id||null,p_navn:values?.navn?.trim()||null,p_type:values?.type||null,p_ruteprofil:values?.ruteprofil||null,p_kort_emoji:values?.kort_emoji||null};
-    const {error}=await db.rpc('ds_v17_koeretoej',b);
-    if(error){if(['PGRST202','42883'].includes(error.code))throw Error('Kør V17 SQL i Supabase først.');throw error;}
+    const b={p_handling:action,p_id:id||null,p_navn:values?.navn?.trim()||null,p_type:values?.type||null,p_ruteprofil:values?.ruteprofil||null,p_kort_emoji:values?.kort_emoji||null,p_kort_farve:values?.kort_farve||null};
+    const {error}=await db.rpc('ds_v19_koeretoej',b);
+    if(error){if(['PGRST202','42883'].includes(error.code))throw Error('Kør V19 SQL i Supabase først.');throw error;}
     if(profile?.id!==uid)return false;
     if(action==='edit'||action==='archive'||action==='restore')closeVehicleEditor();
     const loaded=await refresh();
@@ -443,8 +455,8 @@ function renderVehicles(rows){
     for(const v of items){
       const busy=cache.busy.includes(v.id)||cache.assignments.some(t=>t.status==='startet'&&t['køretøj_id']===v.id);
       const c=create('article',undefined,'card'),head=create('div',undefined,'split'),title=create('div',undefined,'vehicle-card-title');
-      title.append(create('span',vehicleEmoji(v),'vehicle-emoji'),create('h3',v.navn));head.append(title,create('span',v.aktiv?(busy?'Optaget':'Ledig'):'Deaktiveret','status '+(busy?'startet':!v.aktiv?'afsluttet':'')));
-      c.append(head,create('p',v.type+' · '+vehicleProfileLabel(v)));
+      const icon=create('span',vehicleEmoji(v),'vehicle-emoji');icon.style.background=vehicleColor(v);icon.title=validVehicleColor(v.kort_farve)?vehicleColorLabels[v.kort_farve]:'Automatisk farve';title.append(icon,create('h3',v.navn));head.append(title,create('span',v.aktiv?(busy?'Optaget':'Ledig'):'Deaktiveret','status '+(busy?'startet':!v.aktiv?'afsluttet':'')));
+      c.append(head,create('p',v.type+' · '+vehicleProfileLabel(v)+' · '+(validVehicleColor(v.kort_farve)?vehicleColorLabels[v.kort_farve]:'Automatisk farve')));
       if(!v.ruteprofil)c.append(create('p','Redigér for at vælge traktor- eller bilregler.','muted'));
       const actions=create('div'),edit=create('button','Redigér','secondary');edit.type='button';edit.onclick=()=>openVehicleEditor(v);actions.append(edit);
       if(v.aktiv){const del=create('button','Slet køretøj','employee-danger');del.type='button';del.disabled=busy;del.onclick=()=>{if(!vehicleBusy&&confirm('Slet '+v.navn+' fra de aktive køretøjer? Tidligere kørte ruter bevares.'))vehicleAction('archive',v.id,null,'Køretøjet er fjernet fra den aktive liste. Historikken er bevaret.');};actions.append(del);if(busy)c.append(create('p','Køretøjet kan slettes, når den aktive tur er afsluttet.','muted'));}
@@ -618,7 +630,8 @@ formWork('loginForm',async f=>{
   }finally{$('loginPassword').value='';}
 },t=>$('loginMsg').textContent=t);
 for(const prefix of ['vehicleNew','vehicleEdit']){
-  for(const suffix of ['Type','Profile','Emoji'])$(prefix+suffix).onchange=()=>vehiclePreview(prefix);
+  for(const suffix of ['Type','Profile','Emoji','Color'])$(prefix+suffix).onchange=()=>vehiclePreview(prefix);
+  $(prefix==='vehicleNew'?'vehicleForm':'vehicleEditForm').elements.navn.addEventListener('input',()=>vehiclePreview(prefix));
   vehiclePreview(prefix);
 }
 $('vehicleEditCancel').onclick=()=>{if(!vehicleBusy)closeVehicleEditor();};
@@ -2010,7 +2023,7 @@ function fleetState(id){
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',referrerPolicy:'origin'}).addTo(map);
   state={map,markers:L.layerGroup().addTo(map),areas:L.layerGroup().addTo(map),fitted:false,geometryKey:null};fleetMaps.set(id,state);return state;
 }
-function fleetSymbol(row){const name=String(row.koeretoej||'').toLowerCase();const symbol=vehicleEmoji({navn:row.koeretoej,type:row.koeretoej_type,ruteprofil:row.ruteprofil,kort_emoji:row.kort_emoji});return{symbol,color:/case/.test(name)?'#b9272e':/john deere|fendt/.test(name)?'#268743':/new holland|ford/.test(name)?'#225fae':'#334e75'};}
+function fleetSymbol(row){const v={navn:row.koeretoej,type:row.koeretoej_type,ruteprofil:row.ruteprofil,kort_emoji:row.kort_emoji,kort_farve:row.kort_farve};return{symbol:vehicleEmoji(v),color:vehicleColor(v)};}
 function fleetSignal(r,now=Date.now(),offline=!!fleetError){
   const age=r.sidst_set?now-new Date(r.sidst_set).getTime():Infinity;
   const valid=!offline&&validPoint(r.lat,r.lng)&&Number.isFinite(age)&&age>=-10000&&age<120000;
@@ -2161,7 +2174,7 @@ function renderWorkerFleet(rows,fit=false){
   for(const r of rows){
     const percent=Number(r.antal)?Math.round(100*Number(r.faerdige)/Number(r.antal)):0;
     const valid=validPoint(r.lat,r.lng),fresh=valid&&Date.now()-new Date(r.sidst_set).getTime()<45000,sym=fleetSymbol(r);
-    const line=create('div',undefined,'fleet-item'),info=create('div');info.append(create('strong',sym.symbol+' '+r.medarbejder),create('p',r.rute+' · '+(r.koeretoej||''),'muted'),create('p',r.faerdige+' af '+r.antal+' færdige · '+percent+' %'),create('p',valid?(fresh?'GPS aktiv':'Sidst set')+' · '+formatTime(r.sidst_set)+' · ±'+Math.round(r.accuracy)+' m':'Ingen frisk GPS-position','muted'));line.append(info);
+    const line=create('div',undefined,'fleet-item'),info=create('div'),heading=create('div',undefined,'vehicle-card-title'),icon=create('span',sym.symbol,'live-vehicle');icon.style.background=sym.color;heading.append(icon,create('strong',r.medarbejder));info.append(heading,create('p',r.rute+' · '+(r.koeretoej||''),'muted'),create('p',r.faerdige+' af '+r.antal+' færdige · '+percent+' %'),create('p',valid?(fresh?'GPS aktiv':'Sidst set')+' · '+formatTime(r.sidst_set)+' · ±'+Math.round(r.accuracy)+' m':'Ingen frisk GPS-position','muted'));line.append(info);
     if(state&&valid){
       const xy=[r.lat,r.lng];points.push(xy);if(r.medarbejder_id===profile.id)own=xy;
       const marker=window.L.marker(xy,{opacity:fresh?1:.6,icon:window.L.divIcon({className:'live-marker',html:'<span style="background:'+sym.color+'">'+sym.symbol+'</span>',iconSize:[38,33],iconAnchor:[19,16]})}).addTo(state.markers);
@@ -2179,7 +2192,7 @@ async function refreshFleet(fit=false){
   const uid=profile.id,pg=currentPage,epoch=fleetEpoch,isAdmin=admin();fleetLoading=true;
   const same=()=>profile?.id===uid&&epoch===fleetEpoch&&admin()===isAdmin;
   try{
-    let result=await db.rpc('ds_livekort_v17');if(result.error&&['PGRST202','42883'].includes(result.error.code))result=await db.rpc('ds_livekort');const {data,error}=result;if(error)throw error;
+    let result=await db.rpc('ds_livekort_v19');if(result.error&&['PGRST202','42883'].includes(result.error.code))result=await db.rpc('ds_livekort_v17');if(result.error&&['PGRST202','42883'].includes(result.error.code))result=await db.rpc('ds_livekort');const {data,error}=result;if(error)throw error;
     if(!same())return;
     if(isAdmin){
       fleetRows=data||[];fleetLoaded=true;fleetError='';fleetUpdated=Date.now();
