@@ -67,10 +67,17 @@ button.tile:hover{background:#d3e4f5}button.tile:focus-visible,button:focus-visi
 .vehicle-preview,.vehicle-card-title{display:flex;align-items:center;gap:10px}.vehicle-preview{padding:10px;background:#edf3f9;border-radius:8px;margin-bottom:12px}.vehicle-emoji{font-size:25px;min-width:42px;width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;border-radius:10px;background:#dce7f3}
 .vehicle-card-title h3{margin:0}.vehicle-hint{margin:-7px 0 12px;font-size:14px}#vehicleEditor{scroll-margin-top:16px}#vehicleMsg:empty,#vehicleEditMsg:empty{display:none}
 @media(max-width:600px){.admin-folder-grid{grid-template-columns:1fr}.admin-folder{min-height:138px}}
+/* V18 route administration */
+.route-card-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:4px}
+.route-color-swatch{display:inline-block;width:25px;height:25px;flex-shrink:0;border:1px solid #9aacc2;border-radius:6px}
+.route-color-row,.route-preview{display:flex;align-items:center;gap:8px}.route-color-row{margin-top:8px}
+.route-preview{padding:10px;background:#edf3f9;border-radius:8px;margin-bottom:12px}
+#routeEditor{scroll-margin-top:16px}#routeEditStatus:empty,#routeEditMsg:empty{display:none}
+@media(max-width:600px){.route-card-actions{justify-content:flex-start}}
 </style><header><b>❄ Dansk-Snerydning ApS</b><div>Vintertjeneste · Driftsplatform</div></header><main>
 <section id="login" class="login"><h1>Log ind</h1><form id="loginForm" method="post" onsubmit="return false"><fieldset id="loginFields" disabled style="border:0;padding:0;margin:0;min-width:0"><label>Brugernavn<input id="loginUsername" autocomplete="username" required></label><label>Adgangskode<input id="loginPassword" type="password" autocomplete="current-password" required></label><button type="submit">Log ind</button></fieldset></form><p id="loginMsg" class="error" role="alert">Indlæser login…</p></section>
 <section id="recovery" class="login" hidden><h1>Vælg ny adgangskode</h1><form id="recoveryForm" method="post" onsubmit="return false"><label>Ny adgangskode<input id="newPassword" type="password" autocomplete="new-password" minlength="12" required></label><label>Gentag adgangskode<input id="repeatPassword" type="password" autocomplete="new-password" minlength="12" required></label><button type="submit">Gem adgangskode</button><button type="button" class="secondary" id="cancelRecovery">Annuller</button></form><p id="recoveryMsg" class="error" role="alert"></p></section>
-<div id="app" hidden><section><b id="who"></b><button id="logout">Log ud</button><div class="push-settings"><button type="button" class="secondary" id="pushEnable">Aktivér telefonbeskeder</button><button type="button" class="secondary" id="pushDisable" hidden>Slå beskeder fra</button><p class="muted" id="pushStatus" role="status"></p></div><nav id="nav" hidden><button data-page="overview">Overblik</button><button data-page="adminHub">Administration</button><button data-page="routes">Ruter</button><button data-page="places">Steder</button><button data-page="mapPage">Kort</button><button data-page="assignments">Tildel ruter</button><button data-page="worker">Mine ruter</button><button data-page="livePage">Live-kort</button><button data-page="historyPage">Kørte ruter</button><button data-page="billingPage">Fakturering</button></nav><nav id="workerNav" hidden><button data-page="worker">Mine ruter</button><button data-page="livePage">Live-kort</button></nav><p id="msg" class="error" role="alert"></p></section>
+<div id="app" hidden><section><b id="who"></b><button id="logout">Log ud</button><div class="push-settings"><button type="button" class="secondary" id="pushEnable">Aktivér telefonbeskeder</button><button type="button" class="secondary" id="pushDisable" hidden>Slå beskeder fra</button><p class="muted" id="pushStatus" role="status"></p></div><nav id="nav" hidden><button data-page="overview">Overblik</button><button data-page="adminHub">Administration</button><button data-page="driveHub">Kørsel</button><button data-page="assignments">Tildel ruter</button><button data-page="worker">Mine ruter</button><button data-page="livePage">Live-kort</button><button data-page="historyPage">Kørte ruter</button><button data-page="billingPage">Fakturering</button></nav><nav id="workerNav" hidden><button data-page="worker">Mine ruter</button><button data-page="livePage">Live-kort</button></nav><p id="msg" class="error" role="alert"></p></section>
 <section class="page" id="worker" hidden><div class="split"><h2>Mine ruter</h2><button id="refreshWorker" type="button" class="secondary">Opdater</button></div><p id="workerMsg" role="status"></p><div id="workerList"></div></section>
 <section class="page" id="assignments" hidden>
 <h2>Tildel ruter</h2>
@@ -97,7 +104,7 @@ button.tile:hover{background:#d3e4f5}button.tile:focus-visible,button:focus-visi
 <p id="assignmentMsg" role="status"></p>
 </form>
 <div class="split"><h2>Rutestatus</h2><button id="refreshAssignments" type="button" class="secondary">Opdater</button></div><div id="assignmentList"></div></section>
-<section class="page" id="overview" hidden><div class="live-overview-head"><h1>Driftsoverblik</h1><div><button type="button" class="secondary" id="refresh">Opdater</button><button type="button" class="secondary" id="openLive">Åbn live-kort</button></div></div><div class="live-card"><div class="fleet-admin-content" id="overviewFleetAdmin" hidden><div class="live-stats" id="overviewFleetStats"></div><div class="live-map-toolbar"><strong id="overviewFleetFilter">Alle ruter og pladser</strong><button type="button" class="secondary" id="overviewFleetAll" aria-pressed="true">Vis alle ruter</button></div></div><div id="overviewFleetMap" class="live-map live-admin-map" aria-label="Alle ruter, pladser og aktive køretøjer"></div><p id="overviewFleetStatus" class="muted" role="status"></p><div class="fleet-admin-content" id="overviewFleetHead" hidden><h3>Medarbejdere på tur</h3></div><div id="overviewFleetList" class="live-driver-grid"></div><div class="fleet-admin-content" id="overviewFleetRoutePanel" hidden><h3>Faste ruter og rutefarver</h3><div id="overviewFleetRoutes" class="live-route-grid"></div></div></div><p class="muted">GPS vises kun fra aktive ture med deling slået til. Klik på en medarbejder eller rute for at vise dens pladser og signal.</p><div class="overview-management"><h2>Administration</h2><div class="grid" id="counts"></div><button id="openMap" class="secondary">Åbn pladskort</button></div></section>
+<section class="page" id="overview" hidden><div class="live-overview-head"><h1>Driftsoverblik</h1><div><button type="button" class="secondary" id="refresh">Opdater</button><button type="button" class="secondary" id="openLive">Åbn live-kort</button></div></div><div class="live-card"><div class="fleet-admin-content" id="overviewFleetAdmin" hidden><div class="live-stats" id="overviewFleetStats"></div><div class="live-map-toolbar"><strong id="overviewFleetFilter">Alle ruter og pladser</strong><button type="button" class="secondary" id="overviewFleetAll" aria-pressed="true">Vis alle ruter</button></div></div><div id="overviewFleetMap" class="live-map live-admin-map" aria-label="Alle ruter, pladser og aktive køretøjer"></div><p id="overviewFleetStatus" class="muted" role="status"></p><div class="fleet-admin-content" id="overviewFleetHead" hidden><h3>Medarbejdere på tur</h3></div><div id="overviewFleetList" class="live-driver-grid"></div><div class="fleet-admin-content" id="overviewFleetRoutePanel" hidden><h3>Faste ruter og rutefarver</h3><div id="overviewFleetRoutes" class="live-route-grid"></div></div></div><p class="muted">GPS vises kun fra aktive ture med deling slået til. Klik på en medarbejder eller rute for at vise dens pladser og signal.</p><div class="overview-management"><h2>Administration</h2><div class="grid" id="counts"></div></div></section>
 <section class="page" id="adminHub" hidden>
 <div class="split"><h2>Administration</h2><button type="button" class="secondary" data-page="overview">Tilbage til overblik</button></div>
 <div class="admin-folder-grid">
@@ -137,7 +144,26 @@ button.tile:hover{background:#d3e4f5}button.tile:focus-visible,button:focus-visi
 <h3>Aktive køretøjer</h3><div id="vehicleList"></div>
 <details id="vehicleArchive"><summary id="vehicleArchiveTitle">Tidligere køretøjer</summary><p class="muted">Deaktiverede køretøjer bliver ikke tilbudt ved rutestart. Tidligere kørte ruter bevares.</p><div id="vehicleArchiveList"></div></details>
 </section>
-<section class="page" id="routes" hidden><h2>Faste ruter</h2><form id="routeForm" method="post" onsubmit="return false"><label>Rutenavn<input name="navn" required></label><label>Farve<input name="farve" type="color" value="#205da8"></label><button>Opret rute</button></form><div id="routeList"></div>
+<section class="page" id="driveHub" hidden>
+<div class="split"><h2>Kørsel</h2><button type="button" class="secondary" data-page="overview">Tilbage til overblik</button></div>
+<div class="admin-folder-grid">
+<button type="button" data-page="routes" class="admin-folder"><span class="admin-folder-icon" aria-hidden="true">🛣️</span><strong>Ruter</strong><span id="driveRouteCount" class="muted"></span><span class="admin-folder-action">Opret og redigér →</span></button>
+<button type="button" data-page="places" class="admin-folder"><span class="admin-folder-icon" aria-hidden="true">📍</span><strong>Steder</strong><span id="drivePlaceCount" class="muted"></span><span class="admin-folder-action">Åbn pladser →</span></button>
+<button type="button" data-page="mapPage" class="admin-folder"><span class="admin-folder-icon" aria-hidden="true">🗺️</span><strong>Kort</strong><span id="driveMapCount" class="muted"></span><span class="admin-folder-action">Åbn kort →</span></button>
+</div></section>
+<section class="page" id="routes" hidden><div class="split"><h2>Faste ruter</h2><button type="button" class="secondary" data-page="driveHub">← Kørsel</button></div><form id="routeForm" method="post" onsubmit="return false"><label>Rutenavn<input name="navn" required></label><label>Farve<input name="farve" type="color" value="#205da8"></label><button type="submit">Opret rute</button></form>
+<p id="routeEditStatus" role="status" aria-live="polite"></p>
+<div id="routeEditor" class="card" hidden>
+<div class="split"><h3 id="routeEditTitle">Redigér rute</h3><button type="button" id="routeEditCancel" class="secondary">Luk</button></div>
+<form id="routeEditForm" method="post" onsubmit="return false">
+<label>Rutenavn<input name="navn" id="routeEditName" required maxlength="200"></label>
+<label>Rutefarve<input name="farve" id="routeEditColor" type="color" value="#205da8" required></label>
+<div class="route-preview"><span id="routePreviewColor" class="route-color-swatch" aria-hidden="true"></span><strong id="routePreviewName"></strong></div>
+<button type="submit">Gem ændringer</button>
+</form>
+<p id="routeEditMsg" role="status" aria-live="polite"></p>
+</div>
+<div id="routeList"></div>
 <div id="reviewPanel" hidden>
   <div class="split"><h2 id="reviewHeading">Gennemgå pladser</h2><button id="closeReview" class="secondary" type="button">Luk gennemgang</button></div>
   <label>Fast rute<select id="reviewRoute"></select></label>
@@ -187,7 +213,7 @@ button.tile:hover{background:#d3e4f5}button.tile:focus-visible,button:focus-visi
   <p id="reviewMsg" role="status"></p>
 </div></section>
 <section class="page" id="mapPage" hidden>
-<div class="split"><h2>Pladskort</h2><button class="secondary" id="mapFit">Vis alle valgte pladser</button></div>
+<div class="split"><h2>Pladskort</h2><div><button type="button" class="secondary" id="mapFit">Vis alle valgte pladser</button><button type="button" class="secondary" data-page="driveHub">← Kørsel</button></div></div>
 <label>Fast rute<select id="mapRouteFilter"></select></label>
 <p id="mapSummary"></p>
 <div class="basemap-switch" role="group" aria-label="Baggrundskort"><button type="button" id="allStreet" aria-pressed="true">Almindeligt kort</button><button type="button" id="allPhoto" aria-pressed="false">Luftfoto</button></div>
@@ -216,7 +242,7 @@ button.tile:hover{background:#d3e4f5}button.tile:focus-visible,button:focus-visi
 </div></div></div>
 <div class="billing-box"><div class="split"><h2>Apacta-overførsel</h2><button id="apRefresh" type="button" class="secondary">Opdater status</button></div><div class="billing-actions"><button id="apMailTest" type="button" class="secondary">Test mailforbindelse</button></div><p id="apMessage" role="status" class="muted"></p><p id="apCount" class="muted"></p><button id="apClear" type="button" class="secondary">Ryd udvalg</button><div id="apBasket"></div><p class="muted">Et PDF-bilag pr. sag sendes til sagens interne mail. Kontrollér modtagelsen i Apacta. Der oprettes ingen faktura.</p><details><summary><strong>Overførte bilag og fakturastatus</strong></summary><div id="apHistory"></div></details></div>
 </section>
-<section class="page" id="places" hidden><h2>Steder</h2><form id="placeForm" method="post" onsubmit="return false"><label>Navn<input name="navn" required></label><label>Adresse<input name="adresse"></label><label>Fast rute<select name="rute_id" id="routeSelect" required></select></label><label>Prioritet<select name="prioritet"><option>Lav</option><option>Høj</option><option>VIP</option><option>Spare</option><option>Kun sne</option></select></label><label>Noter<input name="noter"></label><button>Opret sted</button></form><div class="place-search"><label>Søg efter pladser<input id="placeSearch" type="search" placeholder="Navn, adresse, rute eller prioritet" autocomplete="off"></label><p class="muted" id="placeSearchCount" role="status"></p></div><div id="placeList"></div></section></div><footer>Dansk-Snerydning ApS · Ruter, pladsgennemgang og GPS, driftsoverblik og fakturering · V17</footer></main><script>
+<section class="page" id="places" hidden><div class="split"><h2>Steder</h2><button type="button" class="secondary" data-page="driveHub">← Kørsel</button></div><form id="placeForm" method="post" onsubmit="return false"><label>Navn<input name="navn" required></label><label>Adresse<input name="adresse"></label><label>Fast rute<select name="rute_id" id="routeSelect" required></select></label><label>Prioritet<select name="prioritet"><option>Lav</option><option>Høj</option><option>VIP</option><option>Spare</option><option>Kun sne</option></select></label><label>Noter<input name="noter"></label><button>Opret sted</button></form><div class="place-search"><label>Søg efter pladser<input id="placeSearch" type="search" placeholder="Navn, adresse, rute eller prioritet" autocomplete="off"></label><p class="muted" id="placeSearchCount" role="status"></p></div><div id="placeList"></div></section></div><footer>Dansk-Snerydning ApS · Ruter, pladsgennemgang og GPS, driftsoverblik og fakturering · V18</footer></main><script>
 "use strict";
 const SUPABASE_URL = "https://nqssabmjjseuheqxnwnx.supabase.co";
 const KEY = "sb_publishable_99N9ap4zf13_b55Y7tAHBQ_C0TIQwrm";
@@ -227,6 +253,7 @@ const formData=f=>Object.fromEntries(new FormData(f));
 const create=(tag,value,cls)=>{const e=document.createElement(tag);if(value!==undefined)e.textContent=value;if(cls)e.className=cls;return e};
 const admin=()=>profile?.rolle==='admin';
 let db,profile=null,currentPage=null,recovering=false,loadId=0;
+let editingRouteId='',routeEditBusy=false;
 let editingVehicleId='',vehicleBusy=false;
 let editingEmployeeId='',employeeBusy=false,checkingEmployeeProfile=false;
 let draftBase='',draft=new Map(),assigning=false;
@@ -249,7 +276,7 @@ function page(id){
   if(!admin()&&!['worker','livePage'].includes(id))return;
   currentPage=id;
   document.querySelectorAll('.page').forEach(e=>e.hidden=e.id!==id);
-  document.querySelectorAll('[data-page]').forEach(b=>b.setAttribute('aria-current',(b.dataset.page===id||(b.closest('nav')&&b.dataset.page==='adminHub'&&['employees','vehicles'].includes(id)))?'page':'false'));
+  document.querySelectorAll('[data-page]').forEach(b=>b.setAttribute('aria-current',(b.dataset.page===id||(b.closest('nav')&&(b.dataset.page==='adminHub'&&['employees','vehicles'].includes(id)||b.dataset.page==='driveHub'&&['routes','places','mapPage'].includes(id))))?'page':'false'));
   if(id==='mapPage')renderOverviewMap(true);
   if(id==='historyPage')renderHistory();
   if(id==='billingPage'){renderBilling();refreshBilling();refreshApacta();}
@@ -276,6 +303,7 @@ async function call(name,body,token){
   return data;
 }
 function resetPrivate(){
+  closeRouteEditor();routeEditMessage('');
   closeVehicleEditor();$('vehicleArchiveList').replaceChildren();$('vehicleArchive').open=false;vehicleMessage('');$('vehicleCreatePanel').open=true;
   closeEmployeeEditor();$('employeeArchiveList').replaceChildren();$('employeeArchive').open=false;employeeMessage('');
   resetBilling();resetApacta();resetFleetPrivate();clearLocalGps();resetMapPrivate();pushStatus('');loadId++;draftBase='';draft.clear();assignMessage('');reviewRouteId='';reviewPlaceId='';reviewDirty=false;reviewMessage('');show('reviewPanel',false);show('reviewEditor',false);profile=null;currentPage=null;cache={employees:[],vehicles:[],routes:[],places:[],assignments:[],busy:[],snapshots:[],work:[]};
@@ -430,7 +458,10 @@ function renderAdmin(){
   const {employees:e,vehicles:v,routes:r,places:s,assignments:a}=cache;
   const empCount=e.filter(x=>x.aktiv).length,vehCount=v.filter(x=>x.aktiv).length;
   $('adminEmployeeCount').textContent=empCount+' aktive medarbejdere';$('adminVehicleCount').textContent=vehCount+' aktive køretøjer';
-  const specs=[[empCount+' / '+vehCount,'Administration · medarbejdere / køretøjer','adminHub'],[r.length,'Ruter','routes'],[s.length,'Steder','places'],[a.filter(t=>t.status!=='afsluttet').length,'Aktive tildelinger','assignments']];
+  const routeCount=r.length,placeCount=s.length;
+  $('driveRouteCount').textContent=routeCount+' faste ruter';$('drivePlaceCount').textContent=placeCount+' pladser';
+  $('driveMapCount').textContent=s.filter(hasPin).length+' af '+placeCount+' pladser kortlagt';
+  const specs=[[empCount+' / '+vehCount,'Administration · medarbejdere / køretøjer','adminHub'],[routeCount+' / '+placeCount,'Kørsel · ruter / steder','driveHub'],[a.filter(t=>t.status!=='afsluttet').length,'Aktive tildelinger','assignments']];
   $('counts').replaceChildren(...specs.map(([n,label,target])=>{
     const b=create('button',undefined,'tile');b.type='button';b.append(create('strong',n),document.createTextNode(label+' →'));b.onclick=()=>page(target);return b;
   }));
@@ -624,6 +655,43 @@ function placesForRoute(id){
   });
 }
 function reviewMessage(t,ok=false){$('reviewMsg').textContent=t;$('reviewMsg').className=ok?'success':'error';}
+function routeEditMessage(t,ok=false){for(const id of ['routeEditStatus','routeEditMsg']){$(id).textContent=t;$(id).className=ok?'success':'error';}}
+function routePreview(){
+  $('routePreviewColor').style.background=/^#[0-9a-f]{6}$/i.test($('routeEditColor').value)?$('routeEditColor').value:'#205da8';
+  $('routePreviewName').textContent=$('routeEditName').value.trim()||'Rutenavn';
+}
+function closeRouteEditor(){editingRouteId='';$('routeEditForm').reset();show('routeEditor',false);}
+function openRouteEditor(r){
+  if(!admin()||routeEditBusy)return;
+  editingRouteId=r.id;$('routeEditTitle').textContent='Redigér '+r.navn;$('routeEditName').value=r.navn||'';
+  $('routeEditColor').value=/^#[0-9a-f]{6}$/i.test(r.farve||'')?r.farve:'#205da8';
+  routeEditMessage('');routePreview();show('routeEditor',true);$('routeEditor').scrollIntoView({behavior:'smooth',block:'start'});
+}
+async function saveRouteEdit(){
+  mustAdmin();if(!editingRouteId||routeEditBusy)return;
+  const id=editingRouteId,uid=profile.id,navn=$('routeEditName').value.trim(),farve=$('routeEditColor').value;
+  if(!navn||navn.length>200||!/^#[0-9a-f]{6}$/i.test(farve))throw Error('Kontrollér rutenavn og rutefarve.');
+  routeEditBusy=true;routeEditMessage('');
+  try{
+    // Kun navnet og rutefarven. Behold rute-ID, tilknytninger, GPS og historik.
+    const {data,error}=await db.from('ruter').update({navn,farve}).eq('id',id).select('id,navn,farve').single();
+    if(error)throw error;
+    if(!data||data.id!==id)throw Error('Ruten kunne ikke opdateres. Kontrollér administratoradgang.');
+    if(profile?.id!==uid||!admin())return;
+    cache.routes=cache.routes.map(r=>r.id===id?{...r,navn:data.navn,farve:data.farve}:r);
+    closeRouteEditor();
+    const loaded=await refresh();
+    if(profile?.id!==uid||!admin())return;
+    if(!loaded)renderAdmin();
+    // Tegningerne ændres ikke. Genvis aktuelt kort med den nye farve, også ved ugemte pladsændringer.
+    if(reviewRouteId===id&&editMap)drawMapDraft();
+    routeEditMessage(loaded?'Ruten er opdateret.':'Ruten er gemt. Opdater siden for at hente alle oplysninger.',loaded);
+    if(currentPage==='routes')$('routeEditStatus').scrollIntoView({behavior:'smooth',block:'nearest'});
+  }catch(e){if(profile?.id===uid)routeEditMessage(fail(e));}finally{routeEditBusy=false;}
+}
+$('routeEditName').oninput=routePreview;$('routeEditColor').oninput=routePreview;
+$('routeEditCancel').onclick=()=>{if(!routeEditBusy){closeRouteEditor();routeEditMessage('');}};
+formWork('routeEditForm',saveRouteEdit,routeEditMessage);
 function renderRouteReviewList(){
   const el=$('routeList');el.replaceChildren();
   if(!cache.routes.length)el.append(create('p','Ingen ruter endnu.','muted'));
@@ -632,8 +700,12 @@ function renderRouteReviewList(){
     const card=create('article',undefined,'card review-route');
     if(/^#[0-9a-f]{6}$/i.test(r.farve||''))card.style.borderLeftColor=r.farve;
     const info=create('div');info.append(create('h3',r.navn),create('p',done+' af '+ps.length+' pladser gennemgået · '+ps.filter(p=>p.kort_godkendt&&hasPin(p)).length+' kort godkendt','muted'),create('p','Samlet arbejdsareal: '+totalArea(ps),'muted'));
+    const swatch=create('span',undefined,'route-color-swatch');swatch.style.background=/^#[0-9a-f]{6}$/i.test(r.farve||'')?r.farve:'#205da8';
+    const colorRow=create('div',undefined,'route-color-row');colorRow.append(swatch,create('span','Rutefarve','muted'));info.append(colorRow);
+    const actions=create('div',undefined,'route-card-actions');
+    const edit=create('button','Redigér rute','secondary');edit.type='button';edit.onclick=()=>openRouteEditor(r);
     const b=create('button','Gennemgå pladser');b.type='button';b.onclick=()=>openReview(r.id);
-    card.append(info,b);el.append(card);
+    actions.append(edit,b);card.append(info,actions);el.append(card);
   }
   options('reviewRoute',cache.routes,'Vælg fast rute');
   if(reviewRouteId)$('reviewRoute').value=reviewRouteId;
@@ -993,10 +1065,9 @@ $('findAddress').onclick=async()=>{
   }catch(e){if(serial===lookupSerial&&profile?.id===uid)mapNote('Adresseopslag: '+fail(e)+'. Du kan stadig placere prikken manuelt.');}
 };
 
-$('openMap').onclick=()=>page('mapPage');
 function assignMessage(t,good=false){$('assignmentMsg').textContent=t;$('assignmentMsg').className=good?'success':'error';}
 function eligiblePlaces(){return cache.places.filter(p=>cache.routes.some(r=>r.id===p.rute_id&&r.aktiv));}
-function colorFor(p){const color=p.farve||cache.routes.find(r=>r.id===p.rute_id)?.farve;return /^#[0-9a-f]{6}$/i.test(color||'')?color:'#205da8';}
+function colorFor(p){const routeColor=cache.routes.find(r=>r.id===p.rute_id)?.farve;const color=p.tildeling_id||!p.rute_id?p.farve||routeColor:routeColor||p.farve;return /^#[0-9a-f]{6}$/i.test(color||'')?color:'#205da8';}
 function priority(p){const name=p.prioritet||'Ikke angivet';const k=name.toLowerCase();return create('p','Prioritet: '+name,'prio '+(k==='vip'?'vip':k==='høj'?'high':k==='spare'?'spare':k==='kun sne'?'snow':''));}
 function createPlaceInfo(p,snapshot){
   const item=create('div',undefined,'draft-place');item.style.borderLeftColor=colorFor(p);
