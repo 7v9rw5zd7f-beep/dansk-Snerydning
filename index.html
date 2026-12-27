@@ -41,7 +41,7 @@ button.tile:hover{background:#d3e4f5}button.tile:focus-visible,button:focus-visi
 .review-editor .checkline input{width:21px;height:21px;margin:0;accent-color:#205da8}
 @media(max-width:720px){.review-layout{grid-template-columns:1fr}.review-list{max-height:260px}}
 
-.map-box{height:390px;background:#dce7ed;border:1px solid #aebdcd;border-radius:10px;overflow:hidden;isolation:isolate}
+.basemap-switch{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:8px 0}.basemap-switch button{margin:0;padding:9px 13px;font-size:14px;background:#e0eaf5;color:#18324e;border:1px solid #cad9e8}.basemap-switch button[aria-pressed="true"]{background:#205da8;border-color:#205da8;color:#fff}.basemap-status{font-size:13px;margin:5px 0 8px;min-height:1em}.map-box{height:390px;background:#dce7ed;border:1px solid #aebdcd;border-radius:10px;overflow:hidden;isolation:isolate}
 #allMap{height:520px}.map-actions{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.map-actions button{margin:0;font-size:14px;padding:10px}
 .map-details{border-top:1px solid #ccdbea;padding-top:16px;margin-top:12px}
 .map-details h3{margin:0 0 7px}.map-details p{margin:6px 0}
@@ -102,6 +102,11 @@ button.tile:hover{background:#d3e4f5}button.tile:focus-visible,button:focus-visi
           <h3>Kort og arbejdsområde</h3>
           <div class="map-actions"><button type="button" class="secondary" id="findAddress">Find adresse på kort</button></div>
           <div id="addressResults"></div>
+          <div class="basemap-switch" role="group" aria-label="Baggrundskort">
+            <button type="button" id="reviewStreet" aria-pressed="true">Almindeligt kort</button>
+            <button type="button" id="reviewPhoto" aria-pressed="false">Luftfoto</button>
+          </div>
+          <div id="reviewBasemapStatus" class="basemap-status muted" role="status"></div>
           <div id="reviewMap" class="map-box" aria-label="Kort over pladsen"></div>
           <p id="mapCoords" class="muted"></p><p id="mapInstruction" class="muted"></p>
           <div class="map-actions">
@@ -128,10 +133,12 @@ button.tile:hover{background:#d3e4f5}button.tile:focus-visible,button:focus-visi
 <section class="page" id="mapPage" hidden>
 <div class="split"><h2>Pladskort</h2><button class="secondary" id="mapFit">Vis alle valgte pladser</button></div>
 <label>Fast rute<select id="mapRouteFilter"></select></label>
-<p id="mapSummary"></p><div id="allMap" class="map-box" aria-label="Kort over alle pladser"></div><p id="overviewMapNotice" class="muted"></p>
+<p id="mapSummary"></p>
+<div class="basemap-switch" role="group" aria-label="Baggrundskort"><button type="button" id="allStreet" aria-pressed="true">Almindeligt kort</button><button type="button" id="allPhoto" aria-pressed="false">Luftfoto</button></div>
+<div id="allBasemapStatus" class="basemap-status muted" role="status"></div><div id="allMap" class="map-box" aria-label="Kort over alle pladser"></div><p id="overviewMapNotice" class="muted"></p>
 <h3>Pladser der mangler kortkontrol</h3><div id="mapMissingList"></div>
 </section>
-<section class="page" id="places" hidden><h2>Steder</h2><form id="placeForm" method="post" onsubmit="return false"><label>Navn<input name="navn" required></label><label>Adresse<input name="adresse"></label><label>Fast rute<select name="rute_id" id="routeSelect" required></select></label><label>Prioritet<select name="prioritet"><option>Lav</option><option>Høj</option><option>VIP</option><option>Spare</option><option>Kun sne</option></select></label><label>Noter<input name="noter"></label><button>Opret sted</button></form><div class="place-search"><label>Søg efter pladser<input id="placeSearch" type="search" placeholder="Navn, adresse, rute eller prioritet" autocomplete="off"></label><p class="muted" id="placeSearchCount" role="status"></p></div><div id="placeList"></div></section></div><footer>Dansk-Snerydning ApS · Ruter, pladsgennemgang og kort · V7</footer></main><script>
+<section class="page" id="places" hidden><h2>Steder</h2><form id="placeForm" method="post" onsubmit="return false"><label>Navn<input name="navn" required></label><label>Adresse<input name="adresse"></label><label>Fast rute<select name="rute_id" id="routeSelect" required></select></label><label>Prioritet<select name="prioritet"><option>Lav</option><option>Høj</option><option>VIP</option><option>Spare</option><option>Kun sne</option></select></label><label>Noter<input name="noter"></label><button>Opret sted</button></form><div class="place-search"><label>Søg efter pladser<input id="placeSearch" type="search" placeholder="Navn, adresse, rute eller prioritet" autocomplete="off"></label><p class="muted" id="placeSearchCount" role="status"></p></div><div id="placeList"></div></section></div><footer>Dansk-Snerydning ApS · Ruter, pladsgennemgang og kort · V8</footer></main><script>
 "use strict";
 const SUPABASE_URL = "https://nqssabmjjseuheqxnwnx.supabase.co";
 const KEY = "sb_publishable_99N9ap4zf13_b55Y7tAHBQ_C0TIQwrm";
@@ -512,14 +519,110 @@ const hasPin=p=>validPoint(p.kort_lat,p.kort_lng);
 const mapAvailable=p=>p&&Object.prototype.hasOwnProperty.call(p,'kort_lat');
 function mapStatus(p){return p.kort_godkendt&&hasPin(p)?'Kort godkendt':hasPin(p)?'Prik placeret · kontrollér':'Mangler GPS-prik';}
 function mapNote(t,good=false){$('mapMessage').textContent=t;$('mapMessage').className=good?'success':'error';}
+const basemapStates=new Map();
+const basemapIds=which=>which==='reviewMap'?['reviewStreet','reviewPhoto','reviewBasemapStatus']:['allStreet','allPhoto','allBasemapStatus'];
+function basemapStatus(which,message,error=false){
+  const [, , id]=basemapIds(which);$(id).textContent=message;$(id).className='basemap-status '+(error?'error':'muted');
+}
+function basemapButtons(which,mode){
+  const [street,photo]=basemapIds(which);
+  $(street).setAttribute('aria-pressed',mode==='street'?'true':'false');$(photo).setAttribute('aria-pressed',mode==='photo'?'true':'false');
+}
+async function tileToken(state){
+  if(state.token && Date.now()<state.tokenUntil)return state.token;
+  if(!state.sessionRead)state.sessionRead=(async()=>{
+    const {data:{session},error}=await db.auth.getSession();
+    if(error||!session?.access_token)throw Error('Log ind igen for at bruge luftfoto.');
+    state.token=session.access_token;
+    state.tokenUntil=Math.min(Date.now()+30000,(session.expires_at||Date.now()/1000+60)*1000-15000);
+    return state.token;
+  })().finally(()=>{state.sessionRead=null;});
+  return state.sessionRead;
+}
+function createPhotoLayer(state,generation){
+  const L=window.L;
+  const layer=L.gridLayer({
+    tileSize:256,minZoom:6,maxZoom:19,maxNativeZoom:19,noWrap:true,keepBuffer:1,
+    updateWhenIdle:true,bounds:[[54,7],[58,16]],
+    attribution:'<a href="https://www.geodanmark.dk/home/vejledninger/vilkaar-for-data-anvendelse/" target="_blank" rel="noopener">@geodanmark</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>'
+  });
+  const active=()=>state.generation===generation&&state.mode==='photo'&&basemapStates.get(state.which)===state;
+  layer.createTile=function(coords,done){
+    const tile=document.createElement('img');tile.alt='';tile.setAttribute('role','presentation');tile.style.background='#dce7ed';
+    const ctrl=new AbortController();let objectUrl=null,settled=false;
+    const cleanup=()=>{if(objectUrl){URL.revokeObjectURL(objectUrl);objectUrl=null;}};
+    tile.cancelPhoto=()=>{ctrl.abort();tile.onload=null;tile.onerror=null;cleanup();};
+    function complete(err){
+      if(settled||ctrl.signal.aborted||!active()){cleanup();return;}
+      settled=true;cleanup();
+      if(err){
+        state.failures++;done(err,tile);
+        if(!state.loaded){
+          // A configuration/authentication error should never leave the user with a blank map.
+          setTimeout(()=>{if(active()&&!state.loaded)switchBasemap(state.which,'street',err.message+' Almindeligt kort er valgt.');},0);
+        }else basemapStatus(state.which,'Nogle luftfotos kunne ikke hentes. Skift kort eller prøv igen.',true);
+        return;
+      }
+      state.loaded++;done(null,tile);
+      if(!state.failures)basemapStatus(state.which,'Luftfoto · indtegninger vises med ruternes farver.');
+    }
+    (async()=>{
+      try{
+        const token=await tileToken(state);if(ctrl.signal.aborted||!active())return;
+        const url=SUPABASE_URL+'/functions/v1/luftfoto?'+new URLSearchParams({z:String(coords.z),x:String(coords.x),y:String(coords.y)});
+        const res=await fetch(url,{headers:{apikey:KEY,Authorization:'Bearer '+token},signal:ctrl.signal,cache:'default'});
+        if(!res.ok){
+          const body=await res.json().catch(()=>({}));
+          throw Error(body.error||'Luftfoto kunne ikke hentes ('+res.status+').');
+        }
+        const blob=await res.blob();
+        if(ctrl.signal.aborted||!active())return;
+        if(!blob.type.startsWith('image/'))throw Error('Luftfototjenesten leverede ikke et billede.');
+        objectUrl=URL.createObjectURL(blob);
+        tile.onload=()=>complete(null);tile.onerror=()=>complete(Error('Luftfoto kunne ikke vises.'));
+        tile.src=objectUrl;
+      }catch(err){
+        if(!ctrl.signal.aborted)complete(err instanceof Error?err:Error('Luftfoto kunne ikke hentes.'));
+      }
+    })();
+    return tile;
+  };
+  layer.on('tileunload',e=>e.tile?.cancelPhoto?.());
+  return layer;
+}
+function switchBasemap(which,mode,reason=''){
+  const state=basemapStates.get(which);
+  if(!admin()||!state||!['street','photo'].includes(mode))return;
+  if(state.mode===mode&&!reason)return;
+  state.generation++;state.mode=mode;state.loaded=0;state.failures=0;
+  if(state.photo){state.map.removeLayer(state.photo);state.photo=null;}
+  if(mode==='street'){
+    if(!state.map.hasLayer(state.street))state.street.addTo(state.map);
+    basemapStatus(which,reason,!!reason);
+  }else{
+    basemapStatus(which,'Indlæser luftfoto…');
+    if(state.map.hasLayer(state.street))state.map.removeLayer(state.street);
+    state.photo=createPhotoLayer(state,state.generation);state.photo.addTo(state.map);
+  }
+  basemapButtons(which,mode);
+}
 function initMap(which){
   if(!window.L)return null;
-  const L=window.L,m=L.map(which,{scrollWheelZoom:true}).setView(mapCenter,11);
-  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',referrerPolicy:'origin'}).addTo(m);
+  const L=window.L,m=L.map(which,{scrollWheelZoom:true,maxZoom:19}).setView(mapCenter,11);
+  const street=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',referrerPolicy:'origin'}).addTo(m);
+  basemapStates.set(which,{which,map:m,street,photo:null,mode:'street',generation:0,loaded:0,failures:0,token:null,tokenUntil:0,sessionRead:null});
+  basemapButtons(which,'street');basemapStatus(which,'');
   return m;
 }
+$('reviewStreet').onclick=()=>switchBasemap('reviewMap','street');
+$('reviewPhoto').onclick=()=>switchBasemap('reviewMap','photo');
+$('allStreet').onclick=()=>switchBasemap('allMap','street');
+$('allPhoto').onclick=()=>switchBasemap('allMap','photo');
 function resetMapPrivate(){
   lookupSerial++;mapDraft={lat:null,lng:null,geo:emptyGeo(),approved:false};drawing=[];mapMode='';
+  for(const state of basemapStates.values()){state.generation++;state.token=null;state.tokenUntil=0;}
+  basemapStates.clear();
+  for(const which of ['reviewMap','allMap']){basemapButtons(which,'street');basemapStatus(which,'');}
   if(editMap){editMap.remove();editMap=null;editLayers=null;}
   if(overviewMap){overviewMap.remove();overviewMap=null;overviewLayers=null;}
   $('addressResults').replaceChildren();$('mapMissingList').replaceChildren();$('mapSummary').textContent='';mapNote('');
