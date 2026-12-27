@@ -52,6 +52,7 @@ button.tile:hover{background:#d3e4f5}button.tile:focus-visible,button:focus-visi
 @media(max-width:720px){.review-layout{grid-template-columns:1fr}#allMap{height:420px}.map-box{height:360px}}
 .push-settings{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px}.push-settings p{font-size:13px;margin:0;flex-basis:100%}.area-info{background:#e8eff7;border-radius:8px;padding:12px;margin:10px 0}.area-info strong{display:block;color:#193e67}.scheduled{background:#e7f1ff;border-radius:8px;padding:9px;font-weight:650;color:#193e67}.assign-time{max-width:560px;margin-top:14px}
 .work-state{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:6px 0}.work-badge{display:inline-block;border-radius:20px;padding:5px 10px;background:#e8eff7;font-weight:650;font-size:13px;color:#23436a}.work-badge.done{background:#d4f1df;color:#14633a}.work-badge.wip{background:#fff0d6;color:#875714}.work-badge.manual{background:#e8e4f2;color:#524685}.work-adjust{background:#fff;padding:12px;border:1px solid #d6e0ea;border-radius:9px;margin:8px 0}.work-adjust label,.gps-check{display:flex;align-items:center;gap:10px;font-weight:600;margin:8px 0}.work-adjust input[type=checkbox],.gps-check input{width:20px;height:20px;margin:0;accent-color:#205da8}.work-adjust p{font-size:13px}.work-outer{border:1px solid #d6e0ea;border-radius:10px;margin:8px 0;padding:10px;background:white}.work-outer>.draft-place{margin:0;border-top:0;border-right:0;border-bottom:0}.work-progress{height:9px;border-radius:10px;background:#dce7f3;overflow:hidden;margin:8px 0}.work-progress span{display:block;height:100%;background:#20a568;transition:width .2s}.live-map{height:430px;background:#dee8f1;border-radius:10px;overflow:hidden;isolation:isolate}.fleet-item{border-bottom:1px solid #d6e0ea;padding:10px 0;display:flex;justify-content:space-between;align-items:center;gap:10px}.fleet-item p{margin:3px 0}.gps-panel{background:#e8eff7;padding:12px;border-radius:10px;margin:12px 0}.history-filter{width:min(100%,360px)}.live-card{margin-top:20px}.live-marker span{display:block;border:2px solid white;box-shadow:0 1px 5px #0006;border-radius:10px;font-size:20px;text-align:center;padding:3px 5px}.live-marker{white-space:nowrap} @media(max-width:600px){.live-map{height:350px}.fleet-item{align-items:flex-start}}
+.history-export{background:#e8eff7;border:1px solid #c9d9eb;border-radius:12px;padding:14px;margin:12px 0 20px}.history-export .split{gap:6px}.history-export h3{margin:0}.history-export p{margin:7px 0}.history-buttons{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.history-buttons button{margin:0}.history-day{background:transparent;border:0;border-top:1px solid #c9d9eb;border-radius:0;padding:16px 0 0;margin:22px 0 0}.history-day-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap}.history-check{display:flex;align-items:center;gap:10px;font-weight:650;margin:0}.history-check input{width:21px;height:21px;margin:0;accent-color:#205da8;flex-shrink:0}.history-day-head h3{margin:0;font-size:19px}.history-date-btns{display:flex;gap:4px;flex-wrap:wrap}.history-date-btns button{margin:0;font-size:13px;padding:9px}.history-route-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;flex-wrap:wrap}.history-route-head h3{margin:0}.history-route-head .history-check{flex:1;min-width:170px}.history-file-actions{display:flex;gap:5px;flex-wrap:wrap;margin:8px 0}.history-file-actions button{margin:0;padding:9px 13px}.history-filter{width:100%;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;max-width:740px}
 </style><header><b>❄ Dansk-Snerydning ApS</b><div>Vintertjeneste · Driftsplatform</div></header><main>
 <section id="login" class="login"><h1>Log ind</h1><form id="loginForm" method="post" onsubmit="return false"><fieldset id="loginFields" disabled style="border:0;padding:0;margin:0;min-width:0"><label>Brugernavn<input id="loginUsername" autocomplete="username" required></label><label>Adgangskode<input id="loginPassword" type="password" autocomplete="current-password" required></label><button type="submit">Log ind</button></fieldset></form><p id="loginMsg" class="error" role="alert">Indlæser login…</p></section>
 <section id="recovery" class="login" hidden><h1>Vælg ny adgangskode</h1><form id="recoveryForm" method="post" onsubmit="return false"><label>Ny adgangskode<input id="newPassword" type="password" autocomplete="new-password" minlength="12" required></label><label>Gentag adgangskode<input id="repeatPassword" type="password" autocomplete="new-password" minlength="12" required></label><button type="submit">Gem adgangskode</button><button type="button" class="secondary" id="cancelRecovery">Annuller</button></form><p id="recoveryMsg" class="error" role="alert"></p></section>
@@ -143,8 +144,8 @@ button.tile:hover{background:#d3e4f5}button.tile:focus-visible,button:focus-visi
 <h3>Pladser der mangler kortkontrol</h3><div id="mapMissingList"></div>
 </section>
 <section class="page" id="livePage" hidden><div class="split"><h2>Live-kort</h2><button class="secondary" id="liveFit">Vis alle</button></div><label class="gps-check"><input id="followGPS" type="checkbox" checked> Følg min telefon på kortet</label><div id="fleetMap" class="live-map"></div><p id="fleetStatus" class="muted" role="status"></p><div id="fleetList"></div><p class="muted">Positioner er seneste modtagne GPS-måling. Pladser på din egen aktive tur vises med rutefarven.</p></section>
-<section class="page" id="historyPage" hidden><div class="split"><h2>Kørte ruter</h2><button type="button" class="secondary" id="refreshHistory">Opdater</button></div><div class="history-filter"><label>Filtrér efter dato (afsluttet)<input type="date" id="historyDate"></label><label>Medarbejder<select id="historyEmployee"></select></label></div><p class="muted">Åbn en afsluttet tur og tryk Ret registrering ved en plads. Rettelser får eget tidspunkt og gemmes sammen med den tidligere status.</p><div id="historyList"></div></section>
-<section class="page" id="places" hidden><h2>Steder</h2><form id="placeForm" method="post" onsubmit="return false"><label>Navn<input name="navn" required></label><label>Adresse<input name="adresse"></label><label>Fast rute<select name="rute_id" id="routeSelect" required></select></label><label>Prioritet<select name="prioritet"><option>Lav</option><option>Høj</option><option>VIP</option><option>Spare</option><option>Kun sne</option></select></label><label>Noter<input name="noter"></label><button>Opret sted</button></form><div class="place-search"><label>Søg efter pladser<input id="placeSearch" type="search" placeholder="Navn, adresse, rute eller prioritet" autocomplete="off"></label><p class="muted" id="placeSearchCount" role="status"></p></div><div id="placeList"></div></section></div><footer>Dansk-Snerydning ApS · Ruter, pladsgennemgang og GPS, behandling og planlægning · V10</footer></main><script>
+<section class="page" id="historyPage" hidden><div class="split"><h2>Kørte ruter</h2><button type="button" class="secondary" id="refreshHistory">Opdater</button></div><div class="history-filter"><label>Filtrér efter dato (afsluttet)<input type="date" id="historyDate"></label><label>Medarbejder<select id="historyEmployee"></select></label></div><div class="history-export"><div class="split"><h3>PDF og fakturabilag</h3><strong id="historySelectedCount">0 valgt</strong></div><div class="history-buttons"><button id="historySelectAll" type="button" class="secondary">Vælg alle viste</button><button id="historyClear" type="button" class="secondary">Fjern alle valg</button></div><div class="history-buttons"><button id="historyOpenPdf" type="button" disabled>Åbn valgte som PDF</button><button id="historyOpenBilag" type="button" disabled>Åbn valgte bilag</button><button id="historyGetBilag" type="button" disabled>Hent samlet bilag</button><button id="historyGetZip" type="button" class="secondary" disabled>Hent separate bilag (ZIP)</button></div><p class="muted">PDF viser alle tildelte pladser og deres behandling. Fakturabilag viser kun pladser med bekræftet saltning eller skrabning. Ingen klokkeslæt eller adgangskoder.</p><p id="historyExportStatus" class="muted" role="status"></p></div><p class="muted">Du kan også rette registreringerne på den enkelte tur.</p><div id="historyList"></div></section>
+<section class="page" id="places" hidden><h2>Steder</h2><form id="placeForm" method="post" onsubmit="return false"><label>Navn<input name="navn" required></label><label>Adresse<input name="adresse"></label><label>Fast rute<select name="rute_id" id="routeSelect" required></select></label><label>Prioritet<select name="prioritet"><option>Lav</option><option>Høj</option><option>VIP</option><option>Spare</option><option>Kun sne</option></select></label><label>Noter<input name="noter"></label><button>Opret sted</button></form><div class="place-search"><label>Søg efter pladser<input id="placeSearch" type="search" placeholder="Navn, adresse, rute eller prioritet" autocomplete="off"></label><p class="muted" id="placeSearchCount" role="status"></p></div><div id="placeList"></div></section></div><footer>Dansk-Snerydning ApS · Ruter, pladsgennemgang og GPS, behandling og fakturabilag · V11</footer></main><script>
 "use strict";
 const SUPABASE_URL = "https://nqssabmjjseuheqxnwnx.supabase.co";
 const KEY = "sb_publishable_99N9ap4zf13_b55Y7tAHBQ_C0TIQwrm";
@@ -899,21 +900,248 @@ async function updateWork(tid){
   for(const p of rows){const k=tid+':'+p.sted_id,nodes=(workNodes.get(k)||[]).filter(n=>n.box.isConnected);workNodes.set(k,nodes);for(const n of nodes)n.update(p);}
   const nodes=(progressNodes.get(tid)||[]).filter(n=>n.box.isConnected);progressNodes.set(tid,nodes);for(const n of nodes)n.upd();
 }
+// Dokumenter genereres lokalt i browseren. Ingen noter, portkoder, GPS-spor eller klokkeslæt eksporteres.
+const historySelected=new Set();
+let historyVisible=[],historyChecks=[],historyGroupChecks=[],historyExporting=false;
+const historyDay=t=>t?new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Copenhagen',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(t)):'';
+const dayText=d=>/^\d{4}-\d{2}-\d{2}$/.test(d)?d.split('-').reverse().join('.'):'Dato mangler';
+function historySelectionUpdate(){
+  const allowed=new Set(cache.assignments.filter(t=>t.status==='afsluttet').map(t=>t.id));
+  for(const id of historySelected)if(!allowed.has(id))historySelected.delete(id);
+  for(const c of historyChecks)c.el.checked=historySelected.has(c.id);
+  for(const g of historyGroupChecks){const n=g.ids.filter(id=>historySelected.has(id)).length;g.el.checked=n===g.ids.length&&n>0;g.el.indeterminate=n>0&&n<g.ids.length;}
+  const count=historySelected.size,shown=historyVisible.filter(id=>historySelected.has(id)).length;
+  $('historySelectedCount').textContent=count+' valgt'+(count!==shown?' ('+shown+' vist)':'');
+  $('historySelectAll').disabled=historyExporting||!historyVisible.length;
+  $('historyClear').disabled=historyExporting||!count;
+  for(const id of ['historyOpenPdf','historyOpenBilag','historyGetBilag','historyGetZip'])$(id).disabled=historyExporting||!count;
+}
+function chooseHistory(ids,on){
+  if(historyExporting)return;
+  for(const id of ids){if(on)historySelected.add(id);else historySelected.delete(id);}
+  historySelectionUpdate();
+}
+function resetHistoryExport(){historySelected.clear();historyVisible=[];historyChecks=[];historyGroupChecks=[];$('historyExportStatus').textContent='';historySelectionUpdate();}
+function historyExportMessage(s,bad=false){$('historyExportStatus').textContent=s;$('historyExportStatus').className=bad?'error':'muted';}
+$('historySelectAll').onclick=()=>chooseHistory(historyVisible,true);
+$('historyClear').onclick=()=>{historySelected.clear();historySelectionUpdate();};
+$('historyOpenPdf').onclick=()=>exportHistory([...historySelected],'pdf',true);
+$('historyOpenBilag').onclick=()=>exportHistory([...historySelected],'bilag',true);
+$('historyGetBilag').onclick=()=>exportHistory([...historySelected],'bilag',false);
+$('historyGetZip').onclick=()=>exportHistory([...historySelected],'zip',false);
+
+// Read only relevant, current, finished tours and their work records. Do not fetch descriptions or access codes.
+async function exportRead(table,columns,ids,sort,second){
+  const out=[],size=200;
+  for(let i=0;i<ids.length;i+=20){
+    const chunk=ids.slice(i,i+20);
+    for(let offset=0;;offset+=size){
+      let query=db.from(table).select(columns).in(table==='rutetildelinger'?'id':'tildeling_id',chunk).order(sort);
+      if(second)query=query.order(second);
+      const {data,error}=await query.range(offset,offset+size-1);if(error)throw error;
+      out.push(...(data||[]));if((data||[]).length<size)break;
+    }
+  }
+  return out;
+}
+async function loadReportData(ids){
+  if(!admin())throw Error('Kun administrator kan eksportere kørte ruter.');
+  const uid=profile.id,unique=[...new Set(ids)];
+  if(!unique.length)throw Error('Vælg mindst én rute først.');
+  const [ts,ps]=await Promise.all([
+    exportRead('rutetildelinger','id,rute_id,status,afsluttet,arbejdstype',unique,'id'),
+    exportRead('ds_behandling','tildeling_id,sted_id,navn,adresse,prioritet,raekkefoelge,saltet,skrabet,registreret',unique,'tildeling_id','sted_id')
+  ]);
+  if(!admin()||profile.id!==uid)throw Error('Login er ændret. Eksport afbrudt.');
+  if(ts.length!==unique.length||ts.some(t=>t.status!=='afsluttet'||!t.afsluttet))throw Error('En eller flere ture er ikke længere afsluttet. Opdater og prøv igen.');
+  return ts.map(t=>{
+    const places=ps.filter(p=>p.tildeling_id===t.id).sort((a,b)=>(a.raekkefoelge??0)-(b.raekkefoelge??0)||String(a.navn).localeCompare(String(b.navn),'da'));
+    return{id:t.id,name:routeName(t.rute_id),date:historyDay(t.afsluttet),mode:t.arbejdstype,places:places.map(p=>({name:p.navn||'Uden navn',address:p.adresse||'',salt:p.saltet===true,snow:p.skrabet===true,registered:!!p.registreret,priority:p.prioritet||''}))};
+  }).sort((a,b)=>a.date.localeCompare(b.date)||a.name.localeCompare(b.name,'da')||a.id.localeCompare(b.id));
+}
+function reportStatus(p,r){
+  if(p.salt&&p.snow)return 'Skrabet og saltet';
+  if(p.salt)return 'Saltet';
+  if(p.snow)return 'Skrabet';
+  if(r.mode==='salt'&&String(p.priority).toLowerCase()==='kun sne')return 'Kun sne – ingen saltning';
+  return p.registered?'Ikke bekræftet':'Ingen registrering';
+}
+function reportCounts(r){
+  return{total:r.places.length,salt:r.places.filter(p=>p.salt).length,snow:r.places.filter(p=>p.snow).length,done:r.places.filter(p=>p.salt||p.snow).length};
+}
+function safeFileName(s){return String(s||'rute').toLowerCase().replace(/æ/g,'ae').replace(/ø/g,'oe').replace(/å/g,'aa').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,65)||'rute';}
+function reportFilename(r,kind){return kind+'-'+r.date+'-'+safeFileName(r.name)+'-'+String(r.id).slice(0,8)+'.pdf';}
+function reportBatchName(rs,kind){return kind+'-'+(rs.length===1?rs[0].date:rs[0].date+(rs.at(-1).date===rs[0].date?'':'-til-'+rs.at(-1).date))+'-'+rs.length+'-ruter';}
+
+// Self-contained, standards-based PDF writer. Built-in Helvetica WinAnsi supports Danish ÆØÅ.
+// PDF strings are escaped as octal byte codes to prevent injection and preserve offsets.
+const reportEncoder=new TextEncoder();
+function pdfAscii(s){
+  const specials={'€':128,'‚':130,'ƒ':131,'„':132,'…':133,'†':134,'‡':135,'ˆ':136,'‰':137,'Š':138,'‹':139,'Œ':140,'Ž':142,'‘':145,'’':146,'“':147,'”':148,'•':149,'–':150,'—':151,'˜':152,'™':153,'š':154,'›':155,'œ':156,'ž':158,'Ÿ':159};
+  let out='';
+  for(const c of String(s??'').normalize('NFC')){
+    let n=c.codePointAt(0);if(n<32||n===127)n=32;else if(n>255)n=specials[c]??63;
+    if(n===40||n===41||n===92)out+='\\'+String.fromCharCode(n);
+    else if(n>=128)out+='\\'+n.toString(8).padStart(3,'0');
+    else out+=String.fromCharCode(n);
+  }
+  return '('+out+')';
+}
+function reportLines(text,width,size){
+  // Conservative wrapping: maximum width per Helvetica character is at most about one em.
+  const limit=Math.max(1,Math.floor(width/size));
+  const raw=String(text??'').normalize('NFC').replace(/[\s\u0000-\u001f]+/g,' ').trim();
+  if(!raw)return [''];
+  const result=[];let line='';
+  for(let part of raw.split(' ')){
+    while(part.length>limit){if(line){result.push(line);line='';}result.push(part.slice(0,limit));part=part.slice(limit);}
+    if(!part)continue;
+    if(line&&line.length+1+part.length>limit){result.push(line);line='';}
+    line+=(line?' ':'')+part;
+  }
+  if(line)result.push(line);return result.length?result:[''];
+}
+function reportPDF(routes,kind){
+  if(!routes.length)throw Error('Ingen ruter valgt.');
+  const W=595.28,H=841.89,M=42,RIGHT=W-M;
+  const navy='0.063 0.141 0.239',blue='0.125 0.365 0.659',ink='0.10 0.17 0.25',muted='0.32 0.40 0.48',faint='0.89 0.92 0.95',pale='0.95 0.97 0.99';
+  const pages=[];let pg,y,route;
+  const title=kind==='bilag'?'Fakturabilag':'Turrapport';
+  const num=n=>Number(n).toFixed(2);
+  function rect(x,top,w,h,color){pg.push(color+' rg '+[x,H-top-h,w,h].map(num).join(' ')+' re f\n');}
+  function line(x1,top,x2,color=faint){pg.push(color+' RG 0.6 w '+num(x1)+' '+num(H-top)+' m '+num(x2)+' '+num(H-top)+' l S\n');}
+  function text(x,top,str,size=10,bold=false,color=ink){pg.push('BT /'+(bold?'F2':'F1')+' '+size+' Tf '+color+' rg 1 0 0 1 '+num(x)+' '+num(H-top-size)+' Tm '+pdfAscii(str)+' Tj ET\n');}
+  function paragraph(x,top,str,width,size=10,bold=false,color=ink,leading=size+4){for(const [i,l] of reportLines(str,width,size).entries())text(x,top+i*leading,l,size,bold,color);return reportLines(str,width,size).length*leading;}
+  function newPage(continuation=false){
+    pg=[];pages.push(pg);
+    rect(0,0,W,88,navy);
+    text(M,19,'DANSK-SNERYDNING ApS',12,true,'1 1 1');
+    text(M,40,title+(kind==='bilag'?' · arbejdsdokumentation':''),19,true,'1 1 1');
+    text(M,67,'Dato: '+dayText(route.date)+(kind==='bilag'?'  |  Ikke en faktura':''),10,false,'0.78 0.86 0.95');
+    y=104;
+    if(continuation){y+=paragraph(M,y,route.name+' – fortsat',RIGHT-M,14,true,navy,17)+10;tableHead();}
+  }
+  function tableHead(){rect(M,y,RIGHT-M,26,navy);text(M+10,y+7,'PLADS / ADRESSE',10,true,'1 1 1');text(M+323,y+7,'UDFØRT ARBEJDE',10,true,'1 1 1');y+=26;}
+  for(const r of routes){
+    route=r;newPage();
+    y+=paragraph(M,y,r.name,RIGHT-M,20,true,navy,24)+6;
+    const c=reportCounts(r);
+    const meta='Pladser med arbejde: '+c.done+(kind==='pdf'?' / '+c.total:'')+'  |  Saltet: '+c.salt+'  |  Skrabet: '+c.snow;
+    rect(M,y,RIGHT-M,32,pale);text(M+10,y+10,meta,11,true,ink);y+=43;
+    if(kind==='bilag'){const n=c.total-c.done;y+=paragraph(M,y,n?('Kun bekræftet arbejde. '+n+' '+(n===1?'plads uden bekræftelse er':'pladser uden bekræftelse er')+' ikke medtaget.'):'Kun bekræftet arbejde.',RIGHT-M,10,false,muted)+10;}
+    else{y+=paragraph(M,y,'Alle tildelte pladser. Ikke bekræftede pladser er ikke dokumentation for udført arbejde.',RIGHT-M,10,false,muted)+10;}
+    text(M,y,'Turreference: '+r.id,9,false,muted);y+=21;
+    const rows=kind==='bilag'?r.places.filter(p=>p.salt||p.snow):r.places;
+    tableHead();
+    if(!rows.length){y+=paragraph(M+10,y+10,r.places.length?'Ingen bekræftede behandlinger på denne tur.':'Ingen historiske pladsregistreringer tilgængelige.',RIGHT-M-20,11,false,muted)+18;continue;}
+    rows.forEach((p,i)=>{
+      const names=reportLines(p.name,300,11),addresses=reportLines(p.address||'Adresse ikke angivet',300,10),statuses=reportLines(reportStatus(p,r),RIGHT-(M+323)-10,10);
+      const height=Math.max(43,12+names.length*14+addresses.length*13+7,15+statuses.length*14);
+      if(y+height>775)newPage(true);
+      rect(M,y,RIGHT-M,height,i%2===0?'1 1 1':pale);
+      names.forEach((s,j)=>text(M+10,y+8+j*14,s,11,true));
+      addresses.forEach((s,j)=>text(M+10,y+8+names.length*14+j*13,s,10,false,muted));
+      statuses.forEach((s,j)=>text(M+323,y+9+j*14,s,10,true,p.salt||p.snow?'0.10 0.38 0.21':muted));
+      y+=height;line(M,y,RIGHT);
+    });
+  }
+  // Footer added after pagination, so all pages show the correct page count.
+  for(let i=0;i<pages.length;i++){
+    pg=pages[i];line(M,801,RIGHT);text(M,810,'Dansk-Snerydning ApS · '+title,9,false,muted);text(RIGHT-78,810,'Side '+(i+1)+' af '+pages.length,9,false,muted);
+  }
+  const objects=['','<< /Type /Catalog /Pages 2 0 R >>','',
+    '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>',
+    '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>'];
+  const refs=[];
+  for(const p of pages){
+    const id=objects.length,stream=p.join('');refs.push(id+' 0 R');
+    objects.push('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 '+W+' '+H+'] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents '+(id+1)+' 0 R >>');
+    objects.push('<< /Length '+reportEncoder.encode(stream).length+' >>\nstream\n'+stream+'endstream');
+  }
+  objects[2]='<< /Type /Pages /Count '+pages.length+' /Kids ['+refs.join(' ')+'] >>';
+  const infoId=objects.length;objects.push('<< /Title '+pdfAscii('Dansk-Snerydning ApS - '+title)+' /Author '+pdfAscii('Dansk-Snerydning ApS')+' >>');
+  let output='%PDF-1.4\n',offsets=[0];
+  // Every document string is ASCII at this point, so length equals byte offset.
+  for(let i=1;i<objects.length;i++){offsets.push(output.length);output+=i+' 0 obj\n'+objects[i]+'\nendobj\n';}
+  const xref=output.length;
+  output+='xref\n0 '+objects.length+'\n0000000000 65535 f \n'+offsets.slice(1).map(o=>String(o).padStart(10,'0')+' 00000 n \n').join('')+'trailer\n<< /Size '+objects.length+' /Root 1 0 R /Info '+infoId+' 0 R >>\nstartxref\n'+xref+'\n%%EOF\n';
+  return reportEncoder.encode(output);
+}
+function reportCRC32(bytes){let crc=-1;for(const b of bytes){crc^=b;for(let i=0;i<8;i++)crc=(crc>>>1)^((crc&1)?0xedb88320:0);}return (crc^-1)>>>0;}
+function reportZip(files){
+  // Uncompressed ZIP, names ASCII, no external dependency.
+  const parts=[],central=[];let offset=0,centralSize=0;
+  const concat=(chunks,total)=>{const a=new Uint8Array(total);let i=0;for(const b of chunks){a.set(b,i);i+=b.length;}return a;};
+  for(const f of files){
+    const name=reportEncoder.encode(f.name),body=f.bytes,crc=reportCRC32(body);
+    const h=new Uint8Array(30+name.length),v=new DataView(h.buffer);v.setUint32(0,0x04034b50,true);v.setUint16(4,20,true);v.setUint16(12,33,true);v.setUint32(14,crc,true);v.setUint32(18,body.length,true);v.setUint32(22,body.length,true);v.setUint16(26,name.length,true);h.set(name,30);
+    const c=new Uint8Array(46+name.length),z=new DataView(c.buffer);z.setUint32(0,0x02014b50,true);z.setUint16(4,20,true);z.setUint16(6,20,true);z.setUint16(14,33,true);z.setUint32(16,crc,true);z.setUint32(20,body.length,true);z.setUint32(24,body.length,true);z.setUint16(28,name.length,true);z.setUint32(42,offset,true);c.set(name,46);
+    parts.push(h,body);central.push(c);offset+=h.length+body.length;centralSize+=c.length;
+  }
+  const end=new Uint8Array(22),e=new DataView(end.buffer);e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,centralSize,true);e.setUint32(16,offset,true);
+  return concat([...parts,...central,end],offset+centralSize+22);
+}
+function saveReportFile(bytes,mime,name,openTab){
+  const url=URL.createObjectURL(new Blob([bytes],{type:mime}));
+  try{
+    if(openTab&&!openTab.closed){openTab.location.replace(url);}
+    else{const a=document.createElement('a');a.href=url;a.download=name;a.style.display='none';document.body.appendChild(a);a.click();a.remove();}
+  }finally{setTimeout(()=>URL.revokeObjectURL(url),5*60*1000);}
+}
+async function exportHistory(ids,kind,open){
+  if(historyExporting||!admin())return;
+  if(!ids.length){historyExportMessage('Vælg mindst én tur.',true);return;}
+  if(ids.length>200){historyExportMessage('Vælg højst 200 ture pr. eksport.',true);return;}
+  // Open the new tab directly under the user's click, before the asynchronous database reads.
+  let tab=null;const uid=profile.id;
+  if(open){tab=window.open('about:blank','_blank');if(tab){try{tab.opener=null;tab.document.title='Henter PDF';tab.document.body.textContent='Henter turrapport…';}catch{}}}
+  historyExporting=true;historySelectionUpdate();historyExportMessage('Henter de seneste registreringer…');
+  try{
+    const routes=await loadReportData(ids);if(!admin()||profile.id!==uid)throw Error('Login er ændret.');
+    if(kind==='zip'){
+      const files=routes.map(r=>({name:reportFilename(r,'bilag'),bytes:reportPDF([r],'bilag')}));
+      saveReportFile(reportZip(files),'application/zip',reportBatchName(routes,'bilag')+'.zip',null);
+    }else{
+      const filename=routes.length===1?reportFilename(routes[0],kind==='bilag'?'bilag':'turrapport'):reportBatchName(routes,kind==='bilag'?'bilag':'turrapport')+'.pdf';
+      saveReportFile(reportPDF(routes,kind),'application/pdf',filename,tab);
+    }
+    historyExportMessage((routes.length===1?'Én rute':routes.length+' ruter')+' klar. '+(kind==='zip'?'Separate PDF-bilag er pakket i en ZIP-fil.':kind==='bilag'?(tab&&!tab.closed?'Bilaget er åbnet som PDF.':'Bilaget er hentet som PDF.'):tab&&!tab.closed?'PDF er åbnet i en ny fane.':'PDF er hentet.'));
+  }catch(e){if(tab&&!tab.closed)tab.close();if(profile?.id===uid)historyExportMessage('Kunne ikke eksportere: '+fail(e),true);}
+  finally{historyExporting=false;historySelectionUpdate();}
+}
+
 function renderHistory(openId){
   if(!admin())return;
   const box=$('historyList'),date=$('historyDate').value,employee=$('historyEmployee').value;box.replaceChildren();
-  const day=t=>t?new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Copenhagen',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(t)):'';
-  const ts=cache.assignments.filter(t=>t.status==='afsluttet'&&(!date||day(t.afsluttet)===date)&&(!employee||t.medarbejder_id===employee));
-  if(!ts.length){box.append(create('p','Ingen afsluttede ture matcher.','muted'));return;}
-  for(const t of ts){
-    const c=create('article',undefined,'card');c.append(create('h3',routeName(t.rute_id)),create('p',employeeName(t.medarbejder_id)+' · '+vehicleName(t['køretøj_id'])),create('p','Start '+formatTime(t.startet)+' · Slut '+formatTime(t.afsluttet)),progressBlock(t));
-    const ps=workFor(t.id),d=create('details');d.open=t.id===openId;d.append(create('summary','Se og ret '+ps.length+' pladser'));
-    if(!ps.length)d.append(create('p','Denne ældre tur har ikke et gemt pladsudvalg. Der kan ikke rekonstrueres sikker historik.','muted'));
-    for(const p of ps)d.append(workCard(p,t,true));
-    const log=create('details'),logBox=create('div');log.append(create('summary','Rettelseshistorik'),logBox);
-    log.ontoggle=async()=>{if(!log.open)return;logBox.textContent='Henter…';const {data,error}=await db.from('ds_behandling_log').select('*').eq('tildeling_id',t.id).order('tidspunkt',{ascending:false}).limit(100);if(error){logBox.textContent=fail(error);return;}logBox.replaceChildren();if(!data.length)logBox.textContent='Ingen registreringer endnu.';for(const e of data){const p=ps.find(p=>p.sted_id===e.sted_id);logBox.append(create('p',formatTime(e.tidspunkt)+' · '+employeeName(e.bruger_id)+' · '+(p?.navn||'Plads')+' · '+(e.kilde==='gps'?'GPS':'Manuel')+' — '+(e.ny.saltet?'Saltet':'Ikke saltet')+', '+(e.ny.skrabet?'skrabet':'ikke skrabet')+' (før: '+(e.gammel.saltet?'saltet':'ikke saltet')+', '+(e.gammel.skrabet?'skrabet':'ikke skrabet')+')','item'));}};
-    c.append(d,log);box.append(c);
+  historyChecks=[];historyGroupChecks=[];
+  const ts=cache.assignments.filter(t=>t.status==='afsluttet'&&(!date||historyDay(t.afsluttet)===date)&&(!employee||t.medarbejder_id===employee)).sort((a,b)=>historyDay(b.afsluttet).localeCompare(historyDay(a.afsluttet))||routeName(a.rute_id).localeCompare(routeName(b.rute_id),'da'));
+  historyVisible=ts.map(t=>t.id);
+  if(!ts.length){box.append(create('p','Ingen afsluttede ture matcher.','muted'));historySelectionUpdate();return;}
+  const days=new Map();
+  for(const t of ts){const key=historyDay(t.afsluttet);if(!days.has(key))days.set(key,[]);days.get(key).push(t);}
+  for(const [date,ts] of days){
+    const group=create('section',undefined,'history-day'),head=create('div',undefined,'history-day-head'),label=create('label',undefined,'history-check'),check=create('input');
+    check.type='checkbox';check.setAttribute('aria-label','Vælg alle ture den '+dayText(date));
+    const ids=ts.map(t=>t.id);historyGroupChecks.push({el:check,ids});check.onchange=()=>chooseHistory(ids,check.checked);
+    label.append(check,create('h3',dayText(date)+' · '+ts.length+(ts.length===1?' tur':' ture')+(employee?' · filtreret':'')));
+    const dateBtns=create('div',undefined,'history-date-btns'),pdfAll=create('button','Åbn PDF for dato','secondary'),bilagOpen=create('button','Åbn bilag for dato','secondary'),bilagAll=create('button','Hent bilag for dato','secondary');
+    pdfAll.onclick=()=>exportHistory(ids,'pdf',true);bilagOpen.onclick=()=>exportHistory(ids,'bilag',true);bilagAll.onclick=()=>exportHistory(ids,'bilag',false);dateBtns.append(pdfAll,bilagOpen,bilagAll);head.append(label,dateBtns);group.append(head);
+    for(const t of ts){
+      const c=create('article',undefined,'card'),rh=create('div',undefined,'history-route-head'),rl=create('label',undefined,'history-check'),rc=create('input');
+      rc.type='checkbox';rc.setAttribute('aria-label','Vælg '+routeName(t.rute_id)+' den '+dayText(date));historyChecks.push({el:rc,id:t.id});rc.onchange=()=>chooseHistory([t.id],rc.checked);
+      rl.append(rc,create('h3',routeName(t.rute_id)));rh.append(rl);c.append(rh,create('p',employeeName(t.medarbejder_id)+' · '+vehicleName(t['køretøj_id'])),create('p','Start '+formatTime(t.startet)+' · Slut '+formatTime(t.afsluttet)),progressBlock(t));
+      const actions=create('div',undefined,'history-file-actions'),pdf=create('button','Åbn PDF','secondary'),openBilag=create('button','Åbn bilag','secondary'),bilag=create('button','Hent bilag','secondary');
+      pdf.onclick=()=>exportHistory([t.id],'pdf',true);openBilag.onclick=()=>exportHistory([t.id],'bilag',true);bilag.onclick=()=>exportHistory([t.id],'bilag',false);actions.append(pdf,openBilag,bilag);c.append(actions);
+      const ps=workFor(t.id),d=create('details');d.open=t.id===openId;d.append(create('summary','Se og ret '+ps.length+' pladser'));
+      function fill(){if(d.children.length>1)return;const latest=workFor(t.id);if(!latest.length)d.append(create('p','Denne ældre tur har ikke et gemt pladsudvalg. Der kan ikke rekonstrueres sikker historik.','muted'));for(const p of latest)d.append(workCard(p,t,true));}
+      d.ontoggle=()=>{if(d.open)fill();};if(d.open)fill();
+      const log=create('details'),logBox=create('div');log.append(create('summary','Rettelseshistorik'),logBox);
+      log.ontoggle=async()=>{if(!log.open)return;logBox.textContent='Henter…';const {data,error}=await db.from('ds_behandling_log').select('*').eq('tildeling_id',t.id).order('tidspunkt',{ascending:false}).limit(100);if(error){logBox.textContent=fail(error);return;}logBox.replaceChildren();if(!data.length)logBox.textContent='Ingen registreringer endnu.';for(const e of data){const p=ps.find(p=>p.sted_id===e.sted_id);logBox.append(create('p',formatTime(e.tidspunkt)+' · '+employeeName(e.bruger_id)+' · '+(p?.navn||'Plads')+' · '+(e.kilde==='gps'?'GPS':'Manuel')+' — '+(e.ny.saltet?'Saltet':'Ikke saltet')+', '+(e.ny.skrabet?'skrabet':'ikke skrabet')+' (før: '+(e.gammel.saltet?'saltet':'ikke saltet')+', '+(e.gammel.skrabet?'skrabet':'ikke skrabet')+')','item'));}};
+      c.append(d,log);group.append(c);
+    }
+    box.append(group);
   }
+  historySelectionUpdate();
 }
 $('historyDate').onchange=()=>renderHistory();$('historyEmployee').onchange=()=>renderHistory();$('refreshHistory').onclick=()=>refresh();
 let gpsTour=null,gpsSession=null,gpsWatch=null,gpsTimer=null,gpsPosition=null,gpsSending=false,gpsLastSent=0,gpsStatusText='',gpsEpoch=0,gpsWake=null;
@@ -984,7 +1212,7 @@ async function stopGPS(tid){
   catch(e){$('workerMsg').textContent='GPS er stoppet på telefonen. Serveren kunne ikke bekræfte stop; sidste position udløber efter 2 minutter. '+fail(e);}
 }
 const fleetMaps=new Map();let fleetLoading=false,fleetEpoch=0;
-function resetFleetPrivate(){fleetEpoch++;fleetLoading=false;for(const state of fleetMaps.values())state.map.remove();fleetMaps.clear();for(const id of ['fleetList','overviewFleetList','historyList'])$(id).replaceChildren();for(const id of ['fleetStatus','overviewFleetStatus'])$(id).textContent='';workNodes.clear();progressNodes.clear();}
+function resetFleetPrivate(){fleetEpoch++;fleetLoading=false;for(const state of fleetMaps.values())state.map.remove();fleetMaps.clear();for(const id of ['fleetList','overviewFleetList','historyList'])$(id).replaceChildren();for(const id of ['fleetStatus','overviewFleetStatus'])$(id).textContent='';workNodes.clear();progressNodes.clear();resetHistoryExport();}
 function fleetState(id){
   if(!window.L)return null;
   let state=fleetMaps.get(id);if(state)return state;
@@ -1094,7 +1322,7 @@ $('pushDisable').onclick=async()=>{
 };
 $('logout').onclick=async()=>{if(gpsTour)await stopGPS(gpsTour);try{await disablePush();}catch(e){if(!confirm('Kunne ikke bekræfte afmelding af telefonbeskeder. Log ud alligevel?'))return;}try{await db.auth.signOut({scope:'local'});}finally{lockScreen();location.replace(location.pathname);}};
 for(const id of ['refresh','refreshWorker','refreshAssignments'])$(id).onclick=()=>refresh();
-document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>{page(b.dataset.page);if(['assignments','worker'].includes(b.dataset.page))refresh();});
+document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>{page(b.dataset.page);if(['assignments','worker','historyPage'].includes(b.dataset.page))refresh();});
 async function openRecovery(){
   recovering=true;resetPrivate();show('login',false);show('recovery',true);$('recoveryMsg').textContent='';
 }
