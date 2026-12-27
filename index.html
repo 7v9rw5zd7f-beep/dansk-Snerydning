@@ -19,5 +19,24 @@ $('loginForm').onsubmit=async e=>{e.preventDefault();const f=e.currentTarget,b=f
 $('logout').onclick=async()=>{await db.auth.signOut();location.reload()};$('refresh').onclick=refresh;document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>page(b.dataset.page));
 for(const [id,table] of [['vehicleForm','køretøjer'],['routeForm','ruter'],['placeForm','steder']])$(id).onsubmit=async e=>{e.preventDefault();const f=e.currentTarget,b=f.querySelector('button');b.disabled=true;try{const {error}=await db.from(table).insert(formData(f));if(error)throw error;f.reset();await refresh()}catch(err){message(err.message)}finally{b.disabled=false}};
 $('employeeForm').onsubmit=async e=>{e.preventDefault();const f=e.currentTarget,b=f.querySelector('button');b.disabled=true;try{const {data:{session}}=await db.auth.getSession();await call('opret-medarbejder-',formData(f),session?.access_token);f.reset();await refresh()}catch(err){message(err.message)}finally{b.disabled=false}};
+db.auth.onAuthStateChange((event) => {
+  if (event === 'PASSWORD_RECOVERY') {
+    setTimeout(async () => {
+      const password = prompt('Vælg en ny adgangskode (mindst 12 tegn)');
+      if (!password || password.length < 12) {
+        alert('Adgangskoden skal være mindst 12 tegn');
+        return;
+      }
+      const { error } = await db.auth.updateUser({ password });
+      if (error) {
+        alert(error.message);
+      } else {
+        alert('Din adgangskode er nu ændret');
+        await db.auth.signOut();
+        location.replace(location.pathname);
+      }
+    }, 0);
+  }
+});
 enter().catch(e=>$('loginMsg').textContent=e.message);
 </script></html>
