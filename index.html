@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#071b35">
+<title>Dansk-Snerydning ApS</title>
+<style>
+:root{--navy:#071b35;--navy2:#102d50;--blue:#2684ff;--bg:#edf2f7;--card:#fff;--text:#172538;--muted:#6b7b90;--green:#159b68;--orange:#e99a24;--red:#d94b4b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:linear-gradient(135deg,#06162c,#12365d);color:white;padding:22px 18px 18px;position:sticky;top:0;z-index:2;box-shadow:0 3px 14px #06162c22}
+.brand{font-weight:800;letter-spacing:.2px;font-size:19px}.sub{color:#b9c9dc;font-size:12px;margin-top:3px}
+main{max-width:760px;margin:auto;padding:16px 14px 90px}.tabs{display:flex;gap:8px;overflow:auto;padding:12px 0 2px}
+button{border:0;border-radius:12px;padding:11px 14px;background:var(--navy2);color:white;font-weight:650;font-size:14px;cursor:pointer}
+button.secondary{background:#e5edf6;color:#173451}button.primary{background:var(--blue);color:white}button.danger{background:#fff0f0;color:#b33}
+.tab{white-space:nowrap}.tab.active{background:var(--blue);color:white}
+h1{font-size:23px;margin:10px 0 4px}h2{font-size:17px;margin:0 0 12px}.muted{color:var(--muted);font-size:13px}
+.card{background:var(--card);border-radius:16px;padding:16px;margin:12px 0;box-shadow:0 3px 14px #102d5010;border:1px solid #e3eaf1}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.stack{display:grid;gap:10px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.stat{background:#f4f7fb;padding:13px;border-radius:12px}.stat b{font-size:22px;display:block}
+label{display:block;font-size:13px;font-weight:650;margin:10px 0 5px}
+input,select{width:100%;padding:12px;border:1px solid #cfdae6;border-radius:10px;background:white;font:inherit;color:var(--text)}
+.formgrid{display:grid;grid-template-columns:1fr;gap:2px}.item{padding:12px 0;border-bottom:1px solid #edf1f5}.item:last-child{border:0}
+.pill{display:inline-block;border-radius:99px;padding:4px 9px;font-size:11px;font-weight:750;background:#e8eef5;color:#42566e}
+.pill.green{background:#e2f5ed;color:#08734b}.pill.orange{background:#fff1d9;color:#9b5b00}.pill.red{background:#ffe5e5;color:#a52e2e}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.hide{display:none!important}
+.notice{background:#eaf3ff;border:1px solid #cfe2ff;color:#174778;border-radius:12px;padding:12px;font-size:13px}
+footer{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #dfe7ef;padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:flex;justify-content:center;z-index:3}
+footer span{font-size:11px;color:#6b7b90}
+@media(min-width:650px){main{padding:22px}.stats{grid-template-columns:repeat(4,1fr)}.formgrid{grid-template-columns:1fr 1fr}.formgrid .full{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<header><div class="brand">❄ Dansk-Snerydning ApS</div><div class="sub">Administrationsdemo · Mobilvenlig prototype</div>
+<div class="tabs" id="tabs">
+<button class="tab active" data-page="home">Overblik</button><button class="tab" data-page="employees">Medarbejdere</button><button class="tab" data-page="vehicles">Køretøjer</button><button class="tab" data-page="routes">Ruter</button>
+</div></header>
+<main>
+<section id="home">
+<h1>Velkommen</h1><p class="muted">Chefens kontrolpanel</p>
+<div class="stats"><div class="stat"><span class="muted">Medarbejdere</span><b id="employeeCount">0</b></div><div class="stat"><span class="muted">Køretøjer</span><b id="vehicleCount">0</b></div><div class="stat"><span class="muted">Ruter</span><b>7</b></div><div class="stat"><span class="muted">Aktive ture</span><b>0</b></div></div>
+<div class="card"><h2>Hurtig adgang</h2><div class="actions"><button class="primary" onclick="show('employees')">+ Opret medarbejder</button><button class="secondary" onclick="show('vehicles')">+ Opret køretøj</button></div></div>
+<div class="notice">Dette er en klikbar demo. Oplysninger gemmes kun lokalt i denne browser på denne enhed. Der er endnu ikke fælles database, rigtig login eller GPS.</div>
+</section>
+<section id="employees" class="hide">
+<div class="row"><div><h1>Medarbejdere</h1><p class="muted">Opret og administrer medarbejdere</p></div><button class="primary" onclick="toggleForm('employeeForm')">+ Opret</button></div>
+<div id="employeeForm" class="card hide"><h2>Ny medarbejder</h2><div class="formgrid">
+<div><label>Navn</label><input id="eName" placeholder="Medarbejderens navn"></div>
+<div><label>Brugernavn</label><input id="eUser" placeholder="Login-navn"></div>
+<div><label>Adgangskode (demo)</label><input id="ePass" type="password" placeholder="Opret adgangskode"></div>
+<div><label>Rolle</label><select id="eRole"><option>Medarbejder</option><option>Administrator</option></select></div>
+<div><label>Køretøjstype</label><select id="eType"><option>Sti-maskine</option><option>Kun sneskraber</option><option>Traktor med plov</option><option>Traktor med plov og salter</option><option>Saltbil</option></select></div>
+<div><label>Tildelt rute</label><select id="eRoute"><option>Horsens/midt Gedved</option><option>Horsens syd</option><option>Hedensted/Hornsyld</option><option>Horsens vest/Lund</option><option>Vejle tur</option><option>Horsens/midt Gedved – Sti-maskine</option><option>Hedensted/Vejle – Sti-maskine</option></select></div>
+<div class="full"><label>Konkret køretøj</label><select id="eVehicle"><option value="">Ikke valgt</option></select></div>
+</div><div class="actions"><button class="primary" onclick="addEmployee()">Gem medarbejder</button><button class="secondary" onclick="toggleForm('employeeForm')">Annuller</button></div></div>
+<div class="card"><h2>Medarbejderliste</h2><div id="employeeList" class="muted">Ingen medarbejdere oprettet endnu.</div></div>
+</section>
+<section id="vehicles" class="hide">
+<div class="row"><div><h1>Køretøjer</h1><p class="muted">Opret maskiner og biler</p></div><button class="primary" onclick="toggleForm('vehicleForm')">+ Opret</button></div>
+<div id="vehicleForm" class="card hide"><h2>Nyt køretøj</h2><label>Navn/model</label><input id="vName" placeholder="F.eks. John Deere 6195R"><label>Intern betegnelse</label><input id="vTag" placeholder="F.eks. Traktor 1"><label>Køretøjstype</label><select id="vType"><option>Traktor</option><option>Sti-maskine</option><option>Saltbil</option><option>Personbil</option></select><div class="actions"><button class="primary" onclick="addVehicle()">Gem køretøj</button><button class="secondary" onclick="toggleForm('vehicleForm')">Annuller</button></div></div>
+<div class="card"><h2>Køretøjsliste</h2><div id="vehicleList" class="muted">Ingen køretøjer oprettet endnu.</div></div>
+</section>
+<section id="routes" class="hide">
+<h1>Ruter</h1><p class="muted">De syv grundruter</p><div id="routeList"></div>
+<div class="notice">Ruterne vises her som grundstruktur. Permanent redigering, midlertidig tildeling og kortplacering bygges i næste trin.</div>
+</section>
+</main>
+<footer><span>Dansk-Snerydning ApS · Prototype – ikke til drift</span></footer>
+<script>
+const routeNames=["Horsens/midt Gedved","Horsens syd","Hedensted/Hornsyld","Horsens vest/Lund","Vejle tur","Horsens/midt Gedved – Sti-maskine","Hedensted/Vejle – Sti-maskine"];
+let employees=JSON.parse(localStorage.getItem('dsEmployees')||'[]'), vehicles=JSON.parse(localStorage.getItem('dsVehicles')||'[]');
+function persist(){localStorage.setItem('dsEmployees',JSON.stringify(employees));localStorage.setItem('dsVehicles',JSON.stringify(vehicles));render()}
+function show(id){document.querySelectorAll('main section').forEach(s=>s.classList.add('hide'));document.getElementById(id).classList.remove('hide');document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.page===id));}
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>show(b.dataset.page)));
+document.addEventListener('DOMContentLoaded',()=>{ render(); });
+function toggleForm(id){document.getElementById(id).classList.toggle('hide')}
+function addEmployee(){let name=document.getElementById('eName').value.trim(),user=document.getElementById('eUser').value.trim();if(!name||!user){alert('Udfyld navn og brugernavn.');return}employees.push({name,user,role:document.getElementById('eRole').value,type:document.getElementById('eType').value,route:document.getElementById('eRoute').value,vehicle:document.getElementById('eVehicle').value,active:true});document.getElementById('eName').value=document.getElementById('eUser').value=document.getElementById('ePass').value='';toggleForm('employeeForm');persist()}
+function addVehicle(){let name=document.getElementById('vName').value.trim(),tag=document.getElementById('vTag').value.trim();if(!name||!tag){alert('Udfyld navn/model og intern betegnelse.');return}vehicles.push({name,tag,type:document.getElementById('vType').value});document.getElementById('vName').value=document.getElementById('vTag').value='';toggleForm('vehicleForm');persist()}
+function removeEmployee(i){if(confirm('Deaktivere medarbejderen i denne demo?')){employees[i].active=false;persist()}}
+function render(){document.getElementById('employeeCount').textContent=employees.filter(e=>e.active).length;document.getElementById('vehicleCount').textContent=vehicles.length;
+document.getElementById('employeeList').innerHTML=employees.length?employees.map((e,i)=>`<div class="item"><div class="row"><b>${esc(e.name)}</b><span class="pill ${e.active?'green':'red'}">${e.active?'Aktiv':'Deaktiveret'}</span></div><div class="muted">${esc(e.user)} · ${esc(e.role)}<br>${esc(e.type)} · ${esc(e.route)}<br>Køretøj: ${esc(e.vehicle||'Ikke valgt')}</div><div class="actions"><button class="secondary" onclick="removeEmployee(${i})">Deaktiver</button></div></div>`).join(''):'Ingen medarbejdere oprettet endnu.';
+document.getElementById('vehicleList').innerHTML=vehicles.length?vehicles.map(v=>`<div class="item"><b>${esc(v.name)}</b><div class="muted">${esc(v.tag)} · ${esc(v.type)}</div></div>`).join(''):'Ingen køretøjer oprettet endnu.';
+document.getElementById('eVehicle').innerHTML='<option value="">Ikke valgt</option>'+vehicles.map(v=>`<option>${esc(v.tag+' – '+v.name)}</option>`).join('');
+document.getElementById('routeList').innerHTML=routeNames.map((r,i)=>`<div class="card"><div class="row"><b>Rute ${i+1}</b><span class="pill">${i+1===1?'Blå':i+1===2?'Grøn':i+1===3?'Orange':i+1===4?'Lilla':i+1===5?'Rød':'Rute'}</span></div><div>${esc(r)}</div></div>`).join('');
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+render();
+</script>
+</body></html>
