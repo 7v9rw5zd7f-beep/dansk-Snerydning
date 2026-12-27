@@ -161,7 +161,7 @@ button.tile:hover{background:#d3e4f5}button.tile:focus-visible,button:focus-visi
 <div id="billingPickPrompt" class="billing-prompt">Vælg en plads til venstre for at se datoer og udført arbejde.</div>
 <div id="billingDetail" class="billing-detail" hidden>
 <h2 id="billingPlaceName"></h2><p id="billingPlaceAddress" class="muted"></p>
-<div class="billing-box"><h3>Apacta-sagsnummer</h3><strong id="apMapping"></strong><label>Genbrug en allerede tilknyttet sag<select id="apReuse"><option value="">Vælg en sag</option></select></label><button type="button" class="secondary" id="apReuseSave" disabled>Tilknyt valgt sag</button><label>Søg sag i Apacta<input id="apSearch" type="search" placeholder="Sagsnummer, navn eller sag-link" autocomplete="off"></label><div class="billing-actions"><button type="button" class="secondary" id="apFind">Find sag</button><button type="button" class="secondary" id="apNext" disabled>Søg flere sager</button></div><p class="muted">Hvis nummeret ikke findes: søg på sagens navn, eller indsæt linket til den åbnede sag fra Apacta (med sagens ID).</p><p id="apPage" class="muted"></p><p id="apInline" class="muted" role="status"></p><div id="apResults"></div></div>
+<div class="billing-box"><h3>Apacta-sagsnummer</h3><strong id="apMapping"></strong><p id="apMailStatus" class="muted"></p><div class="billing-actions"><button type="button" class="secondary" id="apOpenCase" disabled>Åbn sag i Apacta</button><button type="button" class="secondary" id="apMailSave" disabled>Tilknyt sagsmail</button></div><label>Genbrug en allerede tilknyttet sag<select id="apReuse"><option value="">Vælg en sag</option></select></label><button type="button" class="secondary" id="apReuseSave" disabled>Tilknyt valgt sag</button><label>Søg sag i Apacta<input id="apSearch" type="search" placeholder="Sagsnummer, navn eller sag-link" autocomplete="off"></label><div class="billing-actions"><button type="button" class="secondary" id="apFind">Find sag</button><button type="button" class="secondary" id="apNext" disabled>Søg flere sager</button></div><p class="muted">Hvis nummeret ikke findes: søg på sagens navn, eller indsæt linket til den åbnede sag fra Apacta (med sagens ID).</p><p id="apPage" class="muted"></p><p id="apInline" class="muted" role="status"></p><div id="apResults"></div></div>
 <div class="billing-date-filter"><label>Fra dato<input id="billingFrom" type="date"></label><label>Til dato<input id="billingTo" type="date"></label></div>
 <p id="billingRangeError" class="error"></p>
 <div class="billing-actions"><button type="button" id="billingSelectDates" class="secondary">Vælg alle viste datoer</button><button type="button" id="billingClearDates" class="secondary">Fjern valg</button></div>
@@ -169,9 +169,9 @@ button.tile:hover{background:#d3e4f5}button.tile:focus-visible,button:focus-visi
 <p id="billingDateNote" class="billing-note" hidden>* Turens slutdato er brugt, hvor en behandlingsdato ikke kan fastslås under turen.</p>
 <div class="billing-box"><strong id="billingSelected">0 datoer valgt</strong><p id="billingSummary"></p><div class="billing-actions"><button type="button" id="billingOpenPdf" disabled>Åbn fakturabilag</button><button type="button" id="billingDownloadPdf" disabled>Hent PDF</button><button type="button" id="apAdd" disabled>Tilføj til Apacta</button></div><p class="billing-note">Bilaget kan vedhæftes i Apacta. Der oprettes ikke en faktura automatisk.</p></div>
 </div></div></div>
-<div class="billing-box"><div class="split"><h2>Apacta-overførsel</h2><button id="apRefresh" type="button" class="secondary">Opdater status</button></div><p id="apMessage" role="status" class="muted"></p><p id="apCount" class="muted"></p><button id="apClear" type="button" class="secondary">Ryd udvalg</button><div id="apBasket"></div><p class="muted">Et PDF-bilag pr. sag. Overførsel opretter ikke en faktura.</p><details><summary><strong>Overførte bilag og fakturastatus</strong></summary><div id="apHistory"></div></details></div>
+<div class="billing-box"><div class="split"><h2>Apacta-overførsel</h2><button id="apRefresh" type="button" class="secondary">Opdater status</button></div><div class="billing-actions"><button id="apMailTest" type="button" class="secondary">Test mailforbindelse</button></div><p id="apMessage" role="status" class="muted"></p><p id="apCount" class="muted"></p><button id="apClear" type="button" class="secondary">Ryd udvalg</button><div id="apBasket"></div><p class="muted">Et PDF-bilag pr. sag sendes til sagens interne mail. Kontrollér modtagelsen i Apacta. Der oprettes ingen faktura.</p><details><summary><strong>Overførte bilag og fakturastatus</strong></summary><div id="apHistory"></div></details></div>
 </section>
-<section class="page" id="places" hidden><h2>Steder</h2><form id="placeForm" method="post" onsubmit="return false"><label>Navn<input name="navn" required></label><label>Adresse<input name="adresse"></label><label>Fast rute<select name="rute_id" id="routeSelect" required></select></label><label>Prioritet<select name="prioritet"><option>Lav</option><option>Høj</option><option>VIP</option><option>Spare</option><option>Kun sne</option></select></label><label>Noter<input name="noter"></label><button>Opret sted</button></form><div class="place-search"><label>Søg efter pladser<input id="placeSearch" type="search" placeholder="Navn, adresse, rute eller prioritet" autocomplete="off"></label><p class="muted" id="placeSearchCount" role="status"></p></div><div id="placeList"></div></section></div><footer>Dansk-Snerydning ApS · Ruter, pladsgennemgang og GPS, driftsoverblik og fakturering · V14.1</footer></main><script>
+<section class="page" id="places" hidden><h2>Steder</h2><form id="placeForm" method="post" onsubmit="return false"><label>Navn<input name="navn" required></label><label>Adresse<input name="adresse"></label><label>Fast rute<select name="rute_id" id="routeSelect" required></select></label><label>Prioritet<select name="prioritet"><option>Lav</option><option>Høj</option><option>VIP</option><option>Spare</option><option>Kun sne</option></select></label><label>Noter<input name="noter"></label><button>Opret sted</button></form><div class="place-search"><label>Søg efter pladser<input id="placeSearch" type="search" placeholder="Navn, adresse, rute eller prioritet" autocomplete="off"></label><p class="muted" id="placeSearchCount" role="status"></p></div><div id="placeList"></div></section></div><footer>Dansk-Snerydning ApS · Ruter, pladsgennemgang og GPS, driftsoverblik og fakturering · V15</footer></main><script>
 "use strict";
 const SUPABASE_URL = "https://nqssabmjjseuheqxnwnx.supabase.co";
 const KEY = "sb_publishable_99N9ap4zf13_b55Y7tAHBQ_C0TIQwrm";
@@ -1379,36 +1379,36 @@ function billingPDF(site,days){
 }
 
 // V14: Apacta mapping, multiple selected places/dates, review before transfer.
-let apMappings=new Map(),apBatches=new Map(),apPosts=new Map(),apBasket=new Map(),apReady=false,apBusy=false,apLoading=false,apEpoch=0,apSite='',apSearchResults=[],apSearchPage=1,apMore=false,apSearchTerm='';
+let apMailProjects=new Set(),apMappings=new Map(),apBatches=new Map(),apPosts=new Map(),apBasket=new Map(),apReady=false,apBusy=false,apLoading=false,apEpoch=0,apSite='',apSearchResults=[],apSearchPage=1,apMore=false,apSearchTerm='';
 const apKey=(site,tour,type)=>[site,tour,type].join('|');
 function apMessage(s,error=false){for(const id of ['apMessage','apInline']){$(id).textContent=s;$(id).className=error?'error':'muted';}}
-function resetApacta(){apEpoch++;apMappings.clear();apBatches.clear();apPosts.clear();apBasket.clear();apReady=false;apBusy=false;apLoading=false;apSite='';apSearchResults=[];apSearchPage=1;apMore=false;apSearchTerm='';$('apSearch').value='';$('apReuse').replaceChildren(new Option('Vælg en sag',''));$('apResults').replaceChildren();$('apBasket').replaceChildren();$('apHistory').replaceChildren();apMessage('');}
+function resetApacta(){apEpoch++;apMailProjects.clear();$('apMailStatus').textContent='';apMappings.clear();apBatches.clear();apPosts.clear();apBasket.clear();apReady=false;apBusy=false;apLoading=false;apSite='';apSearchResults=[];apSearchPage=1;apMore=false;apSearchTerm='';$('apSearch').value='';$('apReuse').replaceChildren(new Option('Vælg en sag',''));$('apResults').replaceChildren();$('apBasket').replaceChildren();$('apHistory').replaceChildren();apMessage('');}
 async function apCall(action,extra={}){
   const {data:{session},error}=await db.auth.getSession();
   if(error||!session?.access_token||!admin())throw Error('Log ind som administrator.');
-  if(!['search','lookup'].includes(action))return call('apacta',{action,...extra},session.access_token);
-  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),30000);
+  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),action==='upload'?120000:60000);
   try{
     const r=await fetch(SUPABASE_URL+'/functions/v1/apacta',{method:'POST',headers:{'Content-Type':'application/json',apikey:KEY,Authorization:'Bearer '+session.access_token},body:JSON.stringify({action,...extra}),signal:controller.signal});
     const result=await r.json().catch(()=>null);
     if(!r.ok||!result)throw Error(result?.error||result?.message||'Apacta-forbindelsen svarede med HTTP '+r.status+'. Kontrollér Edge Function og listen af secrets.');
     return result;
-  }catch(e){if(e.name==='AbortError')throw Error('Apacta-søgningen tog for lang tid. Prøv igen eller indsæt link til sagen.');if(e instanceof TypeError)throw Error('Kunne ikke kontakte Edge Function apacta. Kontrollér netforbindelse, deployment og CORS.');throw e;}
+  }catch(e){if(e.name==='AbortError')throw Error('Apacta svarede ikke inden tidsgrænsen. Kontrollér overførselsstatus, inden du prøver igen.');if(e instanceof TypeError)throw Error('Kunne ikke kontakte Edge Function apacta. Kontrollér netforbindelse, deployment og CORS.');throw e;}
   finally{clearTimeout(timer);}
 }
 async function refreshApacta(){
   if(!admin()||apLoading)return;
   const uid=profile.id,epoch=apEpoch;apLoading=true;
   try{
-    const r=await Promise.all([allRows('ds_apacta_sager','sted_id'),allRows('ds_apacta_overfoersler','id'),allRows('ds_apacta_poster','tildeling_id','sted_id')]);
+    const r=await Promise.all([allRows('ds_apacta_sager','sted_id'),allRows('ds_apacta_overfoersler','id'),allRows('ds_apacta_poster','tildeling_id','sted_id'),apCall('mail_status')]);
     if(uid!==profile?.id||epoch!==apEpoch)return;
     for(const x of r)if(x.error)throw x.error;
+    apMailProjects=new Set(r[3].projects||[]);
     apMappings=new Map(r[0].data.map(v=>[v.sted_id,v]));
     apBatches=new Map(r[1].data.map(v=>[v.id,v]));
     apPosts=new Map(r[2].data.map(p=>[apKey(p.sted_id,p.tildeling_id,p.behandling),p]));
     for(const k of apPosts.keys())apBasket.delete(k);
     apReady=true;
-  }catch(e){if(uid===profile?.id&&epoch===apEpoch){apReady=false;apMessage('Apacta-delen er ikke klar. Kontrollér at V14 SQL er kørt. Din almindelige PDF-funktion virker stadig.',true);}}
+  }catch(e){if(uid===profile?.id&&epoch===apEpoch){apReady=false;apMessage('Apacta-delen er ikke klar. Kontrollér at V14 og V15 SQL samt Edge Function er installeret. Din almindelige PDF-funktion virker stadig.',true);}}
   finally{if(uid===profile?.id&&epoch===apEpoch){apLoading=false;renderBilling();}}
 }
 function apState(k){
@@ -1416,6 +1416,7 @@ function apState(k){
   if(!p)return apBasket.has(k)?'Valgt til Apacta':'Ikke overført';
   if(b?.faktureret_tid)return'Faktureret';
   if(b?.status==='uploaded')return'Overført';
+  if(b?.mail_accepteret_tid)return'Mail sendt – kontrollér';
   return'Afventer kontrol';
 }
 function apDateStatus(site,day){
@@ -1441,6 +1442,10 @@ function apControls(site){
   $('apReuse').disabled=!apReady||apBusy||apLoading||!site;
   $('apReuseSave').disabled=!apReady||apBusy||apLoading||!site||!$('apReuse').value;
   $('apNext').disabled=!apReady||apBusy||!apMore||!site;
+  const mapping=site&&apMappings.get(site.id);
+  $('apOpenCase').disabled=!mapping||apBusy;
+  $('apMailSave').disabled=!apReady||!mapping||apBusy||apLoading;
+  $('apMailTest').disabled=!apReady||apBusy||apLoading;
 }
 function apGroups(){
   const m=new Map();
@@ -1456,6 +1461,8 @@ function apRender(site){
   const reused=[...new Map([...apMappings.values()].map(m=>[m.project_id,m])).values()].sort((a,b)=>a.sagsnummer.localeCompare(b.sagsnummer,'da'));
   const prev=$('apReuse').value;$('apReuse').replaceChildren(new Option('Vælg en sag',''),...reused.map(m=>new Option(m.sagsnummer+' · '+m.sagsnavn,m.project_id)));if(reused.some(m=>m.project_id===prev))$('apReuse').value=prev;
   $('apMapping').textContent=!apReady?'Apacta afventer opsætning':mapping?'Sag '+mapping.sagsnummer+' · '+mapping.sagsnavn:'Ingen Apacta-sag valgt';
+  $('apMailStatus').textContent=mapping?(apMailProjects.has(mapping.project_id)?'Sagsmail gemt – bruges af alle pladser på denne sag.':'Mangler sagsmail. Åbn sagen og kopiér mailadressen under Væg → email.') : '';
+  $('apMailSave').textContent=mapping&&apMailProjects.has(mapping.project_id)?'Ret sagsmail':'Tilknyt sagsmail';
   const results=$('apResults');results.replaceChildren();
   for(const p of apSearchResults){
     const row=create('div',undefined,'item');row.append(create('strong',(p.number?'Sag '+p.number+' · ':'')+p.name));
@@ -1480,17 +1487,22 @@ function apRender(site){
       const line=create('div',undefined,'item');line.append(create('strong',s.navn+' · '+dayText(s.dato)),create('div',billingWorkText(s),'muted'));
       const rm=create('button','Fjern dato','secondary');rm.type='button';rm.disabled=apBusy;rm.onclick=()=>{for(const e of g.entries)if(e.sted_id===s.sted_id&&e.dato===s.dato)apBasket.delete(e.key);renderBilling();};line.append(rm);card.append(line);
     }
-    const send=create('button','Overfør bilag til Apacta');send.type='button';send.disabled=apBusy||apLoading||!apReady||id==='unmapped'||g.entries.length>1000;send.onclick=()=>apSend(id,g);card.append(send);
+    const send=create('button','Overfør bilag til Apacta');send.type='button';send.disabled=apBusy||apLoading||!apReady||id==='unmapped'||g.entries.length>1000||!apMailProjects.has(id);
+    if(g.mapping&&!apMailProjects.has(id)){const add=create('button','Tilknyt sagsmail','secondary');add.type='button';add.disabled=apBusy;add.onclick=()=>apSaveMail(g.mapping);card.append(add);}send.onclick=()=>apSend(id,g);card.append(send);
     basket.append(card);
   }
   const history=$('apHistory');history.replaceChildren();
   const batches=[...apBatches.values()].sort((a,b)=>String(b.oprettet_tid).localeCompare(String(a.oprettet_tid)));
   if(!batches.length)history.append(create('p','Ingen overførsler endnu.','muted'));
   for(const b of batches){
-    const row=create('div',undefined,'item'),status=b.faktureret_tid?'Faktureret (manuelt markeret)':b.status==='uploaded'?'Overført til sag':b.status==='failed'?'Afvist før upload':'Afventer kontrol – send ikke igen';
+    const row=create('div',undefined,'item'),status=b.faktureret_tid?'Faktureret (manuelt markeret)':b.status==='uploaded'?'Overført til sag':b.status==='failed'?'Afvist før afsendelse':b.mail_accepteret_tid?'Mail sendt – kontrollér i Apacta':'Afventer kontrol – send ikke igen';
     row.append(create('strong','Sag '+b.sagsnummer+' · '+b.sagsnavn),create('div',status+' · '+b.antal+' behandlinger · '+formatTime(b.oprettet_tid)),create('div',b.filnavn,'muted'));
     if(b.status==='uploaded'&&!b.faktureret_tid){const mark=create('button','Markér faktureret','secondary');mark.type='button';mark.disabled=apBusy;mark.onclick=()=>apMark(b);row.append(mark);}
-    if(['pending','uncertain'].includes(b.status))row.append(create('p','Kontrollér filnavnet i Apacta. Hvis status ikke kan afklares, kontakt support inden en evt. ny overførsel.','muted'));
+    if(['pending','uncertain'].includes(b.status)){
+      row.append(create('p','Kontrollér filnavnet på sagens væg eller under Filer. Send ikke igen, hvis modtagelsen er ukendt.','muted'));
+      const open=create('a','Åbn sagens filer');open.href=apCaseUrl(b.project_id,'files');open.target='_blank';open.rel='noopener noreferrer';row.append(open);
+      const mark=create('button','Bekræft modtaget','secondary');mark.type='button';mark.disabled=apBusy;mark.onclick=()=>apConfirmReceived(b);row.append(mark);
+    }
     history.append(row);
   }
   $('apClear').disabled=apBusy||!apBasket.size;
@@ -1510,7 +1522,7 @@ function apLinkId(value){
   if(apUuid.test(value))return value;
   if(!/^https?:/i.test(value))return '';
   let u;try{u=new URL(value);}catch{throw Error('Linket er ikke gyldigt.');}
-  if(u.protocol!=='https:'||u.hostname!=='app.apacta.com'||u.username||u.password||u.port)throw Error('Brug et link fra app.apacta.com til den konkrete sag.');
+  if(u.protocol!=='https:'||!['app.apacta.com','control-panel.apacta.com'].includes(u.hostname)||u.username||u.password||u.port)throw Error('Brug et link fra Apacta til den konkrete sag.');
   const segments=(u.pathname+'/'+u.hash.split('?')[0]).split('/').filter(Boolean);
   for(let i=0;i<segments.length;i++){
     if(!/^(projects?|sager|sag)$/i.test(segments[i]))continue;
@@ -1560,18 +1572,38 @@ async function apSave(site,p){
   });
 }
 async function apSend(id,g){
-  if(!g.mapping||!apReady||!g.entries.length)return;
+  if(!g.mapping||!apReady||!g.entries.length||!apMailProjects.has(id))return;
   if(!confirm('Send ét fakturabilag med '+g.entries.length+' behandlinger til sag '+g.mapping.sagsnummer+'? Der oprettes ingen faktura.'))return;
   await apRun(async current=>{
     apMessage('Kontrollerer og sender bilaget…');
     try{
       const data=await apCall('upload',{project_id:id,entries:g.entries.map(({tildeling_id,sted_id,behandling,dato})=>({tildeling_id,sted_id,behandling,dato}))});
       if(!current())return;
-      apMessage(data.status==='uploaded'?'Bilaget blev overført til Apacta.':'Afventer kontrol. Søg efter '+data.filnavn+' i Apacta. Overfør ikke igen.',data.status!=='uploaded');
+      apMessage(data.status==='mail_sent'?'Gmail har accepteret bilaget. Kontrollér at '+data.filnavn+' ligger på sagen i Apacta.':'Afventer kontrol. Søg efter '+data.filnavn+' i Apacta. Overfør ikke igen.',data.status!=='mail_sent');
     }catch(e){if(current())apMessage(fail(e)+' Kontrollér overførselsstatus, inden du forsøger igen.',true);}
     finally{if(current())await refreshApacta();}
   });
 }
+function apCaseUrl(id,tab='wall'){
+  if(!apUuid.test(id))return 'https://control-panel.apacta.com/';
+  return 'https://control-panel.apacta.com/projects/'+id+'/'+tab;
+}
+async function apSaveMail(m){
+  if(!m||!apReady||apBusy)return;
+  const email=prompt('Åbn sag '+m.sagsnummer+' i Apacta. Kopiér den interne sagsmail fra Væg → email, og indsæt den her. Brug ikke kundens mail.');
+  if(email===null||!email.trim())return;
+  await apRun(async current=>{
+    await apCall('mail_save',{project_id:m.project_id,email:email.trim()});
+    if(current()){apMailProjects.add(m.project_id);apMessage('Sagsmail gemt. Alle pladser med samme sag kan genbruge den.');}
+  });
+}
+async function apConfirmReceived(b){
+  if(!confirm('Bekræft kun, hvis du har set filen '+b.filnavn+' på sag '+b.sagsnummer+' i Apacta. Er filen modtaget?'))return;
+  await apRun(async current=>{await apCall('confirm_received',{id:b.id});if(current()){apMessage('Modtagelse bekræftet. Du kan markere bilaget faktureret, når du har faktureret det i Apacta.');await refreshApacta();}});
+}
+$('apOpenCase').onclick=()=>{const m=apMappings.get(billingPlace);if(m)window.open(apCaseUrl(m.project_id),'_blank','noopener,noreferrer');};
+$('apMailSave').onclick=()=>apSaveMail(apMappings.get(billingPlace));
+$('apMailTest').onclick=()=>apRun(async current=>{const r=await apCall('mail_test');if(current())apMessage('Mailforbindelse OK. Resterende modtagere i dagens Gmail-kvote: '+r.quota+'. Ingen mail sendt.');});
 async function apMark(b){
   if(!confirm('Bekræft kun, hvis dette bilag faktisk er faktureret i Apacta. Fortsæt?'))return;
   await apRun(async current=>{await apCall('invoice',{id:b.id});if(current()){apMessage('Markeret som faktureret.');await refreshApacta();}});
