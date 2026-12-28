@@ -392,6 +392,15 @@ button.tile:hover{background:#d3e4f5}button.tile:focus-visible,button:focus-visi
 @media(max-width:720px){.stats-hero{padding:20px 16px}.stats-hero button{padding:10px;font-size:13px}.stats-filterbox,.stats-panel{padding:14px}.stats-filters{grid-template-columns:repeat(2,minmax(0,1fr))}.stats-kpis{gap:7px}.stats-kpi{padding:11px}.stats-kpi-name{font-size:12px;margin:5px 0 8px;min-height:34px}.stats-kpi-icon{width:29px;height:29px;font-size:16px;float:none}.stats-kpi-number{font-size:clamp(18px,5.3vw,30px)}.stats-kpi-unit{font-size:12px}.stats-kpi-note{font-size:11px;line-height:1.35}.stats-route-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}.stats-route-values{grid-column:1/-1;text-align:left;font-size:12px;display:flex;gap:10px;flex-wrap:wrap}.stats-route-values small{display:inline;margin:0}.stats-day-metrics{gap:7px;font-size:12px}.stats-day-date small{font-size:11px}.stats-day summary{padding:12px 9px;gap:6px}.stats-day-content{padding:0 9px}.stats-trip{grid-template-columns:minmax(0,1fr) auto;gap:6px}.stats-trip .stats-tour-summary{grid-row:2;grid-column:1/-1}.stats-edit-fields{grid-template-columns:1fr}}
 @media(max-width:370px){.stats-kpis{grid-template-columns:1fr}.stats-kpi-name{min-height:0}.stats-kpi-icon{float:right}.stats-kpi-number{font-size:32px}.stats-filters{grid-template-columns:1fr}.stats-hero{flex-wrap:wrap}}
 
+
+/* V37 – baggrunds-GPS */
+.owntracks-admin{margin:12px 0;padding:12px;border:1px solid #d5e0ec;border-radius:12px;background:#f7fafc}
+.owntracks-admin summary{cursor:pointer;font-weight:700;color:#25496b}
+.owntracks-admin input{width:100%;margin:6px 0}
+.owntracks-driver{grid-column:1/-1;border-top:1px solid #d0deeb;padding:14px 0 2px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.owntracks-driver>strong,.owntracks-driver>p,.owntracks-driver>label{width:100%;margin:0}
+.owntracks-driver button{margin:0}
+.owntracks-driver [hidden]{display:none!important}
 </style><header><b>❄ Dansk-Snerydning ApS</b><div>Vintertjeneste · Driftsplatform</div></header><main>
 <section id="login" class="login"><h1>Log ind</h1><form id="loginForm" method="post" onsubmit="return false"><fieldset id="loginFields" disabled style="border:0;padding:0;margin:0;min-width:0"><label>Brugernavn<input id="loginUsername" autocomplete="username" required></label><label>Adgangskode<input id="loginPassword" type="password" autocomplete="current-password" required></label><button type="submit">Log ind</button></fieldset></form><p id="loginMsg" class="error" role="alert">Indlæser login…</p></section>
 <section id="recovery" class="login" hidden><h1>Vælg ny adgangskode</h1><form id="recoveryForm" method="post" onsubmit="return false"><label>Ny adgangskode<input id="newPassword" type="password" autocomplete="new-password" minlength="12" required></label><label>Gentag adgangskode<input id="repeatPassword" type="password" autocomplete="new-password" minlength="12" required></label><button type="submit">Gem adgangskode</button><button type="button" class="secondary" id="cancelRecovery">Annuller</button></form><p id="recoveryMsg" class="error" role="alert"></p></section>
@@ -638,7 +647,7 @@ button.tile:hover{background:#d3e4f5}button.tile:focus-visible,button:focus-visi
 <section class="page" id="places" hidden><div class="split"><h2>Steder</h2><button type="button" class="secondary" data-page="driveHub">← Kørsel</button></div><details class="group-manager"><summary>Administrér faktureringsgrupper</summary>
  <form id="placeGroupForm" method="post" onsubmit="return false"><label>Opret eller redigér<select id="placeGroupEdit"></select></label><label>Navn<input id="placeGroupName" maxlength="100" placeholder="F.eks. nyt firma" required></label><button type="submit" id="placeGroupSave">Gem gruppe</button></form>
  <p class="muted" id="placeGroupNote"></p></details><form id="placeForm" method="post" onsubmit="return false"><label>Navn<input name="navn" required></label><label>Adresse<input name="adresse"></label><label>Fast rute<select name="rute_id" id="routeSelect" required></select></label><label>Prioritet<select name="prioritet"><option>Lav</option><option>Høj</option><option>VIP</option><option>Spare</option><option>Kun sne</option></select></label><label>Noter<input name="noter"></label><label>Faktureringsgruppe<select name="ds_faktureringsgruppe_id" id="newPlaceGroup"></select></label><button>Opret sted</button></form><div class="place-search"><label>Søg efter pladser<input id="placeSearch" type="search" placeholder="Navn, adresse, rute eller prioritet" autocomplete="off"></label><label>Vis pladser fra<select id="placeGroupFilter"></select></label><p class="muted" id="placeSearchCount" role="status"></p></div>
- <div class="group-panel" id="placeGroupBulk"><h3>Tildel gruppe til eksisterende pladser</h3><div class="group-selected-tools"><button type="button" class="secondary" id="placeGroupSelectAll">Vælg viste pladser</button><button type="button" class="secondary" id="placeGroupClear">Fjern valg</button><strong id="placeGroupCount"></strong></div><div class="group-controls"><label>Faktureringsgruppe<select id="placeGroupBulkChoice"></select></label><button type="button" id="placeGroupBulkSave">Gem for valgte</button></div><p id="placeGroupStatus" role="status" aria-live="polite"></p></div><div id="placeList"></div></section></div><footer>Dansk-Snerydning ApS · Ruter, pladsgennemgang og GPS, driftsoverblik og fakturering · V36</footer></main><script>
+ <div class="group-panel" id="placeGroupBulk"><h3>Tildel gruppe til eksisterende pladser</h3><div class="group-selected-tools"><button type="button" class="secondary" id="placeGroupSelectAll">Vælg viste pladser</button><button type="button" class="secondary" id="placeGroupClear">Fjern valg</button><strong id="placeGroupCount"></strong></div><div class="group-controls"><label>Faktureringsgruppe<select id="placeGroupBulkChoice"></select></label><button type="button" id="placeGroupBulkSave">Gem for valgte</button></div><p id="placeGroupStatus" role="status" aria-live="polite"></p></div><div id="placeList"></div></section></div><footer>Dansk-Snerydning ApS · Ruter, pladsgennemgang og GPS, driftsoverblik og fakturering · V37</footer></main><script>
 "use strict";
 const SUPABASE_URL = "https://nqssabmjjseuheqxnwnx.supabase.co";
 const KEY = "sb_publishable_99N9ap4zf13_b55Y7tAHBQ_C0TIQwrm";
@@ -678,7 +687,7 @@ function page(id){
   document.querySelectorAll('.page').forEach(e=>e.hidden=e.id!==id);
   document.querySelectorAll('[data-page]').forEach(b=>b.setAttribute('aria-current',(b.dataset.page===id||(b.closest('nav')&&(b.dataset.page==='adminHub'&&['employees','vehicles'].includes(id)||b.dataset.page==='driveHub'&&['routes','places','mapPage'].includes(id))))?'page':'false'));
   if(id==='mapPage')renderOverviewMap(true);
-  if(id==='worker'){driverPaintMap(false);checkOwnTourChanges();if(admin())driverReadRemote();}else driverResetRemote();
+  if(id==='worker'){driverPaintMap(false);checkOwnTourChanges();if(admin())driverReadRemote();ownTracksReadStatus();}else driverResetRemote();
   if(id==='historyPage')renderHistory();
   if(id==='statsPage')renderStats();
   if(id==='billingPage'){renderBilling();refreshBilling();refreshApacta();}
@@ -707,7 +716,7 @@ async function call(name,body,token){
   return data;
 }
 function resetPrivate(){
-  resetStatsPrivate();resetDriverPrivate();$('workerMsg').textContent='';$('driverSettingsToggle').setAttribute('aria-expanded','false');document.querySelector('.push-settings').classList.remove('driver-settings-open');
+  resetStatsPrivate();resetOwnTracks();resetDriverPrivate();$('workerMsg').textContent='';$('driverSettingsToggle').setAttribute('aria-expanded','false');document.querySelector('.push-settings').classList.remove('driver-settings-open');
   tourTrashEpoch++;tourTrashBusy=false;
   for(const p of ['assignment','history']){$(p+'TrashList').replaceChildren();$(p+'Trash').open=false;$(p+'DeleteStatus').textContent='';$(p+'TrashTitle').textContent='Papirkurv (0)';}
   closeRouteEditor();routeEditMessage('');
@@ -771,6 +780,7 @@ function renderEmployees(rows){
       const card=create('article',undefined,'card'),head=create('div',undefined,'split');
       head.append(create('h3',e.navn),create('span',e.aktiv?'Aktiv':'Deaktiveret','status '+(e.aktiv?'startet':'afsluttet')));
       card.append(head,create('p',e.brugernavn+' · '+(e.rolle==='admin'?'Administrator':'Medarbejder')));
+      if(e.aktiv)card.append(ownTracksEmployeePanel(e));
       if(e.id===profile.id){card.append(create('p','Din administratorprofil er beskyttet.','muted'));box.append(card);continue;}
       const actions=create('div');const edit=create('button','Redigér','secondary');edit.type='button';edit.onclick=()=>openEmployeeEditor(e);actions.append(edit);
       if(e.aktiv){
@@ -1255,8 +1265,8 @@ function driverGPSUpdate(){
   const view=driverView;if(!view||!profile||!driverCanView(view.t))return;
   const t=view.t,own=t.medarbejder_id===profile.id,local=own&&gpsTour===t.id,pos=local?gpsPosition:null,
         fresh=pos&&Date.now()-pos.timestamp<20000&&validPoint(pos.coords.latitude,pos.coords.longitude);
-  const remote=admin()&&t.status==='startet'&&driverRemote?.tildeling_id===t.id?driverRemote:null;
-  const signal=remote?fleetSignal(remote,Date.now(),!!driverRemoteError):null;
+  const remote=admin()&&t.status==='startet'&&driverRemote?.tildeling_id===t.id?driverRemote:own&&t.status==='startet'&&ownTracksState?.active&&ownTracksState.tildeling_id===t.id?ownTracksState:null;
+  const signal=remote?fleetSignal(remote,Date.now(),remote===ownTracksState?!!ownTracksError:!!driverRemoteError):null;
   const remoteValid=!!signal?.valid&&!fresh,point=fresh?{lat:pos.coords.latitude,lng:pos.coords.longitude,accuracy:pos.coords.accuracy,stamp:pos.timestamp}:remoteValid?{lat:remote.lat,lng:remote.lng,accuracy:signal.accuracy,stamp:remote.sidst_set}:null;
   if(view.remoteStatus){
     view.remoteStatus.textContent=fresh?'Position fra denne telefon':driverRemoteError||(!remote?'Ingen live-position modtaget':signal.label+(signal.valid?' · '+formatTime(remote.sidst_set):''));
@@ -1270,7 +1280,7 @@ function driverGPSUpdate(){
       const xy=[point.lat,point.lng],v=cache.vehicles.find(v=>v.id===t['køretøj_id'])||{},sym=vehicleEmoji(v),color=vehicleColor(v);
       if(Number.isFinite(point.accuracy)&&point.accuracy>=0&&point.accuracy<=1000)window.L.circle(xy,{radius:point.accuracy,color:'#1d75d4',weight:1,fillOpacity:.13,interactive:false}).addTo(st.position);
       st.ownMarker=window.L.marker(xy,{zIndexOffset:1000,opacity:fresh||signal?.fresh?1:.6,icon:window.L.divIcon({className:'live-marker',html:'<span>'+vehicleIconMarkup(sym,color)+'</span>',iconSize:[48,38],iconAnchor:[24,19]})}).addTo(st.position);
-      st.ownMarker.bindTooltip(fresh?'Din position':employeeName(t.medarbejder_id)+(signal.fresh?' · live':' · sidst set'));
+      st.ownMarker.bindTooltip(fresh?'Din position':(own?'Din position':employeeName(t.medarbejder_id))+(remote===ownTracksState?' · OwnTracks':'')+(signal.fresh?' · live':' · sidst set'));
       if(driverFollow&&currentPage==='worker'&&(fresh||signal?.fresh))st.map.setView(xy,Math.max(st.map.getZoom(),16),{animate:false});
     }
   }
@@ -1278,12 +1288,107 @@ function driverGPSUpdate(){
 function driverFit(){
   if(!driverMapState)return;driverFollow=false;driverMapView=null;driverPaintMap(true);
 }
+// V37: OwnTracks uses one revocable key per employee. Raw keys are never cached.
+let ownTracksState=null,ownTracksError='',ownTracksEpoch=0,ownTracksBusy=false,ownTracksActionBusy=false;
+function resetOwnTracks(){ownTracksEpoch++;ownTracksState=null;ownTracksError='';ownTracksBusy=false;ownTracksActionBusy=false;}
+function ownTracksEmployeePanel(e){
+  const detail=create('details',undefined,'owntracks-admin'),summary=create('summary','Baggrunds-GPS (OwnTracks)'),status=create('p','Åbn for at kontrollere GPS-nøglen.','muted'),fields=create('div');
+  const get=driverButton('Opret / udskift GPS-nøgle',()=>change(true)),revoke=driverButton('Fjern GPS-adgang',()=>change(false));get.disabled=true;revoke.disabled=true;
+  const uid=profile.id;let busy=false,version=0;
+  const same=()=>profile?.id===uid&&admin()&&detail.isConnected;
+  async function check(){
+    if(!same()||busy)return;const seq=++version;
+    try{const {data,error}=await db.rpc('ds_v37_owntracks_key_status',{p_employee:e.id});if(error)throw error;
+      if(!same()||seq!==version)return;status.textContent=data?'GPS-nøgle er oprettet. Du kan udskifte den, hvis telefonen skal sættes op igen.':'Ingen GPS-nøgle endnu.';get.disabled=false;revoke.disabled=!data;
+    }catch(err){if(same()&&seq===version)status.textContent='GPS-opsætning: '+fail(err);}
+  }
+  async function change(on){
+    if(!same()||busy)return;
+    if(!confirm(on?'Opret ny personlig GPS-nøgle til '+e.navn+'? En eventuel gammel nøgle bliver ugyldig, og baggrunds-GPS stoppes.':'Fjern GPS-adgang for '+e.navn+' og stop baggrunds-GPS?'))return;
+    busy=true;version++;get.disabled=true;revoke.disabled=true;fields.replaceChildren();
+    try{
+      const {data,error}=await db.rpc('ds_v37_owntracks_key',{p_employee:e.id,p_create:on});if(error)throw error;
+      if(!same())return;
+      if(!on){status.textContent='GPS-adgang fjernet.';return;}
+      if(typeof data!=='string'||!/^[a-f0-9]{64}$/.test(data))throw Error('Kunne ikke hente ny GPS-nøgle.');
+      const endpoint=SUPABASE_URL+'/functions/v1/owntracks',url=endpoint.replace('https://','https://'+e.id+':'+data+'@');
+      status.textContent='Ny GPS-nøgle klar. Kopiér den personlige URL nu; den kan ikke hentes igen.';
+      const l=create('label','Personlig OwnTracks URL'),input=create('input');input.type='password';input.readOnly=true;input.value=url;input.autocomplete='off';input.spellcheck=false;l.append(input);
+      const copy=driverButton('Kopiér personlig URL',async()=>{try{await navigator.clipboard.writeText(input.value);status.textContent='URL kopieret. Indsæt den i OwnTracks under HTTP.';}catch{input.type='text';input.focus();input.select();status.textContent='Markér og kopiér URL manuelt. Del den ikke med andre.';}});
+      const showKey=driverButton('Vis / skjul URL',()=>{input.type=input.type==='password'?'text':'password';});
+      fields.append(l,copy,showKey,create('p','Kun til '+e.navn+'s telefon. URL indeholder en hemmelig nøgle. Send den ikke via offentlige kanaler eller skærmbilleder.','muted'));
+    }catch(err){if(same())status.textContent='GPS-nøgle: '+fail(err);}
+    finally{busy=false;if(same()){get.disabled=false;revoke.disabled=false;}}
+  }
+  detail.append(summary,status,create('p','Bruges til at sende GPS fra telefonen, også når appen er i baggrunden. Positioner accepteres kun under en aktiveret tur.','muted'),get,revoke,fields);
+  detail.ontoggle=()=>{if(detail.open)check();else fields.replaceChildren();};
+  return detail;
+}
+function ownTracksPaint(){
+  for(const panel of document.querySelectorAll('[data-owntracks-tour]')){
+    const tid=panel.dataset.owntracksTour,st=ownTracksState?.tildeling_id===tid?ownTracksState:null;
+    const label=panel.querySelector('[data-ot-status]'),start=panel.querySelector('[data-ot-start]'),stop=panel.querySelector('[data-ot-stop]'),auto=panel.querySelector('[data-ot-auto]'),autoLabel=panel.querySelector('[data-ot-auto-label]');
+    const active=!!st?.active;
+    if(label)label.textContent=ownTracksError||(!st?'Kontrollerer opsætningen…':!st.enabled?'Administrator skal oprette din GPS-nøgle.':!active?'Baggrunds-GPS er stoppet.':!st.sidst_set?'Aktiv · venter på første signal fra OwnTracks':fleetSignal(st,Date.now(),false).label+' · '+formatTime(st.sidst_set)+(st.auto?' · Automatisk registrering til':' · Kun GPS og km'));
+    if(start){start.hidden=active;start.disabled=ownTracksActionBusy||!st?.enabled;}
+    if(stop){stop.hidden=!active;stop.disabled=ownTracksActionBusy;}
+    if(autoLabel)autoLabel.hidden=active;
+    if(auto)auto.disabled=active||ownTracksActionBusy;
+    const wrapper=panel.parentElement;if(wrapper){
+      const browserStart=wrapper.querySelector('[data-gps-start]'),browserStop=wrapper.querySelector('[data-gps-stop]'),browserLabel=wrapper.querySelector('[data-gps-status]');
+      if(active){if(browserStart)browserStart.hidden=true;if(browserStop)browserStop.hidden=true;if(browserLabel)browserLabel.textContent='GPS hentes fra OwnTracks.';}
+      else if(browserStart){browserStart.hidden=gpsTour===tid;if(browserStop)browserStop.hidden=gpsTour!==tid;if(browserLabel)browserLabel.textContent=gpsTour===tid?gpsStatusText:gpsTour?'GPS er aktiv på en anden af dine ture.':'GPS i browser er ikke aktiv.';}
+    }
+  }
+}
+async function ownTracksReadStatus(){
+  if(!profile||currentPage!=='worker'||document.hidden||ownTracksBusy||ownTracksActionBusy)return;
+  const t=driverVisibleTour(driverTourId);
+  if(!t||t.status!=='startet'||t.medarbejder_id!==profile.id){ownTracksState=null;ownTracksError='';return;}
+  const uid=profile.id,tid=t.id,epoch=++ownTracksEpoch;ownTracksBusy=true;
+  const same=()=>profile?.id===uid&&currentPage==='worker'&&driverTourId===tid&&epoch===ownTracksEpoch;
+  try{
+    const {data,error}=await db.rpc('ds_v37_owntracks_status',{p_tildeling_id:tid});if(error)throw error;
+    if(!same())return;ownTracksState=data;ownTracksError='';ownTracksPaint();driverGPSUpdate();
+    if(data?.active&&data.auto&&!driverBusy()&&!admin())await updateWork(tid);
+  }catch(e){if(same()){ownTracksState=null;ownTracksError='GPS-opsætning kunne ikke hentes. Kontrollér V37 SQL og forbindelsen.';ownTracksPaint();driverGPSUpdate();}}
+  finally{if(epoch===ownTracksEpoch)ownTracksBusy=false;}
+}
+async function ownTracksControl(tid,active,auto){
+  const t=driverOwnTour(tid);if(!t||t.status!=='startet'||ownTracksActionBusy||driverBusy())return;
+  if(active&&!confirm('Start OwnTracks under denne tur? Positioner deles på live-kortet, og der måles kilometer.'+(auto?' Godkendte områder kan blive registreret automatisk.':' Automatisk registrering er slået fra.')))return;
+  const uid=profile.id;ownTracksEpoch++;ownTracksBusy=false;ownTracksActionBusy=true;ownTracksError='';ownTracksPaint();
+  // Stop local browser watch first, to prevent a late browser error from stopping the external GPS.
+  if(active&&gpsTour===tid)clearLocalGps();
+  try{
+    const {error}=await db.rpc('ds_v37_owntracks_control',{p_tildeling_id:tid,p_active:active,p_auto:!!auto});if(error)throw error;
+    if(profile?.id!==uid)return;
+    if(active&&gpsTour)clearLocalGps();
+    ownTracksState={tildeling_id:tid,enabled:true,active,auto:active&&auto};ownTracksPaint();driverGPSUpdate();
+    $('workerMsg').textContent=active?'Baggrunds-GPS startet. Åbn OwnTracks i Move-tilstand.':'Baggrunds-GPS stoppet. Sæt OwnTracks i Quiet-tilstand.';
+  }catch(e){if(profile?.id===uid)$('workerMsg').textContent='OwnTracks: '+fail(e);}
+  finally{if(profile?.id===uid){ownTracksActionBusy=false;ownTracksPaint();ownTracksReadStatus();}}
+}
+function ownTracksDriverPanel(t){
+  const panel=create('div',undefined,'owntracks-driver');panel.dataset.owntracksTour=t.id;
+  const status=create('p','Kontrollerer opsætningen…','muted');status.dataset.otStatus='1';status.setAttribute('role','status');
+  const check=create('input');check.type='checkbox';check.dataset.otAuto='1';const label=create('label',undefined,'driver-checkbox');label.dataset.otAutoLabel='1';label.append(check,create('span','Tillad automatisk pladsregistrering'));
+  const start=driverButton('Start baggrunds-GPS',()=>ownTracksControl(t.id,true,check.checked),'driver-quick');start.dataset.otStart='1';start.disabled=true;
+  const stop=driverButton('Stop baggrunds-GPS',()=>ownTracksControl(t.id,false,false));stop.dataset.otStop='1';stop.hidden=true;
+  panel.append(create('strong','OwnTracks · GPS med låst skærm'),status,label,start,stop,create('p','Start med GPS og km alene, indtil signalet er testet. Åbn OwnTracks i Move-tilstand under turen; sæt den i Quiet, når du er færdig. Telefonen skal have tilladelse til baggrundsplacering.','driver-gps-help'));
+  return panel;
+}
+async function ownTracksLogout(){
+  try{const {error}=await db.rpc('ds_v37_owntracks_stop_all');if(error&&error.code!=='PGRST202')throw error;return true;}
+  catch{return confirm('Baggrunds-GPS kunne ikke bekræftes stoppet. Sæt OwnTracks i Quiet-tilstand nu. Log ud alligevel?');}
+}
+
 function driverGPSPanel(t){
   const c=create('div',undefined,'driver-gps');c.dataset.gpsTour=t.id;
   const info=create('div'),label=create('strong','GPS og automatisk registrering'),state=create('p','','muted');state.dataset.gpsStatus='1';state.setAttribute('role','status');info.append(label,state);
   const start=driverButton('Start GPS',()=>beginGPS(t.id),'driver-quick');start.dataset.gpsStart='1';
   const stop=driverButton('Stop GPS',()=>stopGPS(t.id),'secondary');stop.dataset.gpsStop='1';c.append(info,start,stop);
-  const msg=create('p','Din GPS-position kan ses af kolleger på live-kortet, mens du kører med aktiv GPS. Hold appen åben. Hvis GPS eller internet forsvinder, registrér manuelt. Betjen telefonen, når du holder stille.','driver-gps-help');c.append(msg);return c;
+  const msg=create('p','Din GPS-position kan ses af kolleger på live-kortet, mens du kører med aktiv GPS. Hold appen åben. Hvis GPS eller internet forsvinder, registrér manuelt. Betjen telefonen, når du holder stille.','driver-gps-help');c.append(msg,ownTracksDriverPanel(t));return c;
 }
 function driverSetupForm(t,route,previous={}){
   const form=create('div',undefined,'driver-setup');form.append(create('h3','Gør klar til start'));
@@ -1295,7 +1400,7 @@ function driverSetupForm(t,route,previous={}){
   const mlabel=create('label','Arbejdsopgave'),mode=create('select');mode.dataset.driverMode='1';mode.setAttribute('aria-label','Arbejdsopgave');
   const start=driverButton('Start rute',async()=>{if(await routeAction(start,'ds_start_tur',{p_tildeling_id:t.id,p_koeretoej_id:select.value,p_arbejde:mode.value},'Ruten er startet. God tur!')){if(gps.checked)await beginGPS(t.id);if(currentPage==='worker')$('worker').scrollIntoView({block:'start'});}},'driver-primary');
   function fillMode(){const old=mode.value||previous.mode;mode.replaceChildren(...allowedModes(select.value).map(k=>new Option(modeLabel[k],k)));if([...mode.options].some(o=>o.value===old))mode.value=old;start.disabled=!select.value||!route||route.aktiv===false||!mode.value;}
-  select.onchange=fillMode;fillMode();const gpsLabel=create('label',undefined,'driver-checkbox'),gps=create('input');gps.type='checkbox';gps.dataset.driverGps='1';gps.checked=previous.gps!==false;gpsLabel.append(gps,create('span','Start GPS automatisk'));
+  select.onchange=fillMode;fillMode();const gpsLabel=create('label',undefined,'driver-checkbox'),gps=create('input');gps.type='checkbox';gps.dataset.driverGps='1';gps.checked=previous.gps!==false;gpsLabel.append(gps,create('span','Start GPS i browser automatisk'));
   form.append(label,select,mlabel,mode,gpsLabel,start);return form;
 }
 function driverChangeMode(t){
@@ -1386,7 +1491,7 @@ function renderWorker(){
       bottom.append(gotoMap,nextShortcut,gotoList);box.append(bottom);
     }
     driverView={t,cards,filters,progress:progressText,percent,bar:fill,mapInfo,follow,next,nextId:null,search,empty,count,finishHint,nextShortcut,remoteStatus};
-    driverRefreshWork(t.id);if(admin()&&currentPage==='worker')driverReadRemote();
+    driverRefreshWork(t.id);if(currentPage==='worker'){if(admin())driverReadRemote();ownTracksPaint();ownTracksReadStatus();}
   }
   const done=cache.assignments.filter(t=>t.medarbejder_id===profile.id&&t.status==='afsluttet'&&!t.ds_slettet_tid);
   if(done.length){const history=create('details',undefined,'driver-history');history.append(create('summary','Afsluttede ture ('+done.length+')'));for(const t of done){const d=create('details');d.append(create('summary',routeName(t.rute_id)+' · '+formatTime(t.afsluttet)),statsTourSummary(t));for(const p of workFor(t.id))d.append(workCard(p,t,false));history.append(d);}box.append(history);}
@@ -3743,7 +3848,7 @@ function renderHistory(openId){
 }
 $('historyDate').onchange=()=>renderHistory();$('historyEmployee').onchange=()=>renderHistory();$('refreshHistory').onclick=()=>refresh();
 let gpsTour=null,gpsSession=null,gpsWatch=null,gpsTimer=null,gpsPosition=null,gpsSending=false,gpsLastSent=0,gpsStatusText='',gpsEpoch=0,gpsWake=null;
-function updateGPSControls(){for(const box of document.querySelectorAll('[data-gps-tour]')){const active=gpsTour===box.dataset.gpsTour;const label=box.querySelector('[data-gps-status]'),start=box.querySelector('[data-gps-start]'),stop=box.querySelector('[data-gps-stop]');if(label)label.textContent=active?gpsStatusText:gpsTour?'GPS er aktiv på en anden af dine ture.':'GPS er ikke aktiv på denne telefon.';if(start)start.hidden=active;if(stop)stop.hidden=!active;}driverGPSUpdate();}
+function updateGPSControls(){for(const box of document.querySelectorAll('[data-gps-tour]')){const active=gpsTour===box.dataset.gpsTour;const label=box.querySelector('[data-gps-status]'),start=box.querySelector('[data-gps-start]'),stop=box.querySelector('[data-gps-stop]');if(label)label.textContent=active?gpsStatusText:gpsTour?'GPS er aktiv på en anden af dine ture.':'GPS er ikke aktiv på denne telefon.';if(start)start.hidden=active;if(stop)stop.hidden=!active;}ownTracksPaint();driverGPSUpdate();}
 function clearLocalGps(){
   gpsEpoch++;if(gpsWatch!==null&&typeof navigator!=='undefined')navigator.geolocation?.clearWatch(gpsWatch);if(gpsTimer!==null)clearInterval(gpsTimer);if(gpsWake){gpsWake.release().catch(()=>{});gpsWake=null;}
   gpsTour=null;gpsSession=null;gpsWatch=null;gpsTimer=null;gpsPosition=null;gpsLastSent=0;gpsSending=false;gpsStatusText='';updateGPSControls();
@@ -4219,7 +4324,7 @@ async function checkOwnTourChanges(){
   }catch(e){console.warn('Kunne ikke kontrollere turplan',e);}
   finally{ownTourChecking=false;}
 }
-if(typeof window.setInterval==='function'){window.setInterval(checkOwnTourChanges,12000);window.setInterval(()=>{if(profile&&currentPage==='worker'&&!document.hidden){driverGPSUpdate();if(admin())driverReadRemote();}},6000);}
+if(typeof window.setInterval==='function'){window.setInterval(checkOwnTourChanges,12000);window.setInterval(()=>{if(profile&&currentPage==='worker'&&!document.hidden){driverGPSUpdate();if(admin())driverReadRemote();ownTracksReadStatus();}},6000);}
 if(typeof document.addEventListener==='function')document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&profile){if(gpsTour&&navigator.wakeLock)navigator.wakeLock.request('screen').then(l=>{if(gpsTour)gpsWake=l;else l.release();}).catch(()=>{});refreshFleet();checkOwnTourChanges();}});
 
 let pushRegPromise=null;
@@ -4290,7 +4395,7 @@ $('pushDisable').onclick=async()=>{
   catch(e){pushStatus('Kunne ikke bekræfte afmelding: '+fail(e),true);}
   finally{$('pushDisable').disabled=false;$('pushEnable').disabled=false;}
 };
-$('logout').onclick=async()=>{if(gpsTour)await stopGPS(gpsTour);try{await disablePush();}catch(e){if(!confirm('Kunne ikke bekræfte afmelding af telefonbeskeder. Log ud alligevel?'))return;}try{await db.auth.signOut({scope:'local'});}finally{lockScreen();location.replace(location.pathname);}};
+$('logout').onclick=async()=>{if(gpsTour)await stopGPS(gpsTour);if(!await ownTracksLogout())return;try{await disablePush();}catch(e){if(!confirm('Kunne ikke bekræfte afmelding af telefonbeskeder. Log ud alligevel?'))return;}try{await db.auth.signOut({scope:'local'});}finally{lockScreen();location.replace(location.pathname);}};
 $('driverSettingsToggle').onclick=()=>{const p=document.querySelector('.push-settings'),open=p.classList.toggle('driver-settings-open');$('driverSettingsToggle').setAttribute('aria-expanded',String(open));};
 $('refreshWorker').onclick=()=>{if(driverBusy()){$('workerMsg').textContent='Gem eller fortryd din registrering først.';return;}refresh();};
 $('refreshAssignments').onclick=()=>refresh();
