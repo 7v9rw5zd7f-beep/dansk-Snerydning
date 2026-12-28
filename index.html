@@ -209,6 +209,16 @@ button.tile:hover{background:#d3e4f5}button.tile:focus-visible,button:focus-visi
 .driver-workspace-open.driver-has-tour #worker .driver-bottom-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
 @media(min-width:761px){body:not(.driver-account) #worker .driver-bottom-nav{position:sticky;bottom:0;background:#fff;border:1px solid #d5e0eb;box-shadow:0 -4px 14px #17365318;padding:8px;border-radius:13px;z-index:850}}
 @media(max-width:760px){.driver-workspace-open.driver-has-tour main{padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))}.driver-workspace-open.driver-has-tour #worker .driver-bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:850;background:#fff;border-top:1px solid #d5e0eb;box-shadow:0 -4px 14px #17365318;padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));max-width:760px;margin:auto}.driver-workspace-open #worker .driver-bottom-nav button{min-height:48px}}
+/* V32: shared fleet map only; own route workspace remains separate. */
+.driver-account #workerNav:not([hidden]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:9px 0 0}
+.driver-account #workerNav button{min-height:44px;margin:0;font-size:14px;font-weight:700;background:#e8eef5;color:#28415d}
+.driver-account #workerNav button[aria-current=page]{background:#1956a2;color:#fff}
+.driver-account #worker .driver-bottom-nav{grid-template-columns:repeat(4,minmax(0,1fr))}
+.driver-account #worker .driver-bottom-nav button{padding:8px 4px;font-size:12px}
+.driver-account #livePage{padding:12px;border-radius:15px}
+.driver-account #fleetMap{height:clamp(280px,49vh,540px)}
+.driver-account #fleetRoutes{grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr))}
+.driver-account #fleetStatus{font-size:13px;line-height:1.45}
 </style><header><b>❄ Dansk-Snerydning ApS</b><div>Vintertjeneste · Driftsplatform</div></header><main>
 <section id="login" class="login"><h1>Log ind</h1><form id="loginForm" method="post" onsubmit="return false"><fieldset id="loginFields" disabled style="border:0;padding:0;margin:0;min-width:0"><label>Brugernavn<input id="loginUsername" autocomplete="username" required></label><label>Adgangskode<input id="loginPassword" type="password" autocomplete="current-password" required></label><button type="submit">Log ind</button></fieldset></form><p id="loginMsg" class="error" role="alert">Indlæser login…</p></section>
 <section id="recovery" class="login" hidden><h1>Vælg ny adgangskode</h1><form id="recoveryForm" method="post" onsubmit="return false"><label>Ny adgangskode<input id="newPassword" type="password" autocomplete="new-password" minlength="12" required></label><label>Gentag adgangskode<input id="repeatPassword" type="password" autocomplete="new-password" minlength="12" required></label><button type="submit">Gem adgangskode</button><button type="button" class="secondary" id="cancelRecovery">Annuller</button></form><p id="recoveryMsg" class="error" role="alert"></p></section>
@@ -392,7 +402,7 @@ button.tile:hover{background:#d3e4f5}button.tile:focus-visible,button:focus-visi
 <div id="allBasemapStatus" class="basemap-status muted" role="status"></div><div id="allMap" class="map-box" aria-label="Kort over alle pladser"></div><p id="overviewMapNotice" class="muted"></p>
 <h3>Pladser der mangler kortkontrol</h3><div id="mapMissingList"></div>
 </section>
-<section class="page" id="livePage" hidden><div class="split"><h2>Live-kort</h2><button class="secondary" id="liveFit">Tilpas kortet</button></div><label class="gps-check" id="followGPSLabel"><input id="followGPS" type="checkbox" checked> Følg min telefon på kortet</label><div class="fleet-admin-content" id="fleetAdmin" hidden><div class="live-stats" id="fleetStats"></div><div class="live-map-toolbar"><strong id="fleetFilter">Alle ruter og pladser</strong><button type="button" class="secondary" id="fleetAll" aria-pressed="true">Vis alle ruter</button></div></div><div id="fleetMap" class="live-map" aria-label="Live-kort"></div><p id="fleetStatus" class="muted" role="status"></p><div class="fleet-admin-content" id="fleetHead" hidden><h3>Medarbejdere på tur</h3></div><div id="fleetList" class="live-driver-grid"></div><div class="fleet-admin-content" id="fleetRoutePanel" hidden><h3>Faste ruter og rutefarver</h3><div id="fleetRoutes" class="live-route-grid"></div></div><p class="muted">Positioner er seneste modtagne GPS-måling. Pladser vises med deres oprindelige rutefarver.</p></section>
+<section class="page" id="livePage" hidden><div class="split"><h2>Live-kort</h2><button class="secondary" id="liveFit">Tilpas kortet</button></div><label class="gps-check" id="followGPSLabel"><input id="followGPS" type="checkbox"> Følg min telefon på kortet</label><div class="fleet-admin-content" id="fleetAdmin" hidden><div class="live-stats" id="fleetStats"></div><div class="live-map-toolbar"><strong id="fleetFilter">Alle ruter og pladser</strong><button type="button" class="secondary" id="fleetAll" aria-pressed="true">Vis alle ruter</button></div></div><div id="fleetMap" class="live-map" aria-label="Live-kort"></div><p id="fleetStatus" class="muted" role="status"></p><div class="fleet-admin-content" id="fleetHead" hidden><h3>Medarbejdere på tur</h3></div><div id="fleetList" class="live-driver-grid"></div><div class="fleet-admin-content" id="fleetRoutePanel" hidden><h3>Faste ruter og rutefarver</h3><div id="fleetRoutes" class="live-route-grid"></div></div><p class="muted">Positioner er seneste modtagne GPS-måling. Pladser vises med deres oprindelige rutefarver.</p></section>
 <section class="page" id="historyPage" hidden><div class="split"><h2>Kørte ruter</h2><button type="button" class="secondary" id="refreshHistory">Opdater</button></div><div class="history-filter"><label>Filtrér efter dato (afsluttet)<input type="date" id="historyDate"></label><label>Medarbejder<select id="historyEmployee"></select></label></div><div class="history-export"><div class="split"><h3>PDF og fakturabilag</h3><strong id="historySelectedCount">0 valgt</strong></div><div class="history-buttons"><button id="historySelectAll" type="button" class="secondary">Vælg alle viste</button><button id="historyClear" type="button" class="secondary">Fjern alle valg</button></div><div class="history-buttons"><button id="historyOpenPdf" type="button" disabled>Åbn valgte som PDF</button><button id="historyOpenBilag" type="button" disabled>Åbn valgte bilag</button><button id="historyGetBilag" type="button" disabled>Hent samlet bilag</button><button id="historyGetZip" type="button" class="secondary" disabled>Hent separate bilag (ZIP)</button></div><p class="muted">PDF viser alle tildelte pladser og deres behandling. Fakturabilag viser kun pladser med bekræftet saltning eller skrabning. Ingen klokkeslæt eller adgangskoder.</p><p id="historyExportStatus" class="muted" role="status"></p></div><p class="muted">Du kan også rette registreringerne på den enkelte tur.</p><p id="historyDeleteStatus" class="tour-action-status" role="status"></p><div id="historyList"></div>
 <details id="historyTrash" class="tour-trash"><summary id="historyTrashTitle">Papirkurv – afsluttede ture (0)</summary><p class="muted">Slettede ture er skjult fra Kørte ruter og turrapporter. Fakturagrundlag, Apacta-bilag og registreringer bevares. Gendan turen for at se eller rette registreringerne igen.</p><div id="historyTrashList"></div></details></section>
 <section class="page" id="billingPage" hidden>
@@ -447,7 +457,7 @@ const vehicleName=id=>cache.vehicles.find(v=>v.id===id)?.navn||(id?'Køretøj (n
 const employeeName=id=>cache.employees.find(e=>e.id===id)?.navn||(profile?.id===id?profile.navn:'Medarbejder');
 function page(id){
   if(!profile||recovering)return;
-  if(!admin()){if(id==='livePage')id='worker';if(id!=='worker')return;}
+  if(!admin()&&!['worker','livePage'].includes(id))return;
   currentPage=id;document.body.classList.toggle('driver-workspace-open',id==='worker');
   document.querySelectorAll('.page').forEach(e=>e.hidden=e.id!==id);
   document.querySelectorAll('[data-page]').forEach(b=>b.setAttribute('aria-current',(b.dataset.page===id||(b.closest('nav')&&(b.dataset.page==='adminHub'&&['employees','vehicles'].includes(id)||b.dataset.page==='driveHub'&&['routes','places','mapPage'].includes(id))))?'page':'false'));
@@ -456,9 +466,10 @@ function page(id){
   if(id==='historyPage')renderHistory();
   if(id==='billingPage'){renderBilling();refreshBilling();refreshApacta();}
   if(id==='livePage'||id==='overview'){
-    for(const prefix of ['overviewFleet','fleet'])for(const suffix of ['Admin','Head','RoutePanel'])show(prefix+suffix,admin());
-    show('followGPSLabel',!admin());$('fleetMap').classList.toggle('live-admin-map',admin());$('fleetList').classList.toggle('live-driver-grid',admin());
-    if(admin())renderFleetAdmin(true);refreshFleet(true);
+    for(const suffix of ['Admin','Head','RoutePanel']){show('overviewFleet'+suffix,admin());show('fleet'+suffix,admin()||id==='livePage');}
+    show('followGPSLabel',!admin());$('fleetMap').classList.toggle('live-admin-map',admin());$('fleetList').classList.toggle('live-driver-grid',true);
+    if(admin())renderFleetAdmin(true);else renderWorkerFleet(false);
+    refreshFleet(true);
   }
   if(id==='routes'&&editMap)editMap.invalidateSize();
   if(id==='assignments')renderRoadMap(true);
@@ -505,7 +516,7 @@ async function enter(){
   const {data,error}=await db.from('medarbejderprofiler').select('id,navn,rolle,aktiv').eq('id',user.id).single();
   if(recovering)return;
   if(error||!data?.aktiv){await db.auth.signOut({scope:'local'});lockScreen('Profil mangler eller er deaktiveret.');return;}
-  profile=data;document.body.classList.toggle('driver-account',!admin());show('login',false);show('app',true);show('nav',admin());show('workerNav',false);show('driverSettingsToggle',!admin());
+  profile=data;document.body.classList.toggle('driver-account',!admin());show('login',false);show('app',true);show('nav',admin());show('workerNav',!admin());show('driverSettingsToggle',!admin());
   $('who').textContent=data.navn+' · '+(admin()?'Administrator':'Medarbejder');
   page(admin()?'overview':'worker');checkPush();if(!admin())$('workerMsg').textContent='Henter dine ruter…';const loaded=await refresh();if(!admin()&&$('workerMsg').textContent==='Henter dine ruter…')$('workerMsg').textContent=loaded?'':'Kunne ikke hente ruter. Tryk Opdater.';
 }
@@ -1054,7 +1065,7 @@ function driverGPSPanel(t){
   const info=create('div'),label=create('strong','GPS og automatisk registrering'),state=create('p','','muted');state.dataset.gpsStatus='1';state.setAttribute('role','status');info.append(label,state);
   const start=driverButton('Start GPS',()=>beginGPS(t.id),'driver-quick');start.dataset.gpsStart='1';
   const stop=driverButton('Stop GPS',()=>stopGPS(t.id),'secondary');stop.dataset.gpsStop='1';c.append(info,start,stop);
-  const msg=create('p','Hold appen åben. Hvis GPS eller internet forsvinder, registrér manuelt. Betjen telefonen, når du holder stille.','driver-gps-help');c.append(msg);return c;
+  const msg=create('p','Din GPS-position kan ses af kolleger på live-kortet, mens du kører med aktiv GPS. Hold appen åben. Hvis GPS eller internet forsvinder, registrér manuelt. Betjen telefonen, når du holder stille.','driver-gps-help');c.append(msg);return c;
 }
 function driverSetupForm(t,route,previous={}){
   const form=create('div',undefined,'driver-setup');form.append(create('h3','Gør klar til start'));
@@ -1131,7 +1142,7 @@ function renderWorker(){
         const gotoMap=driverButton('Kort',()=>$('driverMap').scrollIntoView({behavior:'smooth',block:'center'}));
         nextShortcut=driverButton('Næste plads',()=>{if(driverView?.nextId)driverFocusPlace(driverView.nextId,false);else finishPanel.scrollIntoView({behavior:'smooth',block:'center'});},'driver-next-button');
         const gotoFinish=driverButton('Afslut tur',()=>finishPanel.scrollIntoView({behavior:'smooth',block:'center'}));
-        bottom.append(gotoMap,nextShortcut,gotoFinish);box.append(bottom);
+        bottom.append(gotoMap,nextShortcut,gotoFinish);if(!admin())bottom.append(driverButton('Live-kort',()=>{if(driverBusy()){$('workerMsg').textContent='Gem eller fortryd din registrering først.';return;}page('livePage');if(typeof window.scrollTo==='function')window.scrollTo(0,0);}));box.append(bottom);
       }
     }
     if(started&&!ownTour){
@@ -3039,10 +3050,12 @@ let fleetFilter={type:'all',id:''};
 // V27: Authoritative open assignments + registered vehicles, independently of GPS.
 // Never classify a machine as idle from missing GPS alone.
 let fleetRoster={loaded:false,tours:[],vehicles:[],at:0},fleetRosterError='',fleetGpsRows=[];
+const emptyWorkerFleet=()=>({rows:[],places:[],assigned:[],routes:[],gpsAt:0,placesAt:0,signature:'',gpsError:'',placesError:''});
+let workerFleet=emptyWorkerFleet();
 
 function resetFleetPrivate(){
   fleetEpoch++;fleetLoading=false;fleetRetry=false;fleetRows=[];fleetDetails={tours:[],places:[],key:'',at:0};fleetLoaded=false;fleetError='';fleetDetailsError='';fleetUpdated=0;fleetFilter={type:'all',id:''};
-  fleetRoster={loaded:false,tours:[],vehicles:[],at:0};fleetRosterError='';fleetGpsRows=[];
+  fleetRoster={loaded:false,tours:[],vehicles:[],at:0};fleetRosterError='';fleetGpsRows=[];workerFleet=emptyWorkerFleet();$('followGPS').checked=false;
   $('overviewFleetIdleCount').textContent='';$('overviewFleetRosterStatus').textContent='';
   const photo=basemapStates.get('overviewFleetMap');if(photo){photo.generation++;photo.token=null;basemapStates.delete('overviewFleetMap');}
   for(const state of fleetMaps.values())state.map.remove();
@@ -3105,12 +3118,14 @@ function fleetModel(){
   return {rows,shown,places,label};
 }
 function setFleetFilter(type,id=''){
-  if(!admin()||!['overview','livePage'].includes(currentPage))return;
-  fleetFilter={type,id};renderFleetAdmin(true);
+  if(!profile||(!admin()&&currentPage!=='livePage')||!['overview','livePage'].includes(currentPage))return;
+  fleetFilter={type,id};
+  if(admin())renderFleetAdmin(true);
+  else{$('followGPS').checked=false;renderWorkerFleet(true);}
 }
 function fleetPrefix(){return currentPage==='overview'?'overviewFleet':'fleet';}
 function fleetStat(n,label){const el=create('div',undefined,'live-stat');el.append(create('strong',n),create('span',label));return el;}
-function fleetRouteColor(row){return colorFor({rute_id:fleetRouteId(row)});}
+function fleetRouteColor(row){return !admin()&&/^#[0-9a-f]{6}$/i.test(row.farve||'')?row.farve:colorFor({rute_id:fleetRouteId(row)});}
 function fleetActiveRows(roster,gps){
   if(!roster.loaded)return gps;
   const byId=new Map(gps.map(r=>[r.tildeling_id,r])),vehicles=new Map(roster.vehicles.map(v=>[v.id,v]));
@@ -3266,32 +3281,101 @@ async function loadFleetDetails(rows){
   ]);
   return {tours,places,key,at:Date.now()};
 }
-function renderWorkerFleet(rows,fit=false){
-  const overview=currentPage==='overview',mapId=overview?'overviewFleetMap':'fleetMap',listId=overview?'overviewFleetList':'fleetList',statusId=overview?'overviewFleetStatus':'fleetStatus';
-  const box=$(listId);box.replaceChildren();const state=fleetState(mapId);if(state){state.markers.clearLayers();state.areas.clearLayers();state.map.invalidateSize();}
-  const points=[];let own=null;
-  if(!rows.length)box.append(create('p','Ingen medarbejdere på aktive ture.','muted'));
-  if(state&&!overview){
-    for(const t of cache.assignments.filter(t=>t.medarbejder_id===profile.id&&t.status==='startet'))for(const p of workFor(t.id)){
-      const color=colorFor(p);
-      if(p.kort_geometri?.features?.length){const l=window.L.geoJSON(p.kort_geometri,{style:{color,weight:4,fillColor:color,fillOpacity:.22}}).addTo(state.areas);l.bindTooltip(create('span',p.navn));}
-      if(validPoint(p.kort_lat,p.kort_lng)){const m=window.L.circleMarker([p.kort_lat,p.kort_lng],{radius:5,color,fillOpacity:.8}).addTo(state.areas);m.bindTooltip(create('span',p.navn));}
-    }
+// V32. Shared worker fleet: only sanitized read-only RPC payloads, never put
+// other workers' data into cache.assignments, cache.work or cache.places.
+function workerFleetModel(){
+  const rows=workerFleet.rows,active=new Set(rows.map(r=>r.tildeling_id));
+  const snaps=workerFleet.assigned.filter(p=>active.has(p.tildeling_id));
+  const fixed=workerFleet.places;
+  let shown=rows,places=[],label='Alle ruter og pladser';
+  if(fleetFilter.type==='tour'){
+    const selected=rows.find(r=>r.tildeling_id===fleetFilter.id);
+    if(!selected){fleetFilter={type:'all',id:''};return workerFleetModel();}
+    shown=[selected];places=snaps.filter(p=>p.tildeling_id===selected.tildeling_id);
+    label=selected.medarbejder+' · '+selected.rute;
+  }else if(fleetFilter.type==='route'){
+    const r=workerFleet.routes.find(r=>r.id===fleetFilter.id);
+    if(!r){fleetFilter={type:'all',id:''};return workerFleetModel();}
+    shown=rows.filter(s=>s.rute_id===r.id);
+    const ids=new Set(shown.map(s=>s.tildeling_id));
+    const byId=new Map(fixed.filter(p=>p.rute_id===r.id).map(p=>[p.id,p]));
+    for(const p of snaps.filter(p=>ids.has(p.tildeling_id))){const base=byId.get(p.sted_id);if(!base||(!fleetHasGeometry(base)&&fleetHasGeometry(p)))byId.set(p.sted_id,p);}
+    places=[...byId.values()];label=r.navn;
+  }else{
+    const byId=new Map(fixed.map(p=>[p.id,p]));
+    for(const p of snaps){const base=byId.get(p.sted_id);if(!base||(!fleetHasGeometry(base)&&fleetHasGeometry(p)))byId.set(p.sted_id,p);}
+    places=[...byId.values()];
   }
-  for(const r of rows){
-    const percent=Number(r.antal)?Math.round(100*Number(r.faerdige)/Number(r.antal)):0;
-    const valid=validPoint(r.lat,r.lng),fresh=valid&&Date.now()-new Date(r.sidst_set).getTime()<45000,sym=fleetSymbol(r);
-    const line=create('div',undefined,'fleet-item'),info=create('div'),heading=create('div',undefined,'vehicle-card-title'),icon=create('span',undefined,'live-vehicle');paintVehicleIcon(icon,sym.symbol,sym.color);heading.append(icon,create('strong',r.medarbejder));info.append(heading,create('p',r.rute+' · '+(r.koeretoej||''),'muted'),create('p',r.faerdige+' af '+r.antal+' færdige · '+percent+' %'),create('p',valid?(fresh?'GPS aktiv':'Sidst set')+' · '+formatTime(r.sidst_set)+' · ±'+Math.round(r.accuracy)+' m':'Ingen frisk GPS-position','muted'));line.append(info);
-    if(state&&valid){
-      const xy=[r.lat,r.lng];points.push(xy);if(r.medarbejder_id===profile.id)own=xy;
-      const marker=window.L.marker(xy,{opacity:fresh?1:.6,icon:window.L.divIcon({className:'live-marker',html:'<span>'+vehicleIconMarkup(sym.symbol,sym.color)+'</span>',iconSize:[48,38],iconAnchor:[24,19]})}).addTo(state.markers);
-      marker.bindTooltip(create('span',r.medarbejder+' · '+percent+' %'));
-      const b=create('button','Vis','secondary');b.onclick=()=>{$('followGPS').checked=false;state.map.setView(xy,16);};line.append(b);
-    }
-    box.append(line);
+  return {rows,shown,places,label};
+}
+function renderWorkerFleet(fit=false){
+  if(!profile||admin()||currentPage!=='livePage')return;
+  const previousFilter=fleetFilter;
+  const {rows,shown,places,label}=workerFleetModel();
+  if(previousFilter.type!=='all'&&fleetFilter.type==='all')fit=true;
+  const box=$('fleetList'),routesBox=$('fleetRoutes'),status=$('fleetStatus'),now=Date.now();
+  const gpsReady=!!workerFleet.gpsAt&&!workerFleet.gpsError&&now-workerFleet.gpsAt<30000;
+  const signals=new Map(rows.map(r=>[r.tildeling_id,fleetSignal(r,now,!gpsReady)]));
+  const mapped=places.filter(fleetHasGeometry).length,vis=shown.filter(r=>signals.get(r.tildeling_id).valid);
+  $('fleetFilter').textContent=label;$('fleetAll').setAttribute('aria-pressed',String(fleetFilter.type==='all'));
+  $('fleetStats').replaceChildren(fleetStat(gpsReady?rows.length:'—','Ture i gang'),fleetStat(gpsReady?new Set(rows.map(r=>r.medarbejder_id)).size:'—','Medarbejdere på tur'),fleetStat(gpsReady?new Set(rows.filter(r=>signals.get(r.tildeling_id).fresh).map(r=>r.medarbejder_id)).size:'—','GPS online'),fleetStat(workerFleet.placesAt?workerFleet.places.length:'—','Faste pladser'));
+  box.replaceChildren();routesBox.replaceChildren();
+  if(!rows.length)box.append(create('p',gpsReady?'Ingen medarbejdere på aktive ture.':workerFleet.gpsError?'Live-positioner kunne ikke hentes.':'Henter medarbejdere…','muted'));
+  for(const r of rows.slice().sort((a,b)=>a.medarbejder.localeCompare(b.medarbejder,'da')))box.append(fleetDriverCard(r,signals.get(r.tildeling_id)));
+  for(const r of workerFleet.routes){
+    const count=workerFleet.places.filter(p=>p.rute_id===r.id).length,n=rows.filter(p=>p.rute_id===r.id).length;
+    const b=create('button',undefined,'live-route-filter'),swatch=create('span',undefined,'live-swatch');
+    b.type='button';b.setAttribute('aria-pressed',String(fleetFilter.type==='route'&&fleetFilter.id===r.id));swatch.style.background=/^#[0-9a-f]{6}$/i.test(r.farve||'')?r.farve:'#205da8';
+    b.append(swatch,create('strong',r.navn),create('small',count+' pladser · '+n+' i gang'));b.onclick=()=>setFleetFilter('route',r.id);routesBox.append(b);
   }
-  $(statusId).textContent=rows.length+' aktive ture · '+points.length+' synlige positioner'+(state?'':' · Kortet kunne ikke indlæses');
-  if(state){if(!overview&&own&&$('followGPS').checked&&!fit){if(!state.fitted)state.map.setView(own,16);else state.map.panTo(own);state.fitted=true;}else if((fit||!state.fitted)&&points.length){state.map.fitBounds(points,{padding:[35,35],maxZoom:15});state.fitted=true;}else if((fit||!state.fitted)&&state.areas.getLayers().length){const bounds=window.L.featureGroup(state.areas.getLayers()).getBounds();if(bounds.isValid())state.map.fitBounds(bounds,{maxZoom:15,padding:[25,25]});state.fitted=true;}}
+  if(!workerFleet.routes.length)routesBox.append(create('p',workerFleet.placesAt?'Ingen aktive faste ruter.':'Henter ruter…','muted'));
+  status.textContent=(workerFleet.placesAt?mapped+' kortlagte pladser'+(places.length>mapped?' · '+(places.length-mapped)+' uden kortplacering':''):'Henter pladser…')+' · '+vis.length+' synlige GPS-positioner'+(workerFleet.gpsError?' · GPS: '+workerFleet.gpsError:!gpsReady?' · Henter live-status…':'')+(workerFleet.placesError?' · Kortdata: '+workerFleet.placesError:'');
+  if(fleetFilter.type==='tour'&&!places.length&&workerFleet.placesAt)status.textContent+=' · Ingen kortplaceringer på denne tur endnu.';
+  const state=fleetState('fleetMap');if(!state){status.textContent+=' · Kortet kunne ikke indlæses.';return;}
+  state.map.invalidateSize();fleetDrawPlaces(state,places);state.markers.clearLayers();
+  for(const r of vis){
+    const sig=signals.get(r.tildeling_id),sym=fleetSymbol(r),xy=[r.lat,r.lng];
+    const marker=window.L.marker(xy,{zIndexOffset:1000,opacity:sig.fresh?1:.55,icon:window.L.divIcon({className:'live-marker',html:'<span>'+vehicleIconMarkup(sym.symbol,sym.color)+'</span>',iconSize:[48,38],iconAnchor:[24,19]})}).addTo(state.markers);
+    marker.bindTooltip(create('span',r.medarbejder+' · '+r.rute+' · '+(r.koeretoej||'Køretøj')+(r.medarbejder_id===profile.id?' (dig)':'')),{direction:'top',offset:[0,-15]});
+    marker.on('click',()=>setFleetFilter('tour',r.tildeling_id));
+  }
+  const own=vis.find(r=>r.medarbejder_id===profile.id&&signals.get(r.tildeling_id).fresh);
+  if($('followGPS').checked&&fleetFilter.type==='all'&&own&&!fit){
+    if(!state.fitted)state.map.setView([own.lat,own.lng],16);else state.map.panTo([own.lat,own.lng]);state.fitted=true;
+  }else if(fit||!state.fitted){
+    const b=fleetBounds(state);if(b.isValid()){state.map.fitBounds(b,{padding:[28,28],maxZoom:16});state.fitted=true;}else if(fit){state.map.setView(mapCenter,11);state.fitted=false;}
+  }
+}
+async function refreshWorkerFleet(same,fit=false){
+  let rows;
+  try{
+    const res=await db.rpc('ds_v32_livekort_positioner');
+    if(res.error)throw res.error;
+    if(!Array.isArray(res.data))throw Error('Ugyldige live-data.');
+    rows=res.data;
+    if(!same())return;
+    workerFleet.rows=rows;workerFleet.gpsAt=Date.now();workerFleet.gpsError='';
+  }catch(e){
+    if(!same())return;
+    if(e?.code==='42501'){workerFleet=emptyWorkerFleet();fleetFilter={type:'all',id:''};}
+    workerFleet.rows=[];workerFleet.gpsAt=0;workerFleet.gpsError=fail(e);
+    if(currentPage==='livePage')renderWorkerFleet(false);return;
+  }
+  const signature=JSON.stringify(rows.map(r=>[r.tildeling_id,r.planRevision??0]).sort((a,b)=>a[0].localeCompare(b[0])));
+  if(currentPage==='livePage')renderWorkerFleet(fit&&!!workerFleet.placesAt);
+  if(!workerFleet.placesAt||Date.now()-workerFleet.placesAt>=60000||signature!==workerFleet.signature||workerFleet.placesError||fit){
+    try{
+      const res=await db.rpc('ds_v32_livekort_pladser');if(res.error)throw res.error;
+      const data=res.data;if(!data||!Array.isArray(data.routes)||!Array.isArray(data.places)||!Array.isArray(data.assigned))throw Error('Ugyldige kortdata.');
+      if(!same())return;
+      const initial=!workerFleet.placesAt;
+      workerFleet.routes=data.routes;workerFleet.places=data.places;workerFleet.assigned=data.assigned;workerFleet.placesAt=Date.now();workerFleet.signature=signature;workerFleet.placesError='';
+      if(currentPage==='livePage')renderWorkerFleet(fit||initial);
+    }catch(e){if(same()){
+      if(e?.code==='42501'){workerFleet=emptyWorkerFleet();fleetFilter={type:'all',id:''};}
+      workerFleet.placesError=fail(e);if(currentPage==='livePage')renderWorkerFleet(false);
+    }}
+  }
 }
 async function readFleetRoster(){
   const tours=[],size=200;
@@ -3310,9 +3394,11 @@ async function readFleetGPS(){
   if(result.error)throw result.error;return result.data||[];
 }
 async function refreshFleet(fit=false){
-  if(!profile||!admin()||!['overview','livePage'].includes(currentPage)||document.visibilityState==='hidden')return;
-  if(fleetLoading){if(fit)fleetRetry=true;if(admin())renderFleetAdmin(false);return;}
+  if(!profile||(!admin()&&currentPage!=='livePage')||!['overview','livePage'].includes(currentPage)||document.visibilityState==='hidden')return;
+  if(fleetLoading){if(fit)fleetRetry=true;if(admin())renderFleetAdmin(false);else renderWorkerFleet(false);return;}
   const uid=profile.id,pg=currentPage,epoch=fleetEpoch,isAdmin=admin();fleetLoading=true;
+  // Ved genåbning efter pause må gamle GPS-prikker ikke stå som aktuelle.
+  if(!isAdmin)renderWorkerFleet(false);
   const same=()=>profile?.id===uid&&epoch===fleetEpoch&&admin()===isAdmin;
   try{
     if(isAdmin){
@@ -3331,7 +3417,7 @@ async function refreshFleet(fit=false){
         fleetDetails=details;fleetDetailsError='';
         if(['overview','livePage'].includes(currentPage))renderFleetAdmin(fit&&currentPage===pg||changed&&fleetFilter.type!=='all');
       }catch(e){if(same()){fleetDetailsError=fail(e);if(['overview','livePage'].includes(currentPage))renderFleetAdmin(false);}}
-    }else{const data=await readFleetGPS();if(same()&&currentPage===pg)renderWorkerFleet(data,fit);}
+    }else{await refreshWorkerFleet(same,fit);}
   }catch(e){
     if(same()){
       if(isAdmin){fleetError=fail(e);if(['overview','livePage'].includes(currentPage))renderFleetAdmin(false);}
@@ -3340,7 +3426,8 @@ async function refreshFleet(fit=false){
   }finally{if(epoch===fleetEpoch){fleetLoading=false;if(fleetRetry||currentPage!==pg&&['overview','livePage'].includes(currentPage)){fleetRetry=false;setTimeout(()=>refreshFleet(true),0);}}}
 }
 $('openLive').onclick=()=>page('livePage');
-$('liveFit').onclick=()=>{if(admin())renderFleetAdmin(true);else{$('followGPS').checked=false;refreshFleet(true);}};
+$('liveFit').onclick=()=>{if(admin())renderFleetAdmin(true);else{$('followGPS').checked=false;renderWorkerFleet(true);refreshFleet(true);}};
+$('followGPS').onchange=()=>{if(!admin()&&currentPage==='livePage'){if($('followGPS').checked)fleetFilter={type:'all',id:''};renderWorkerFleet(false);}};
 $('overviewFleetAll').onclick=() => setFleetFilter('all');
 $('fleetAll').onclick=() => setFleetFilter('all');
 if(typeof window.setInterval==='function')window.setInterval(()=>{if(profile&&['overview','livePage'].includes(currentPage))refreshFleet();},10000);
