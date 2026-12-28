@@ -122,12 +122,20 @@ button.tile:hover{background:#d3e4f5}button.tile:focus-visible,button:focus-visi
 .assign-priority-menu{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
 .priority-filter{font-size:13px;font-weight:650;padding:8px 10px;margin:0;background:#e8eff7;color:#23436a;border:1px solid #cbd9e8;border-radius:8px}
 .priority-filter[aria-pressed=true]{background:#205da8;color:white;border-color:#205da8}
-/* V42: multi-select priority groups; selected chips are explicit and readable. */
-.assign-priority-menu .priority-filter{min-height:42px}
-.assign-priority-menu .priority-filter[aria-pressed=true]::before{content:'✓ ';font-weight:800}
+/* V45: clearly independent, multi-select priority toggles. */
+.assign-priority-menu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:9px 0}
+.assign-priority-menu .priority-filter{min-height:48px;display:flex;align-items:center;justify-content:flex-start;gap:7px;text-align:left;white-space:normal;line-height:1.25;color:#23436a;background:white;border:1px solid #b8cce1;padding:8px 9px;font-size:14px}
+.assign-priority-menu .priority-filter::before{content:'';flex:none;display:grid;place-items:center;width:19px;height:19px;box-sizing:border-box;border:1.5px solid #8a9eb5;background:#fff;border-radius:4px;color:#205da8}
+.assign-priority-menu .priority-filter[aria-pressed=true]{background:#205da8;color:white;border-color:#205da8}
+.assign-priority-menu .priority-filter[aria-pressed=true]::before{content:'✓';font-size:15px;line-height:1;font-weight:850;border-color:white}
 .assign-priority-menu .priority-filter:focus-visible{outline:3px solid #65a2e3;outline-offset:2px}
 .assign-priority-hint{margin:5px 0 0;font-size:13px;line-height:1.45;color:#455d76}
+.assign-priority-summary{margin:5px 0 11px;padding:8px 10px;border-radius:8px;background:#eaf3ff;color:#193e6d;font-size:13px;font-weight:700;line-height:1.4}
+.assign-priority-summary[hidden]{display:none}
 .assign-priority-menu .priority-filter:disabled{opacity:.5}
+#addAllSource:not(:disabled){background:#205da8;color:white}
+@media(max-width:420px){.assign-priority-menu{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
 .draft-move{display:flex;flex-direction:column;align-items:center;gap:5px;max-width:90px;flex-shrink:0}
 .draft-number{display:grid;place-items:center;min-width:28px;height:28px;color:#18324e;background:#e5edf6;font-size:13px;font-weight:750;border-radius:8px}
 .draft-lock{font-size:11px;line-height:1.3;text-align:center;color:#166534}
@@ -501,16 +509,19 @@ button.tile:hover{background:#d3e4f5}button.tile:focus-visible,button:focus-visi
 <h3>Medarbejderens rute</h3>
 <label>Fast rute<select id="assignRoute" required></select></label>
 <div class="split"><span class="selected-total" id="selectedCount">0 pladser valgt</span></div>
-<p class="assign-priority-hint" id="draftPriorityHint">Vælg én eller flere prioriteter på den faste rute. Justér enkelte pladser med flueben.</p>
-<div class="assign-priority-menu" id="draftPriorities" role="group" aria-label="Vælg prioriteter til turen" aria-describedby="draftPriorityHint"></div>
+<p class="assign-priority-hint" id="draftPriorityHint">Tryk fx Høj og VIP. Du kan vælge flere felter samtidig.</p>
+<div class="assign-priority-menu" id="draftPriorities" role="group" aria-label="Vælg en eller flere prioriteter til turen" aria-describedby="draftPriorityHint"></div>
+<p class="assign-priority-summary" id="draftPrioritySummary" role="status" aria-live="polite" hidden></p>
 <div class="route-tools"><button class="secondary" type="button" id="selectAllPlaces">Vælg alle</button><button class="secondary" type="button" id="deselectAllPlaces">Fravælg alle</button></div>
 <div id="draftList" class="place-scroll"></div>
 </div>
 <div class="route-panel">
 <h3>Hent pladser fra en anden rute</h3>
 <label>Fast rute<select id="sourceRoute"></select></label>
-<p class="assign-priority-hint">Vælg én eller flere prioriteter, og tilføj de viste pladser.</p>
-<div class="assign-priority-menu" id="sourcePriorities" role="group" aria-label="Vælg prioriteter for ekstra pladser"></div><button id="addAllSource" type="button" class="secondary">Tilføj alle viste pladser</button>
+<p class="assign-priority-hint" id="sourcePriorityHint">Vælg fx Høj, VIP og Spare sammen, og tilføj de valgte pladser.</p>
+<div class="assign-priority-menu" id="sourcePriorities" role="group" aria-label="Vælg en eller flere prioriteter for ekstra pladser" aria-describedby="sourcePriorityHint"></div>
+<p class="assign-priority-summary" id="sourcePrioritySummary" role="status" aria-live="polite" hidden></p>
+<button id="addAllSource" type="button" class="secondary">Tilføj valgte pladser</button>
 <p class="muted">Tryk Tilføj eller træk en plads til venstre. Oprindelig rutefarve bevares.</p>
 <div id="sourceList" class="place-scroll"></div>
 </div>
@@ -739,7 +750,7 @@ button.tile:hover{background:#d3e4f5}button.tile:focus-visible,button:focus-visi
 <section class="page" id="places" hidden><div class="split"><h2>Steder</h2><button type="button" class="secondary" data-page="driveHub">← Kørsel</button></div><details class="group-manager"><summary>Administrér faktureringsgrupper</summary>
  <form id="placeGroupForm" method="post" onsubmit="return false"><label>Opret eller redigér<select id="placeGroupEdit"></select></label><label>Navn<input id="placeGroupName" maxlength="100" placeholder="F.eks. nyt firma" required></label><button type="submit" id="placeGroupSave">Gem gruppe</button></form>
  <p class="muted" id="placeGroupNote"></p></details><form id="placeForm" method="post" onsubmit="return false"><label>Navn<input name="navn" required></label><label>Adresse<input name="adresse"></label><label>Fast rute<select name="rute_id" id="routeSelect" required></select></label><label>Prioritet<select name="prioritet"><option>Lav</option><option>Høj</option><option>VIP</option><option>Spare</option><option>Kun sne</option></select></label><label>Noter<input name="noter"></label><label>Faktureringsgruppe<select name="ds_faktureringsgruppe_id" id="newPlaceGroup"></select></label><button>Opret sted</button></form><div class="place-search"><label>Søg efter pladser<input id="placeSearch" type="search" placeholder="Navn, adresse, rute eller prioritet" autocomplete="off"></label><label>Vis pladser fra<select id="placeGroupFilter"></select></label><p class="muted" id="placeSearchCount" role="status"></p></div>
- <div class="group-panel" id="placeGroupBulk"><h3>Tildel gruppe til eksisterende pladser</h3><div class="group-selected-tools"><button type="button" class="secondary" id="placeGroupSelectAll">Vælg viste pladser</button><button type="button" class="secondary" id="placeGroupClear">Fjern valg</button><strong id="placeGroupCount"></strong></div><div class="group-controls"><label>Faktureringsgruppe<select id="placeGroupBulkChoice"></select></label><button type="button" id="placeGroupBulkSave">Gem for valgte</button></div><p id="placeGroupStatus" role="status" aria-live="polite"></p></div><div id="placeList"></div></section></div><footer>Dansk-Snerydning ApS · Ruter, pladsgennemgang og GPS, driftsoverblik og fakturering · V44</footer></main><script>
+ <div class="group-panel" id="placeGroupBulk"><h3>Tildel gruppe til eksisterende pladser</h3><div class="group-selected-tools"><button type="button" class="secondary" id="placeGroupSelectAll">Vælg viste pladser</button><button type="button" class="secondary" id="placeGroupClear">Fjern valg</button><strong id="placeGroupCount"></strong></div><div class="group-controls"><label>Faktureringsgruppe<select id="placeGroupBulkChoice"></select></label><button type="button" id="placeGroupBulkSave">Gem for valgte</button></div><p id="placeGroupStatus" role="status" aria-live="polite"></p></div><div id="placeList"></div></section></div><footer>Dansk-Snerydning ApS · Ruter, pladsgennemgang og GPS, driftsoverblik og fakturering · V45</footer></main><script>
 "use strict";
 const SUPABASE_URL = "https://nqssabmjjseuheqxnwnx.supabase.co";
 const KEY = "sb_publishable_99N9ap4zf13_b55Y7tAHBQ_C0TIQwrm";
@@ -2847,12 +2858,17 @@ function chooseDraftPriority(key){
   draftPriority=next;$('optimizeNotice').textContent='';renderDraft();
 }
 function setDraftOrder(order){const old=draft;draft=new Map(order.map(id=>[id,true]));for(const [id,on] of old)if(!draft.has(id))draft.set(id,on);}
+function prioritySelectionLabel(active){
+  if(active==='all')return 'Alle prioriteter';
+  const names=assignPriorities.filter(([key])=>key!=='all'&&priorityPressed(active,key)).map(([,label])=>label);
+  return names.length?names.join(' + '):'Ingen prioriteter valgt';
+}
 function priorityMenu(id,rows,active,change){
   const box=$(id);box.replaceChildren();
   for(const [key,label] of assignPriorities){
     const count=rows.filter(p=>filterMatch(p,key)).length,pressed=priorityPressed(active,key);
     const b=create('button',label+' ('+count+')','priority-filter');b.type='button';b.disabled=assigning||!draftBase||(key!=='all'&&!pressed&&count===0);
-    b.setAttribute('aria-pressed',String(pressed));b.onclick=()=>{if(!b.disabled)change(key);};box.append(b);
+    b.dataset.priorityKey=key;b.setAttribute('aria-pressed',String(pressed));b.onclick=()=>{if(!b.disabled){const focused=document.activeElement===b;change(key);if(focused)Array.from(box.children).find(el=>el.dataset.priorityKey===key)?.focus?.({preventScroll:true});}};box.append(b);
   }
 }
 function planTimeParts(stamp){
@@ -3060,7 +3076,8 @@ function renderDraft(){
   const baseRows=[...draft.keys()].map(id=>valid.get(id)).filter(p=>p&&p.rute_id===draftBase);
   priorityMenu('draftPriorities',baseRows,draftPriority,chooseDraftPriority);
   const extraCount=selected.filter(id=>valid.get(id)?.rute_id!==draftBase).length,protectedOutside=selected.filter(id=>locked.has(id)&&valid.get(id)?.rute_id===draftBase&&!filterMatch(valid.get(id),draftPriority)).length;
-  $('draftPriorityHint').textContent='Vælg én eller flere prioriteter på den faste rute. Justér enkelte pladser med flueben.'+(extraCount?' '+extraCount+' ekstra '+(extraCount===1?'plads er':'pladser er')+' også med.':'')+(protectedOutside?' '+protectedOutside+' '+(protectedOutside===1?'registreret plads beholdes.':'registrerede pladser beholdes.'):'');
+  const prioritySummary=$('draftPrioritySummary');prioritySummary.hidden=!draftBase;prioritySummary.textContent=prioritySelectionLabel(draftPriority)+' · '+(selected.length-extraCount)+' pladser valgt fra den faste rute';
+  $('draftPriorityHint').textContent='Tryk fx Høj og VIP. Tryk på et valgt felt igen for at fravælge det. Justér enkelte pladser med flueben.'+(extraCount?' '+extraCount+' ekstra '+(extraCount===1?'plads er':'pladser er')+' også med.':'')+(protectedOutside?' '+protectedOutside+' '+(protectedOutside===1?'registreret plads beholdes.':'registrerede pladser beholdes.'):'');
   if(!draftBase)left.append(create('p','Vælg en fast rute ovenfor.','muted'));
   else if(!shown.length)left.append(create('p','Ingen pladser vist. Vælg en eller flere prioriteter ovenfor.','muted'));
   for(const id of shown){
@@ -3085,7 +3102,11 @@ function renderSource(){
   const right=$('sourceList');right.replaceChildren();
   const all=placesForRoute($('sourceRoute').value).filter(p=>eligiblePlaces().some(x=>x.id===p.id));
   priorityMenu('sourcePriorities',all,sourcePriority,key=>{sourcePriority=togglePriority(sourcePriority,key);renderSource();});
-  const list=filteredSourcePlaces();$('addAllSource').disabled=assigning||!draftBase||!list.some(p=>!draft.get(p.id));
+  const list=filteredSourcePlaces(),newCount=list.filter(p=>!draft.get(p.id)).length,sourceSummary=$('sourcePrioritySummary');
+  sourceSummary.hidden=!draftBase||!$('sourceRoute').value;
+  sourceSummary.textContent=prioritySelectionLabel(sourcePriority)+' · '+newCount+' '+(newCount===1?'ny plads':'nye pladser')+' klar til tilføjelse';
+  $('addAllSource').textContent=newCount?'Tilføj '+newCount+' '+(newCount===1?'plads':'pladser'):'Tilføj valgte pladser';
+  $('addAllSource').disabled=assigning||!draftBase||newCount===0;
   if(!draftBase){right.append(create('p','Vælg medarbejderens faste rute først.','muted'));return;}
   if(!$('sourceRoute').value){right.append(create('p','Vælg en anden fast rute.','muted'));return;}
   if(!list.length)right.append(create('p','Ingen pladser i de valgte prioriteter.','muted'));
