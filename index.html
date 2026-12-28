@@ -310,10 +310,92 @@ button.tile:hover{background:#d3e4f5}button.tile:focus-visible,button:focus-visi
 #finalOrderMessage{font-size:13px;margin:8px 0 0;min-height:1em}
 @media(max-width:600px){.final-order-panel{padding:10px}.final-order-row{flex-wrap:wrap;gap:6px}.final-order-name{flex:1;min-width:120px}.final-order-moves{margin-left:auto}.final-order-moves button,.final-order-moves select,.final-order-moves input{min-height:44px}.final-order-moves button{min-width:44px}.final-order-stops{max-height:440px}}
 @media(pointer:coarse){.final-order-handle{display:none}}
+/* V36 – driftstal */
+#statsPage{background:#f1f5fa;border:0;padding:0;box-shadow:none}
+.stats-hero{background:linear-gradient(125deg,#10243d,#173c62);color:#fff;border-radius:20px;padding:25px 26px 26px;display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
+.stats-hero h2{font-size:clamp(25px,4vw,36px);letter-spacing:-.03em;margin:0 0 7px}
+.stats-hero p{margin:0;color:#d4e5f7;font-size:14px;max-width:530px}
+.stats-hero button{margin:0;background:#ffffff1a;color:white;border:1px solid #ffffff40;white-space:nowrap;display:flex;align-items:center;gap:7px}
+.stats-hero button:hover{background:#ffffff33}
+.stats-filterbox,.stats-panel,.stats-kpi{background:white;border:1px solid #dce5ef;border-radius:15px;box-shadow:0 3px 14px #153d6a06}
+.stats-filterbox{margin:13px 0;padding:15px 18px}
+.stats-presets{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.stats-presets button{margin:0;padding:9px 13px;background:#edf2f7;color:#314962;border:1px solid #e0e8f1;font-weight:650;font-size:13px;border-radius:9px}
+.stats-presets button[aria-pressed=true]{background:#205da8;color:#fff;border-color:#205da8}
+.stats-filters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.stats-filters label{font-size:13px;color:#425870}.stats-filters input,.stats-filters select{margin:5px 0 0;background:#fff;min-width:0;font-size:14px;padding:10px}
+.stats-period{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:17px 2px 9px;color:#43566d;font-size:13px}
+.stats-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.stats-kpi{min-width:0;padding:17px;position:relative;overflow:hidden}
+.stats-kpi-icon{width:37px;height:37px;display:grid;place-items:center;border-radius:11px;font-size:20px;float:right;background:#e6f1fd;color:#205da8}
+.stats-kpi:nth-child(2) .stats-kpi-icon{background:#e2f5ee;color:#16735b}
+.stats-kpi:nth-child(3) .stats-kpi-icon{background:#f0eafa;color:#7753aa}
+.stats-kpi-name{font-weight:650;color:#465c73;font-size:13px;margin:6px 0 12px}
+.stats-kpi-number{font-size:clamp(26px,4vw,39px);line-height:1.16;font-weight:780;letter-spacing:-.055em;overflow-wrap:anywhere;clear:both;font-variant-numeric:tabular-nums}
+.stats-kpi-unit{font-size:15px;font-weight:650;letter-spacing:0;color:#526a83;margin-left:4px}
+.stats-kpi-note{font-size:12px;color:#5a6e83;margin-top:8px;line-height:1.5}
+.stats-cover{height:5px;border-radius:4px;background:#edf2f6;margin-top:12px;overflow:hidden;clear:both}.stats-cover>span{display:block;height:100%;background:#205da8;border-radius:4px}
+.stats-kpi:nth-child(2) .stats-cover>span{background:#219877}.stats-kpi:nth-child(3) .stats-cover>span{background:#8c6bbc}
+.stats-panel{margin-top:13px;padding:20px}
+.stats-panel-head{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-bottom:15px}
+.stats-panel-head h3{margin:0;font-size:19px;letter-spacing:-.02em}
+.stats-panel-head p{font-size:13px;color:#526a83;margin:5px 0 0}
+.stats-metric-toggle{display:flex;flex-wrap:wrap;gap:4px;background:#eef3f8;border-radius:10px;padding:4px}
+.stats-metric-toggle button{background:transparent;color:#486079;margin:0;padding:8px 11px;font-size:13px;font-weight:650;border-radius:7px}
+.stats-metric-toggle button[aria-pressed=true]{background:white;color:#205da8;box-shadow:0 1px 5px #25466620}
+.stats-route-row{border-top:1px solid #e8eef4;padding:13px 0;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.1fr) minmax(0,.8fr);align-items:center;gap:15px}
+.stats-route-row:last-child{padding-bottom:0}
+.stats-route-name{display:flex;align-items:center;gap:9px;min-width:0}
+.stats-route-name .stats-dot{width:10px;height:10px;border-radius:50%;flex:none}
+.stats-route-name span{min-width:0;overflow-wrap:anywhere}
+.stats-route-name button{padding:0;margin:0;background:transparent;color:#14375b;text-align:left;font-weight:700;font-size:14px}
+.stats-route-name button:hover{text-decoration:underline}
+.stats-route-name small,.stats-route-values small,.stats-day-metrics small{font-size:12px;color:#65798c;display:block;margin-top:3px}
+.stats-bar-track{height:11px;background:#edf2f6;border-radius:8px;overflow:hidden}
+.stats-bar-fill{display:block;height:100%;border-radius:8px;background:#205da8}
+.stats-bar-value{font-size:12px;margin-top:5px;color:#445d73;font-weight:650;text-align:right;font-variant-numeric:tabular-nums}
+.stats-route-values{text-align:right;font-size:14px;font-weight:700;font-variant-numeric:tabular-nums}
+.stats-days{display:grid;gap:8px}
+.stats-day{border:1px solid #e0e8ef;border-radius:12px;overflow:hidden;background:#fff}
+.stats-day summary{list-style:none;padding:14px;display:flex;justify-content:space-between;align-items:center;gap:12px;cursor:pointer;background:#f8fafc}
+.stats-day summary::-webkit-details-marker{display:none}
+.stats-day summary:after{content:'›';font-size:22px;color:#527398;margin-left:3px;transition:transform .15s}
+.stats-day[open] summary:after{transform:rotate(90deg)}
+.stats-day-date{font-weight:750;color:#193e67;flex:1}
+.stats-day-date small{display:block;font-size:12px;color:#64798b;font-weight:500;margin-top:4px}
+.stats-day-metrics{display:flex;gap:16px;text-align:right;font-size:14px;font-weight:700;font-variant-numeric:tabular-nums;flex-wrap:wrap}
+.stats-day-content{padding:0 14px}
+.stats-trip{padding:13px 0;border-top:1px solid #e3ebf2;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) auto;gap:12px;align-items:center}
+.stats-trip:first-child{border-top:0}
+.stats-trip h4{font-size:14px;margin:0 0 3px;overflow-wrap:anywhere}.stats-trip p{color:#5d7186;font-size:12px;margin:0;overflow-wrap:anywhere}
+.stats-trip .stats-tour-summary{padding:0;background:none;border:0;margin:0}
+.stats-trip button{margin:0;font-size:13px;white-space:nowrap}
+.stats-trip .stats-tour-edit{grid-column:1/-1}
+.stats-tour-summary{background:#f0f5fa;border:1px solid #dbe5ef;border-radius:10px;padding:10px 12px;margin:10px 0;display:flex;flex-wrap:wrap;gap:8px 22px;align-items:flex-start;font-size:13px}
+.stats-tour-summary strong{display:block;font-size:16px;font-variant-numeric:tabular-nums;color:#183852}
+.stats-tour-summary small{display:block;color:#63788f;font-size:11px;margin-top:2px}
+.stats-tour-edit{padding:11px 12px;border:1px solid #dce5ef;border-radius:10px;margin:9px 0;background:#f8fafc}
+.stats-edit-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:10px 0 0}
+.stats-edit-fields input{margin:4px 0 5px;background:white}
+.stats-edit-fields label{font-size:13px}
+.stats-tour-edit summary{font-weight:650;font-size:13px;color:#205da8;cursor:pointer}
+.stats-tour-edit p,.stats-finish-fields p{font-size:12px;line-height:1.45;margin:6px 0;color:#586e84}
+.stats-tour-edit button{margin:6px 0 0}
+.stats-finish-fields{background:#fff;border:1px solid #d3e2ef;border-radius:12px;padding:14px;margin:12px 0}
+.stats-finish-fields label{font-size:15px}
+.stats-finish-fields input{font-size:18px;margin:6px 0 2px}
+.stats-finish-fields .stats-kg-label{color:#173e67}
+.stats-finish-fields .stats-finish-error{color:#a32222;font-size:13px}
+.stats-finish-fields .stats-finish-error:empty{display:none}
+.stats-note{font-size:12px;color:#607489;margin:12px 2px;line-height:1.55}
+.stats-empty{text-align:center;background:#f8fafc;padding:23px;border:1px dashed #dce5ed;color:#5c7186;border-radius:10px;font-size:14px}
+@media(max-width:720px){.stats-hero{padding:20px 16px}.stats-hero button{padding:10px;font-size:13px}.stats-filterbox,.stats-panel{padding:14px}.stats-filters{grid-template-columns:repeat(2,minmax(0,1fr))}.stats-kpis{gap:7px}.stats-kpi{padding:11px}.stats-kpi-name{font-size:12px;margin:5px 0 8px;min-height:34px}.stats-kpi-icon{width:29px;height:29px;font-size:16px;float:none}.stats-kpi-number{font-size:clamp(18px,5.3vw,30px)}.stats-kpi-unit{font-size:12px}.stats-kpi-note{font-size:11px;line-height:1.35}.stats-route-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}.stats-route-values{grid-column:1/-1;text-align:left;font-size:12px;display:flex;gap:10px;flex-wrap:wrap}.stats-route-values small{display:inline;margin:0}.stats-day-metrics{gap:7px;font-size:12px}.stats-day-date small{font-size:11px}.stats-day summary{padding:12px 9px;gap:6px}.stats-day-content{padding:0 9px}.stats-trip{grid-template-columns:minmax(0,1fr) auto;gap:6px}.stats-trip .stats-tour-summary{grid-row:2;grid-column:1/-1}.stats-edit-fields{grid-template-columns:1fr}}
+@media(max-width:370px){.stats-kpis{grid-template-columns:1fr}.stats-kpi-name{min-height:0}.stats-kpi-icon{float:right}.stats-kpi-number{font-size:32px}.stats-filters{grid-template-columns:1fr}.stats-hero{flex-wrap:wrap}}
+
 </style><header><b>❄ Dansk-Snerydning ApS</b><div>Vintertjeneste · Driftsplatform</div></header><main>
 <section id="login" class="login"><h1>Log ind</h1><form id="loginForm" method="post" onsubmit="return false"><fieldset id="loginFields" disabled style="border:0;padding:0;margin:0;min-width:0"><label>Brugernavn<input id="loginUsername" autocomplete="username" required></label><label>Adgangskode<input id="loginPassword" type="password" autocomplete="current-password" required></label><button type="submit">Log ind</button></fieldset></form><p id="loginMsg" class="error" role="alert">Indlæser login…</p></section>
 <section id="recovery" class="login" hidden><h1>Vælg ny adgangskode</h1><form id="recoveryForm" method="post" onsubmit="return false"><label>Ny adgangskode<input id="newPassword" type="password" autocomplete="new-password" minlength="12" required></label><label>Gentag adgangskode<input id="repeatPassword" type="password" autocomplete="new-password" minlength="12" required></label><button type="submit">Gem adgangskode</button><button type="button" class="secondary" id="cancelRecovery">Annuller</button></form><p id="recoveryMsg" class="error" role="alert"></p></section>
-<div id="app" hidden><section id="driverAccountPanel"><b id="who"></b><button id="logout">Log ud</button><button type="button" id="driverSettingsToggle" hidden aria-expanded="false">Beskeder</button><div class="push-settings"><button type="button" class="secondary" id="pushEnable">Aktivér telefonbeskeder</button><button type="button" class="secondary" id="pushDisable" hidden>Slå beskeder fra</button><p class="muted" id="pushStatus" role="status"></p></div><nav id="nav" hidden><button data-page="overview">Overblik</button><button data-page="adminHub">Administration</button><button data-page="driveHub">Kørsel</button><button data-page="assignments">Tildel ruter</button><button data-page="worker">Mine ruter</button><button data-page="livePage">Live-kort</button><button data-page="historyPage">Kørte ruter</button><button data-page="billingPage">Fakturering</button></nav><nav id="workerNav" hidden><button data-page="worker">Mine ruter</button><button data-page="livePage">Live-kort</button></nav><p id="msg" class="error" role="alert"></p></section>
+<div id="app" hidden><section id="driverAccountPanel"><b id="who"></b><button id="logout">Log ud</button><button type="button" id="driverSettingsToggle" hidden aria-expanded="false">Beskeder</button><div class="push-settings"><button type="button" class="secondary" id="pushEnable">Aktivér telefonbeskeder</button><button type="button" class="secondary" id="pushDisable" hidden>Slå beskeder fra</button><p class="muted" id="pushStatus" role="status"></p></div><nav id="nav" hidden><button data-page="overview">Overblik</button><button data-page="adminHub">Administration</button><button data-page="driveHub">Kørsel</button><button data-page="assignments">Tildel ruter</button><button data-page="worker">Mine ruter</button><button data-page="livePage">Live-kort</button><button data-page="historyPage">Kørte ruter</button><button data-page="billingPage">Fakturering</button><button data-page="statsPage">Statistik</button></nav><nav id="workerNav" hidden><button data-page="worker">Mine ruter</button><button data-page="livePage">Live-kort</button></nav><p id="msg" class="error" role="alert"></p></section>
 <section class="page" id="worker" hidden><div class="split driver-page-head"><h2>Mine ruter</h2><button id="refreshWorker" type="button" class="secondary">Opdater</button></div><p id="workerMsg" role="status"></p><div id="workerList"></div></section>
 <section class="page" id="assignments" hidden>
 <h2 id="assignHeading">Tildel ruter</h2>
@@ -509,6 +591,25 @@ button.tile:hover{background:#d3e4f5}button.tile:focus-visible,button:focus-visi
 <section class="page" id="livePage" hidden><div class="split"><h2>Live-kort</h2><button class="secondary" id="liveFit">Tilpas kortet</button></div><label class="gps-check" id="followGPSLabel"><input id="followGPS" type="checkbox"> Følg min telefon på kortet</label><div class="fleet-admin-content" id="fleetAdmin" hidden><div class="live-stats" id="fleetStats"></div><div class="live-map-toolbar"><strong id="fleetFilter">Alle ruter og pladser</strong><button type="button" class="secondary" id="fleetAll" aria-pressed="true">Vis alle ruter</button></div></div><div id="fleetMap" class="live-map" aria-label="Live-kort"></div><p id="fleetStatus" class="muted" role="status"></p><div class="fleet-admin-content" id="fleetHead" hidden><h3>Medarbejdere på tur</h3></div><div id="fleetList" class="live-driver-grid"></div><div class="fleet-admin-content" id="fleetRoutePanel" hidden><h3>Faste ruter og rutefarver</h3><div id="fleetRoutes" class="live-route-grid"></div></div><p class="muted">Positioner er seneste modtagne GPS-måling. Pladser vises med deres oprindelige rutefarver.</p></section>
 <section class="page" id="historyPage" hidden><div class="split"><h2>Kørte ruter</h2><button type="button" class="secondary" id="refreshHistory">Opdater</button></div><div class="history-filter"><label>Filtrér efter dato (afsluttet)<input type="date" id="historyDate"></label><label>Medarbejder<select id="historyEmployee"></select></label></div><div class="history-export"><div class="split"><h3>PDF og fakturabilag</h3><strong id="historySelectedCount">0 valgt</strong></div><div class="history-buttons"><button id="historySelectAll" type="button" class="secondary">Vælg alle viste</button><button id="historyClear" type="button" class="secondary">Fjern alle valg</button></div><div class="history-buttons"><button id="historyOpenPdf" type="button" disabled>Åbn valgte som PDF</button><button id="historyOpenBilag" type="button" disabled>Åbn valgte bilag</button><button id="historyGetBilag" type="button" disabled>Hent samlet bilag</button><button id="historyGetZip" type="button" class="secondary" disabled>Hent separate bilag (ZIP)</button></div><p class="muted">PDF viser alle tildelte pladser og deres behandling. Fakturabilag viser kun pladser med bekræftet saltning eller skrabning. Ingen klokkeslæt eller adgangskoder.</p><p id="historyExportStatus" class="muted" role="status"></p></div><p class="muted">Du kan også rette registreringerne på den enkelte tur.</p><p id="historyDeleteStatus" class="tour-action-status" role="status"></p><div id="historyList"></div>
 <details id="historyTrash" class="tour-trash"><summary id="historyTrashTitle">Papirkurv – afsluttede ture (0)</summary><p class="muted">Slettede ture er skjult fra Kørte ruter og turrapporter. Fakturagrundlag, Apacta-bilag og registreringer bevares. Gendan turen for at se eller rette registreringerne igen.</p><div id="historyTrashList"></div></details></section>
+<section class="page" id="statsPage" hidden>
+  <div class="stats-hero"><div><h2>Statistik</h2><p>Saltforbrug, kørte kilometer og afsluttede ture.</p></div><button type="button" id="statsRefresh" aria-label="Opdatér statistik">↻ Opdatér</button></div>
+  <div class="stats-filterbox">
+    <div class="stats-presets" id="statsPresets" role="group" aria-label="Vælg periode">
+      <button type="button" data-stats-period="all" aria-pressed="true">Alle datoer</button><button type="button" data-stats-period="7">Seneste 7 dage</button><button type="button" data-stats-period="30">Seneste 30 dage</button><button type="button" data-stats-period="month">Denne måned</button>
+    </div>
+    <div class="stats-filters"><label>Fra dato<input id="statsFrom" type="date"></label><label>Til dato<input id="statsTo" type="date"></label><label>Rute<select id="statsRoute"><option value="">Alle ruter</option></select></label><label>Medarbejder<select id="statsEmployee"><option value="">Alle medarbejdere</option></select></label></div>
+    <p id="statsStatus" role="status" class="muted" style="margin:8px 0 0" hidden></p>
+  </div>
+  <div class="stats-period"><strong id="statsPeriodText">Alle datoer</strong><span>Afsluttede ture</span></div>
+  <div id="statsKpis" class="stats-kpis"></div>
+  <div class="stats-panel">
+    <div class="stats-panel-head"><div><h3>Fordelt på ruter</h3><p>Tryk på ruten for at filtrere.</p></div><div class="stats-metric-toggle" id="statsMetric" role="group" aria-label="Vis rutefordeling"><button type="button" data-stats-metric="salt" aria-pressed="true">Salt</button><button type="button" data-stats-metric="km">Km</button><button type="button" data-stats-metric="tours">Ture</button></div></div>
+    <div id="statsRoutes"></div>
+  </div>
+  <div class="stats-panel"><div class="stats-panel-head"><div><h3>Kørsel pr. dato</h3><p>Åbn en dato for at se de enkelte ture og rette forbruget.</p></div></div><div id="statsDays" class="stats-days"></div></div>
+  <p class="stats-note">Kun afsluttede, ikke-slettede ture tælles. Datoen er turens slutdato i dansk tid. GPS-afstanden er et estimat fra aktive målinger og kan mangle strækninger ved slukket GPS eller signaludfald. Manuelt indtastede kilometer erstatter GPS-estimatet. Statistikken indgår ikke i fakturering, PDF eller Apacta-bilag.</p>
+</section>
+
 <section class="page" id="billingPage" hidden>
 <div class="split"><h2>Fakturering</h2><button id="billingRefresh" type="button" class="secondary">Opdater</button></div>
 <p class="muted">Vælg pladser og datoer. Hent et PDF-bilag eller saml behandlingerne pr. Apacta-sag.</p>
@@ -537,7 +638,7 @@ button.tile:hover{background:#d3e4f5}button.tile:focus-visible,button:focus-visi
 <section class="page" id="places" hidden><div class="split"><h2>Steder</h2><button type="button" class="secondary" data-page="driveHub">← Kørsel</button></div><details class="group-manager"><summary>Administrér faktureringsgrupper</summary>
  <form id="placeGroupForm" method="post" onsubmit="return false"><label>Opret eller redigér<select id="placeGroupEdit"></select></label><label>Navn<input id="placeGroupName" maxlength="100" placeholder="F.eks. nyt firma" required></label><button type="submit" id="placeGroupSave">Gem gruppe</button></form>
  <p class="muted" id="placeGroupNote"></p></details><form id="placeForm" method="post" onsubmit="return false"><label>Navn<input name="navn" required></label><label>Adresse<input name="adresse"></label><label>Fast rute<select name="rute_id" id="routeSelect" required></select></label><label>Prioritet<select name="prioritet"><option>Lav</option><option>Høj</option><option>VIP</option><option>Spare</option><option>Kun sne</option></select></label><label>Noter<input name="noter"></label><label>Faktureringsgruppe<select name="ds_faktureringsgruppe_id" id="newPlaceGroup"></select></label><button>Opret sted</button></form><div class="place-search"><label>Søg efter pladser<input id="placeSearch" type="search" placeholder="Navn, adresse, rute eller prioritet" autocomplete="off"></label><label>Vis pladser fra<select id="placeGroupFilter"></select></label><p class="muted" id="placeSearchCount" role="status"></p></div>
- <div class="group-panel" id="placeGroupBulk"><h3>Tildel gruppe til eksisterende pladser</h3><div class="group-selected-tools"><button type="button" class="secondary" id="placeGroupSelectAll">Vælg viste pladser</button><button type="button" class="secondary" id="placeGroupClear">Fjern valg</button><strong id="placeGroupCount"></strong></div><div class="group-controls"><label>Faktureringsgruppe<select id="placeGroupBulkChoice"></select></label><button type="button" id="placeGroupBulkSave">Gem for valgte</button></div><p id="placeGroupStatus" role="status" aria-live="polite"></p></div><div id="placeList"></div></section></div><footer>Dansk-Snerydning ApS · Ruter, pladsgennemgang og GPS, driftsoverblik og fakturering · V35</footer></main><script>
+ <div class="group-panel" id="placeGroupBulk"><h3>Tildel gruppe til eksisterende pladser</h3><div class="group-selected-tools"><button type="button" class="secondary" id="placeGroupSelectAll">Vælg viste pladser</button><button type="button" class="secondary" id="placeGroupClear">Fjern valg</button><strong id="placeGroupCount"></strong></div><div class="group-controls"><label>Faktureringsgruppe<select id="placeGroupBulkChoice"></select></label><button type="button" id="placeGroupBulkSave">Gem for valgte</button></div><p id="placeGroupStatus" role="status" aria-live="polite"></p></div><div id="placeList"></div></section></div><footer>Dansk-Snerydning ApS · Ruter, pladsgennemgang og GPS, driftsoverblik og fakturering · V36</footer></main><script>
 "use strict";
 const SUPABASE_URL = "https://nqssabmjjseuheqxnwnx.supabase.co";
 const KEY = "sb_publishable_99N9ap4zf13_b55Y7tAHBQ_C0TIQwrm";
@@ -579,6 +680,7 @@ function page(id){
   if(id==='mapPage')renderOverviewMap(true);
   if(id==='worker'){driverPaintMap(false);checkOwnTourChanges();if(admin())driverReadRemote();}else driverResetRemote();
   if(id==='historyPage')renderHistory();
+  if(id==='statsPage')renderStats();
   if(id==='billingPage'){renderBilling();refreshBilling();refreshApacta();}
   if(id==='livePage'||id==='overview'){
     for(const suffix of ['Admin','Head','RoutePanel']){show('overviewFleet'+suffix,admin());show('fleet'+suffix,admin()||id==='livePage');}
@@ -605,7 +707,7 @@ async function call(name,body,token){
   return data;
 }
 function resetPrivate(){
-  resetDriverPrivate();$('workerMsg').textContent='';$('driverSettingsToggle').setAttribute('aria-expanded','false');document.querySelector('.push-settings').classList.remove('driver-settings-open');
+  resetStatsPrivate();resetDriverPrivate();$('workerMsg').textContent='';$('driverSettingsToggle').setAttribute('aria-expanded','false');document.querySelector('.push-settings').classList.remove('driver-settings-open');
   tourTrashEpoch++;tourTrashBusy=false;
   for(const p of ['assignment','history']){$(p+'TrashList').replaceChildren();$(p+'Trash').open=false;$(p+'DeleteStatus').textContent='';$(p+'TrashTitle').textContent='Papirkurv (0)';}
   closeRouteEditor();routeEditMessage('');
@@ -865,6 +967,7 @@ function renderAdmin(){
   options('sourceRoute',r.filter(x=>x.aktiv&&x.id!==draftBase),'Vælg en anden rute');
   renderDraft();
   options('historyEmployee',cache.employees,'Alle medarbejdere');renderHistory();
+  if(currentPage==='statsPage')renderStats();
   if(currentPage==='billingPage')renderBilling();
   if(['overview','livePage'].includes(currentPage)){const state=fleetMaps.get(fleetPrefix()+'Map');renderFleetAdmin(!state?.fitted||state?.geometryKey==='[]');}
   const box=$('assignmentList');box.replaceChildren();cleanSavedRoadMaps();renderTourTrash('assignment','tildelt');
@@ -884,7 +987,7 @@ function renderAdmin(){
       const d=create('details');d.append(create('summary','Behandling af pladser'));const ws=workFor(t.id);for(const w of ws)d.append(workCard(w,t,true));c.append(d);
     }
     if(['tildelt','startet'].includes(t.status)&&t.bruger_pladsudvalg){const edit=create('button','Redigér udsendt tur','secondary');edit.type='button';edit.onclick=()=>openAssignmentEdit(t);c.append(edit);}
-    if(t.status==='afsluttet'){const b=create('button','Se og ret kørt rute','secondary');b.onclick=()=>{page('historyPage');$('historyDate').value='';$('historyEmployee').value='';renderHistory(t.id);};c.append(b);}
+    if(t.status==='afsluttet'){c.append(statsTourSummary(t));const b=create('button','Se og ret kørt rute','secondary');b.onclick=()=>{page('historyPage');$('historyDate').value='';$('historyEmployee').value='';renderHistory(t.id);};c.append(b);}
     if(['tildelt','afsluttet'].includes(t.status))c.append(tourTrashButton(t));
     box.append(c);
   }
@@ -1245,13 +1348,28 @@ function renderWorker(){
     let finishHint=null,nextShortcut=null;
     if(started&&ownTour){
       const finishPanel=create('div',undefined,'driver-finish');finishHint=create('p','','muted');
-      const finish=driverButton('Afslut rute',async()=>{if(driverBusy()){$('workerMsg').textContent='Gem eller fortryd dine rettelser først.';return;}
+      const fields=statsFinishFields(t);
+      const finish=driverButton('Afslut rute',async()=>{
+        if(statsFinishBusy.has(t.id))return;
+        if(driverBusy()){fields.err.textContent='Gem eller fortryd dine rettelser først.';return;}
         const active=driverOwnTour(t.id);if(!active||active.status!=='startet')return;
+        let saltKg,manualKm;
+        try{saltKg=statsParse(fields.salt.value,1000000,true,'saltforbrug');}
+        catch(e){fields.err.textContent=e.message;fields.salt.focus();return;}
+        try{manualKm=statsParse(fields.km.value,100000,false,'kilometer');}
+        catch(e){fields.err.textContent=e.message;fields.km.focus();return;}
+        fields.err.textContent='';
         const stat=progress(active),left=stat.n-stat.done;
-        if(!confirm((!driverRows(active).length?'Ingen pladser er hentet. ':left>0?'Der mangler '+left+' pladser. ':'Alle nødvendige pladser er registreret. ')+'Vil du afslutte ruten? Køretøjet bliver ledigt igen.'))return;
-        if(await routeAction(finish,'afslut_rute',{p_tildeling_id:t.id},'Ruten er afsluttet.')&&gpsTour===t.id)clearLocalGps();
+        if(!confirm((!driverRows(active).length?'Ingen pladser er hentet. ':left>0?'Der mangler '+left+' pladser. ':'Alle nødvendige pladser er registreret. ')+'Vil du afslutte ruten med '+statsFmt(saltKg,2)+' kg salt? Køretøjet bliver ledigt igen.'))return;
+        const uid=profile.id;statsFinishBusy.add(t.id);finishPanel.dataset.saving='true';fields.salt.disabled=true;fields.km.disabled=true;
+        try{
+          const ok=await routeAction(finish,'ds_v36_afslut_tur',{p_tildeling_id:t.id,p_salt_kg:saltKg,p_manuelle_km:manualKm},'Ruten er afsluttet. Saltforbrug er gemt.');
+          if(profile?.id!==uid)return;
+          if(ok){statsFinishDrafts.delete(t.id);if(gpsTour===t.id)clearLocalGps();}
+          else fields.err.textContent='Kunne ikke afslutte turen. '+$('workerMsg').textContent;
+        }finally{if(profile?.id===uid){statsFinishBusy.delete(t.id);delete finishPanel.dataset.saving;fields.salt.disabled=false;fields.km.disabled=false;}}
       },'driver-primary');
-      finishPanel.append(create('h3','Færdig med turen?'),finishHint,finish,driverChangeMode(t));box.append(finishPanel);
+      finishPanel.append(create('h3','Færdig med turen?'),finishHint,fields.box,finish,driverChangeMode(t));box.append(finishPanel);
       {
         const bottom=create('nav',undefined,'driver-bottom-nav');bottom.setAttribute('aria-label','Genveje til turen');
         const gotoMap=driverButton('Kort',()=>$('driverMap').scrollIntoView({behavior:'smooth',block:'center'}));
@@ -1271,7 +1389,7 @@ function renderWorker(){
     driverRefreshWork(t.id);if(admin()&&currentPage==='worker')driverReadRemote();
   }
   const done=cache.assignments.filter(t=>t.medarbejder_id===profile.id&&t.status==='afsluttet'&&!t.ds_slettet_tid);
-  if(done.length){const history=create('details',undefined,'driver-history');history.append(create('summary','Afsluttede ture ('+done.length+')'));for(const t of done){const d=create('details');d.append(create('summary',routeName(t.rute_id)+' · '+formatTime(t.afsluttet)));for(const p of workFor(t.id))d.append(workCard(p,t,false));history.append(d);}box.append(history);}
+  if(done.length){const history=create('details',undefined,'driver-history');history.append(create('summary','Afsluttede ture ('+done.length+')'));for(const t of done){const d=create('details');d.append(create('summary',routeName(t.rute_id)+' · '+formatTime(t.afsluttet)),statsTourSummary(t));for(const p of workFor(t.id))d.append(workCard(p,t,false));history.append(d);}box.append(history);}
   if(admin())box.append(driverButton('Se alle afsluttede ture',()=>{if(driverBusy()){$('workerMsg').textContent='Gem eller fortryd din registrering først.';return;}page('historyPage');}));
   updateGPSControls();
 }
@@ -3429,6 +3547,166 @@ $('apAdd').onclick=()=>{
 $('apClear').onclick=()=>{if(confirm('Fjern alle valgte behandlinger fra listen?')){apBasket.clear();renderBilling();}};
 $('apRefresh').onclick=()=>refreshApacta();
 
+// V36: driftsstatistik. Ingen af funktionerne benyttes ved PDF- eller fakturaproduktion.
+let statsMetric='salt',statsPreset='all',statsOpenDays=new Set(),statsFinishDrafts=new Map(),statsFinishBusy=new Set(),statsEditBusy=new Set();
+function statsValue(v){if(v===null||v===undefined||v==='')return null;const n=Number(v);return Number.isFinite(n)&&n>=0?n:null;}
+function statsSalt(t){return statsValue(t.ds_stat_salt_kg);}
+function statsKm(t){const manual=statsValue(t.ds_stat_manuelle_km),metres=statsValue(t.ds_stat_gps_meter);return manual!==null?manual:metres!==null?metres/1000:null;}
+function statsKmSource(t){return statsValue(t.ds_stat_manuelle_km)!==null?'Manuelt':statsKm(t)!==null?'GPS-estimat':'Ikke målt';}
+const statsFmt=(n,d=1)=>n===null?'—':Number(n).toLocaleString('da-DK',{maximumFractionDigits:d});
+function statsDisplay(n,unit,d=1){return n===null?'Ikke registreret':statsFmt(n,d)+' '+unit;}
+function statsParse(raw,max,required,label){
+  const s=String(raw??'').trim();
+  if(!s){if(required)throw Error('Indtast '+label+'. Skriv 0, hvis der ikke er brugt salt.');return null;}
+  if(!/^\d+(?:[.,]\d{1,2})?$/.test(s))throw Error('Indtast '+label+' som et tal med højst to decimaler.');
+  const n=Number(s.replace(',','.'));
+  if(!Number.isFinite(n)||n<0||n>max)throw Error('Ugyldigt '+label+'.');
+  return n;
+}
+function statsInput(name,value,optional=false){
+  const label=create('label',name),input=create('input');
+  input.type='text';input.inputMode='decimal';input.autocomplete='off';input.value=value??'';input.placeholder=optional?'Valgfrit':'F.eks. 350';input.maxLength=14;
+  label.append(input);return {label,input};
+}
+function statsFinishFields(t){
+  const box=create('div',undefined,'stats-finish-fields'),draft=statsFinishDrafts.get(t.id)||{salt:'',km:''};statsFinishDrafts.set(t.id,draft);
+  const salt=statsInput('Salt brugt på hele turen (kg)',draft.salt),km=statsInput('Kørte kilometer (valgfrit)',draft.km,true);
+  salt.label.className='stats-kg-label';salt.input.setAttribute('aria-required','true');salt.input.setAttribute('data-finish-salt','');km.input.setAttribute('data-finish-km','');
+  salt.input.oninput=()=>{draft.salt=salt.input.value;};km.input.oninput=()=>{draft.km=km.input.value;};
+  const err=create('p','','stats-finish-error');err.setAttribute('role','alert');
+  box.append(salt.label,create('p','Skriv 0, hvis du ikke har brugt salt.'),km.label,create('p','Lad km stå tomt for at bruge den målte GPS-afstand. Hvis GPS har været slukket, kan du skrive turens samlede kilometer fra køretøjet.'),err);
+  return {box,salt:salt.input,km:km.input,err};
+}
+function statsTourSummary(t){
+  const box=create('div',undefined,'stats-tour-summary'),s=create('div'),k=create('div');
+  s.append(create('span','Saltforbrug'),create('strong',statsDisplay(statsSalt(t),'kg',2)));
+  k.append(create('span','Kørte kilometer'),create('strong',statsDisplay(statsKm(t),'km',2)),create('small',statsKmSource(t)));
+  box.append(s,k);return box;
+}
+function statsTourEditor(t){
+  const d=create('details',undefined,'stats-tour-edit');d.append(create('summary','Ret salt og kilometer'));
+  const box=create('div',undefined,'stats-edit-fields'),
+    salt=statsInput('Salt (kg)',statsSalt(t)??'',true),km=statsInput('Samlet distance (km)',statsValue(t.ds_stat_manuelle_km)??'',true);
+  box.append(salt.label,km.label);
+  const gps=statsValue(t.ds_stat_gps_meter),note=create('p','Tomt salt = ukendt. Tomme kilometer = brug GPS-estimatet'+(gps!==null?' ('+statsFmt(gps/1000,2)+' km).':', hvis det findes.')+' Rettelsen påvirker ikke fakturering.');
+  const msg=create('p','','muted');msg.setAttribute('role','status');
+  const save=create('button','Gem driftstal','secondary');save.type='button';
+  save.onclick=async()=>{
+    if(!admin()||statsEditBusy.has(t.id))return;
+    let saltVal,kmVal;
+    try{saltVal=statsParse(salt.input.value,1000000,false,'saltforbrug');kmVal=statsParse(km.input.value,100000,false,'kilometer');}
+    catch(e){msg.textContent=e.message;msg.className='error';return;}
+    const uid=profile.id;save.disabled=true;statsEditBusy.add(t.id);msg.textContent='Gemmer…';msg.className='muted';
+    try{
+      const {error}=await db.rpc('ds_v36_ret_turstatistik',{p_tildeling_id:t.id,p_salt_kg:saltVal,p_manuelle_km:kmVal});if(error)throw error;
+      if(profile?.id!==uid||!admin())return;
+      // Afvent serverens svar inden lokal visning ændres. Bevar GPS og øvrige turdata.
+      const current=cache.assignments.find(x=>x.id===t.id);
+      if(current){current.ds_stat_salt_kg=saltVal;current.ds_stat_manuelle_km=kmVal;}
+      msg.className='success';msg.textContent='Driftstal gemt.';
+      if(currentPage==='statsPage'){renderStats();statsStatus('Driftstal gemt.');}
+      if(currentPage==='historyPage')renderHistory(t.id);
+      if(currentPage==='assignments')await refresh();
+    }catch(e){if(profile?.id===uid){msg.textContent=e?.code==='PGRST202'?'Kør V36 SQL i Supabase først.':fail(e);msg.className='error';}}
+    finally{if(profile?.id===uid){statsEditBusy.delete(t.id);save.disabled=false;}}
+  };
+  d.append(box,note,save,msg);return d;
+}
+function statsStatus(message='',error=false){
+  const box=$('statsStatus');box.textContent=message;box.className=error?'error':'muted';box.hidden=!message;
+}
+function statsTours(){
+  return cache.assignments.filter(t=>t.status==='afsluttet'&&!t.ds_slettet_tid&&billingDay(t.afsluttet));
+}
+function statsAggregate(rows){
+  let salt=0,km=0,saltKnown=0,kmKnown=0,gpsCount=0,manualCount=0;
+  for(const t of rows){const a=statsSalt(t),b=statsKm(t);if(a!==null){salt+=a;saltKnown++;}if(b!==null){km+=b;kmKnown++;if(statsKmSource(t)==='Manuelt')manualCount++;else gpsCount++;}}
+  return {salt:saltKnown?salt:null,km:kmKnown?km:null,tours:rows.length,saltKnown,kmKnown,gpsCount,manualCount};
+}
+function statsPeriodRange(preset){
+  const today=historyDay(new Date());
+  if(preset==='all')return ['',''];
+  if(preset==='month')return [today.slice(0,7)+'-01',today];
+  const d=new Date(today+'T12:00:00Z');d.setUTCDate(d.getUTCDate()-(Number(preset)-1));return [d.toISOString().slice(0,10),today];
+}
+function statsSetPeriod(preset){
+  statsPreset=preset;const [from,to]=statsPeriodRange(preset);$('statsFrom').value=from;$('statsTo').value=to;
+  renderStats();
+}
+function statsFilterRows(rows){
+  const from=$('statsFrom').value,to=$('statsTo').value,route=$('statsRoute').value,emp=$('statsEmployee').value;
+  return rows.filter(t=>{const day=billingDay(t.afsluttet);return (!from||day>=from)&&(!to||day<=to)&&(!route||t.rute_id===route)&&(!emp||t.medarbejder_id===emp);});
+}
+function statsKpi(icon,name,num,unit,note,coverage){
+  const card=create('div',undefined,'stats-kpi'),badge=create('div',icon,'stats-kpi-icon');badge.setAttribute('aria-hidden','true');
+  const number=create('div',statsFmt(num,2),'stats-kpi-number');if(unit&&num!==null)number.append(create('span',unit,'stats-kpi-unit'));
+  const bar=create('div',undefined,'stats-cover'),fill=create('span');fill.style.width=Math.max(0,Math.min(100,coverage*100))+'%';bar.append(fill);
+  card.append(badge,create('div',name,'stats-kpi-name'),number,create('div',note,'stats-kpi-note'),bar);return card;
+}
+function statsGrouped(rows,key){
+  const groups=new Map();for(const t of rows){const id=key(t);if(!groups.has(id))groups.set(id,[]);groups.get(id).push(t);}return groups;
+}
+function statsRouteColor(id){const c=cache.routes.find(r=>r.id===id)?.farve;return /^#[0-9a-f]{6}$/i.test(c||'')?c:'#205da8';}
+function statsRouteFilter(id){$('statsRoute').value=id;renderStats();}
+function renderStats(){
+  if(!admin()||currentPage!=='statsPage')return;
+  const all=statsTours(),from=$('statsFrom').value,to=$('statsTo').value;
+  const rs=new Map(cache.routes.map(r=>[r.id,r]));for(const t of all)if(!rs.has(t.rute_id))rs.set(t.rute_id,{id:t.rute_id,navn:routeName(t.rute_id)});
+  const em=new Map(cache.employees.map(e=>[e.id,e]));for(const t of all)if(!em.has(t.medarbejder_id))em.set(t.medarbejder_id,{id:t.medarbejder_id,navn:employeeName(t.medarbejder_id)});
+  options('statsRoute',[...rs.values()].sort((a,b)=>a.navn.localeCompare(b.navn,'da')),'Alle ruter');
+  options('statsEmployee',[...em.values()].sort((a,b)=>a.navn.localeCompare(b.navn,'da')),'Alle medarbejdere');
+  for(const b of $('statsPresets').querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.statsPeriod===statsPreset));
+  for(const b of $('statsMetric').querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.statsMetric===statsMetric));
+  const invalid=!!(from&&to&&from>to);
+  statsStatus(invalid?'Fra dato skal være før eller lig med til dato.':all.some(t=>!Object.hasOwn(t,'ds_stat_salt_kg'))?'Kør V36 SQL i Supabase for at gemme de nye driftstal.':'',invalid);
+  const rows=invalid?[]:statsFilterRows(all),a=statsAggregate(rows);
+  $('statsPeriodText').textContent=from&&to?dayText(from)+' – '+dayText(to):from?'Fra '+dayText(from):to?'Til '+dayText(to):'Alle datoer';
+  $('statsKpis').replaceChildren(
+    statsKpi('❄','Salt i alt',a.salt,'kg',a.salt===null?'Ingen registrerede kg':statsFmt(a.salt/1000,3)+' ton · '+a.saltKnown+' af '+a.tours+' ture registreret',a.tours?a.saltKnown/a.tours:0),
+    statsKpi('↔','Kørte kilometer',a.km,'km',a.kmKnown+' af '+a.tours+' ture · '+a.gpsCount+' GPS-est. / '+a.manualCount+' manuelle',a.tours?a.kmKnown/a.tours:0),
+    statsKpi('✓','Ture i alt',a.tours,'',new Set(rows.map(t=>t.rute_id)).size+' ruter · '+new Set(rows.map(t=>billingDay(t.afsluttet))).size+' kørselsdage',a.tours?1:0)
+  );
+  const rbox=$('statsRoutes'),days=$('statsDays');rbox.replaceChildren();days.replaceChildren();
+  if(!rows.length){rbox.append(create('div','Ingen afsluttede ture i det valgte udvalg.','stats-empty'));days.append(create('div','Ingen datoer at vise.','stats-empty'));return;}
+  const routes=[...statsGrouped(rows,t=>t.rute_id)].map(([id,trips])=>({id,...statsAggregate(trips)}));
+  routes.sort((a,b)=>(b[statsMetric]??-1)-(a[statsMetric]??-1)||routeName(a.id).localeCompare(routeName(b.id),'da'));
+  const max=Math.max(1,...routes.map(r=>r[statsMetric]??0)),unit=statsMetric==='salt'?' kg':statsMetric==='km'?' km':' ture';
+  for(const r of routes){
+    const row=create('div',undefined,'stats-route-row'),name=create('div',undefined,'stats-route-name'),dot=create('span',undefined,'stats-dot');dot.style.background=statsRouteColor(r.id);
+    const line=create('span'),b=create('button',routeName(r.id));b.type='button';b.onclick=()=>statsRouteFilter(r.id);line.append(b,create('small',r.tours+(r.tours===1?' tur':' ture')));name.append(dot,line);
+    const graph=create('div'),track=create('div',undefined,'stats-bar-track'),bar=create('span',undefined,'stats-bar-fill');bar.style.width=(100*(r[statsMetric]??0)/max)+'%';bar.style.background=statsRouteColor(r.id);track.append(bar);
+    graph.append(track,create('div',r[statsMetric]===null?'Mangler måling':statsFmt(r[statsMetric],2)+unit,'stats-bar-value'));
+    const vals=create('div',undefined,'stats-route-values');vals.append(create('span',statsDisplay(r.salt,'kg',2)+' · '+statsDisplay(r.km,'km',2)),create('small',r.saltKnown+'/'+r.tours+' salt · '+r.kmKnown+'/'+r.tours+' km'));
+    row.append(name,graph,vals);rbox.append(row);
+  }
+  const byDay=[...statsGrouped(rows,t=>billingDay(t.afsluttet))].sort(([a],[b])=>b.localeCompare(a));
+  for(const [date,trips] of byDay){
+    const a=statsAggregate(trips),d=create('details',undefined,'stats-day');d.open=statsOpenDays.has(date);const summary=create('summary'),label=create('div',dayText(date),'stats-day-date');label.append(create('small',a.tours+(a.tours===1?' tur':' ture')));
+    const metrics=create('div',undefined,'stats-day-metrics'),salt=create('span',a.salt===null?'—':statsFmt(a.salt,2)+' kg'),km=create('span',a.km===null?'—':statsFmt(a.km,2)+' km');
+    salt.append(create('small',a.saltKnown+'/'+a.tours+' med salt'));km.append(create('small',a.kmKnown+'/'+a.tours+' med km'));metrics.append(salt,km);summary.append(label,metrics);
+    const content=create('div',undefined,'stats-day-content');d.append(summary,content);
+    function fill(){
+      if(content.children.length)return;
+      for(const t of [...trips].sort((a,b)=>String(b.afsluttet).localeCompare(String(a.afsluttet)))){
+        const row=create('div',undefined,'stats-trip'),info=create('div');info.append(create('h4',routeName(t.rute_id)),create('p',employeeName(t.medarbejder_id)+' · '+vehicleName(t['køretøj_id'])));
+        const b=create('button','Ret tal','secondary');b.type='button';const editor=statsTourEditor(t);editor.hidden=true;b.onclick=()=>{editor.hidden=!editor.hidden;editor.open=!editor.hidden;b.textContent=editor.hidden?'Ret tal':'Luk';};
+        row.append(info,statsTourSummary(t),b,editor);content.append(row);
+      }
+    }
+    d.ontoggle=()=>{if(d.open){statsOpenDays.add(date);fill();}else statsOpenDays.delete(date);};if(d.open)fill();days.append(d);
+  }
+}
+function resetStatsPrivate(){
+  statsMetric='salt';statsPreset='all';statsOpenDays.clear();statsFinishDrafts.clear();statsFinishBusy.clear();statsEditBusy.clear();statsStatus();
+  for(const id of ['statsFrom','statsTo','statsRoute','statsEmployee'])$(id).value='';
+  for(const id of ['statsKpis','statsRoutes','statsDays'])$(id).replaceChildren();
+}
+for(const btn of $('statsPresets').querySelectorAll('button'))btn.onclick=()=>statsSetPeriod(btn.dataset.statsPeriod);
+for(const btn of $('statsMetric').querySelectorAll('button'))btn.onclick=()=>{statsMetric=btn.dataset.statsMetric;renderStats();};
+for(const id of ['statsFrom','statsTo'])$(id).onchange=()=>{statsPreset='custom';renderStats();};
+for(const id of ['statsRoute','statsEmployee'])$(id).onchange=()=>renderStats();
+$('statsRefresh').onclick=async()=>{if(!admin())return;const b=$('statsRefresh');b.disabled=true;try{if(await refresh())statsStatus('Statistikken er opdateret.');else statsStatus('Kunne ikke opdatere statistikken. Prøv igen.',true);}finally{b.disabled=false;}};
+
 function renderHistory(openId){
   if(!admin())return;
   const box=$('historyList'),date=$('historyDate').value,employee=$('historyEmployee').value;box.replaceChildren();
@@ -3449,6 +3727,7 @@ function renderHistory(openId){
       const c=create('article',undefined,'card'),rh=create('div',undefined,'history-route-head'),rl=create('label',undefined,'history-check'),rc=create('input');
       rc.type='checkbox';rc.setAttribute('aria-label','Vælg '+routeName(t.rute_id)+' den '+dayText(date));historyChecks.push({el:rc,id:t.id});rc.onchange=()=>chooseHistory([t.id],rc.checked);
       rl.append(rc,create('h3',routeName(t.rute_id)));rh.append(rl);c.append(rh,create('p',employeeName(t.medarbejder_id)+' · '+vehicleName(t['køretøj_id'])),create('p','Start '+formatTime(t.startet)+' · Slut '+formatTime(t.afsluttet)),progressBlock(t));
+      c.append(statsTourSummary(t),statsTourEditor(t));
       const actions=create('div',undefined,'history-file-actions'),pdf=create('button','Åbn PDF','secondary'),openBilag=create('button','Åbn bilag','secondary'),bilag=create('button','Hent bilag','secondary');
       pdf.onclick=()=>exportHistory([t.id],'pdf',true);openBilag.onclick=()=>exportHistory([t.id],'bilag',true);bilag.onclick=()=>exportHistory([t.id],'bilag',false);actions.append(pdf,openBilag,bilag,tourTrashButton(t));c.append(actions);
       const ps=workFor(t.id),d=create('details');d.open=t.id===openId;d.append(create('summary','Se og ret '+ps.length+' pladser'));
@@ -4016,7 +4295,7 @@ $('driverSettingsToggle').onclick=()=>{const p=document.querySelector('.push-set
 $('refreshWorker').onclick=()=>{if(driverBusy()){$('workerMsg').textContent='Gem eller fortryd din registrering først.';return;}refresh();};
 $('refreshAssignments').onclick=()=>refresh();
 $('refresh').onclick=async()=>{if(await refresh())refreshFleet(true);};
-document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>{if(currentPage==='worker'&&driverBusy()){$('workerMsg').textContent='Gem eller fortryd din registrering først.';return;}page(b.dataset.page);if(['assignments','worker','historyPage'].includes(b.dataset.page))refresh();});
+document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>{if(currentPage==='worker'&&driverBusy()){$('workerMsg').textContent='Gem eller fortryd din registrering først.';return;}page(b.dataset.page);if(['assignments','worker','historyPage','statsPage'].includes(b.dataset.page))refresh();});
 async function openRecovery(){
   recovering=true;resetPrivate();show('login',false);show('recovery',true);$('recoveryMsg').textContent='';
 }
