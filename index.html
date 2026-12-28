@@ -79,6 +79,10 @@ button.tile:hover{background:#d3e4f5}button.tile:focus-visible,button:focus-visi
 .vehicle-emoji{width:54px;min-width:54px;height:44px;background:#fff;border:1px solid #d5e0ec;padding:4px;box-sizing:border-box}
 .live-vehicle{width:43px;height:34px;background:#fff;border:1px solid #d5e0ec;padding:2px;box-sizing:border-box}
 .live-marker span{display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:48px;height:38px;padding:2px;background:#fff;border:1px solid #94a3b8;border-radius:10px}
+/* V22 vejkort */
+.road-map{height:420px;min-height:290px;width:100%;border:1px solid #c9d7e7;border-radius:12px;background:#dfe9f1;margin:12px 0;z-index:0}
+.saved-road-map{height:300px}.road-stop-icon{background:transparent;border:0}.road-stop-icon span{display:flex;width:29px;height:29px;border:2px solid white;color:white;font-size:12px;font-weight:800;border-radius:50%;align-items:center;justify-content:center;box-shadow:0 1px 5px #0006}
+@media(max-width:600px){.road-map{height:330px}.saved-road-map{height:270px}}
 /* V21 turplan */
 .assign-edit-banner{background:#e8f1fc;border:1px solid #bbd1e8;border-radius:10px;padding:12px;margin:12px 0;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .assign-edit-banner[hidden]{display:none}
@@ -124,18 +128,21 @@ button.tile:hover{background:#d3e4f5}button.tile:focus-visible,button:focus-visi
 </div>
 </div>
 <div class="assign-plan">
-<h3>Turens areal og afstand</h3>
+<h3>Turens areal og vejkort</h3>
+<label>Vælg rutetype<select id="assignRoadProfile" required><option value="">Vælg bil eller traktor</option><option value="bil">🚗 Bil · bilprofil</option><option value="traktor">🚜 Traktor · særskilt traktorprofil</option></select></label>
 <div class="assign-metrics">
 <div><span>Samlet arbejdsareal</span><strong id="assignArea">0 m²</strong></div>
-<div><span>Afstand mellem pladser</span><strong id="assignDistance">Ingen pladser valgt</strong><small id="assignGpsCount" class="muted"></small></div>
+<div><span>Vejafstand mellem pladser</span><strong id="assignDistance">Ikke beregnet</strong><small id="assignGpsCount" class="muted"></small></div>
+<div><span>Anslået køretid (uden arbejde)</span><strong id="assignDriveTime">—</strong></div>
 </div>
 <label class="assign-return"><input type="checkbox" id="assignReturn" checked> Medregn retur til første plads</label>
 <label>Startplads til optimering<select id="assignStartPlace"><option value="">Første plads med GPS</option></select></label>
-<button type="button" id="optimizeAssignment">Beregn korteste rækkefølge</button>
-<p class="muted">Forslag ud fra GPS-prikker og luftlinje, ikke vejafstand eller traktorspecifik navigation. Afstand på selve pladserne og tur til/fra garage medregnes ikke. Brug pilene ved pladserne for selv at ændre rækkefølgen. Filtrene skjuler pladser uden at fravælge dem.</p>
-<p id="optimizeNotice" role="status" class="muted"></p>
+<div><button type="button" id="optimizeAssignment">Foreslå hurtigste rækkefølge</button><button type="button" class="secondary" id="calculateRoad">Beregn vejkort i nuværende rækkefølge</button></div>
+<p class="muted">Numrene følger rækkefølgen ovenfor. Blå linje vises kun for en beregnet vejforbindelse. Efter manuelle ændringer: beregn vejkort igen. Kørsel på pladser, til/fra garage, saltning og skrabning medregnes ikke. Vejdata kan mangle, så kontrollér skiltning, adgang og maskinens mål.</p>
+<p id="optimizeNotice" role="status" class="muted" hidden></p>
+<p id="roadNotice" role="status" class="muted"></p><div id="assignRoadMap" class="road-map" aria-label="Planlagt vejforløb og nummererede pladser"></div>
 </div>
-<p class="muted">De faste ruter ændres ikke. Medarbejderen vælger selv køretøjet.</p>
+<p class="muted">De faste ruter ændres ikke. Medarbejderen vælger et køretøj af den tildelte type.</p>
 <div class="assign-time"><h3>Planlagt start</h3><div class="assign-date-grid"><label for="assignDate">Dato<input id="assignDate" type="date"></label><label for="assignTime">Klokkeslæt<input id="assignTime" type="time" step="60"></label></div><p class="muted" id="startHelp">Dansk tid. Valgfrit. Medarbejderen får besked, hvis telefonbeskeder er aktiveret.</p></div>
 <button type="submit" id="submitAssignment" disabled>Gem og tildel rute</button>
 <p id="assignmentMsg" role="status"></p>
@@ -281,7 +288,7 @@ button.tile:hover{background:#d3e4f5}button.tile:focus-visible,button:focus-visi
 </div></div></div>
 <div class="billing-box"><div class="split"><h2>Apacta-overførsel</h2><button id="apRefresh" type="button" class="secondary">Opdater status</button></div><div class="billing-actions"><button id="apMailTest" type="button" class="secondary">Test mailforbindelse</button></div><p id="apMessage" role="status" class="muted"></p><p id="apCount" class="muted"></p><button id="apClear" type="button" class="secondary">Ryd udvalg</button><div id="apBasket"></div><p class="muted">Et PDF-bilag pr. sag sendes til sagens interne mail. Kontrollér modtagelsen i Apacta. Der oprettes ingen faktura.</p><details><summary><strong>Overførte bilag og fakturastatus</strong></summary><div id="apHistory"></div></details></div>
 </section>
-<section class="page" id="places" hidden><div class="split"><h2>Steder</h2><button type="button" class="secondary" data-page="driveHub">← Kørsel</button></div><form id="placeForm" method="post" onsubmit="return false"><label>Navn<input name="navn" required></label><label>Adresse<input name="adresse"></label><label>Fast rute<select name="rute_id" id="routeSelect" required></select></label><label>Prioritet<select name="prioritet"><option>Lav</option><option>Høj</option><option>VIP</option><option>Spare</option><option>Kun sne</option></select></label><label>Noter<input name="noter"></label><button>Opret sted</button></form><div class="place-search"><label>Søg efter pladser<input id="placeSearch" type="search" placeholder="Navn, adresse, rute eller prioritet" autocomplete="off"></label><p class="muted" id="placeSearchCount" role="status"></p></div><div id="placeList"></div></section></div><footer>Dansk-Snerydning ApS · Ruter, pladsgennemgang og GPS, driftsoverblik og fakturering · V21</footer></main><script>
+<section class="page" id="places" hidden><div class="split"><h2>Steder</h2><button type="button" class="secondary" data-page="driveHub">← Kørsel</button></div><form id="placeForm" method="post" onsubmit="return false"><label>Navn<input name="navn" required></label><label>Adresse<input name="adresse"></label><label>Fast rute<select name="rute_id" id="routeSelect" required></select></label><label>Prioritet<select name="prioritet"><option>Lav</option><option>Høj</option><option>VIP</option><option>Spare</option><option>Kun sne</option></select></label><label>Noter<input name="noter"></label><button>Opret sted</button></form><div class="place-search"><label>Søg efter pladser<input id="placeSearch" type="search" placeholder="Navn, adresse, rute eller prioritet" autocomplete="off"></label><p class="muted" id="placeSearchCount" role="status"></p></div><div id="placeList"></div></section></div><footer>Dansk-Snerydning ApS · Ruter, pladsgennemgang og GPS, driftsoverblik og fakturering · V22</footer></main><script>
 "use strict";
 const SUPABASE_URL = "https://nqssabmjjseuheqxnwnx.supabase.co";
 const KEY = "sb_publishable_99N9ap4zf13_b55Y7tAHBQ_C0TIQwrm";
@@ -326,6 +333,7 @@ function page(id){
     if(admin())renderFleetAdmin(true);refreshFleet(true);
   }
   if(id==='routes'&&editMap)editMap.invalidateSize();
+  if(id==='assignments')renderRoadMap(true);
 }
 function list(id,rows,format){
   $(id).replaceChildren(...rows.map(r=>create('div',format(r),'item')));
@@ -346,7 +354,7 @@ function resetPrivate(){
   closeRouteEditor();routeEditMessage('');
   closeVehicleEditor();$('vehicleArchiveList').replaceChildren();$('vehicleArchive').open=false;vehicleMessage('');$('vehicleCreatePanel').open=true;
   closeEmployeeEditor();$('employeeArchiveList').replaceChildren();$('employeeArchive').open=false;employeeMessage('');
-  resetBilling();resetApacta();resetFleetPrivate();clearLocalGps();resetMapPrivate();pushStatus('');loadId++;resetAssignmentDraft();assignMessage('');reviewRouteId='';reviewPlaceId='';reviewDirty=false;reviewMessage('');show('reviewPanel',false);show('reviewEditor',false);profile=null;currentPage=null;cache={employees:[],vehicles:[],routes:[],places:[],assignments:[],busy:[],snapshots:[],work:[]};
+  clearRoadDraft(true);resetSavedRoadMaps();resetBilling();resetApacta();resetFleetPrivate();clearLocalGps();resetMapPrivate();pushStatus('');loadId++;resetAssignmentDraft();assignMessage('');reviewRouteId='';reviewPlaceId='';reviewDirty=false;reviewMessage('');show('reviewPanel',false);show('reviewEditor',false);profile=null;currentPage=null;cache={employees:[],vehicles:[],routes:[],places:[],assignments:[],busy:[],snapshots:[],work:[]};
   $('placeSearch').value='';$('reviewSearch').value='';$('placeSearchCount').textContent='';$('reviewSearchCount').textContent='';
   for(const id of ['employeeList','vehicleList','routeList','placeList','assignmentList','workerList','counts','draftList','sourceList','reviewList'])$(id).replaceChildren();
   for(const id of ['employeeForm','vehicleForm','routeForm','placeForm','assignForm','loginForm','recoveryForm','reviewForm'])$(id).reset();
@@ -562,7 +570,7 @@ function renderAdmin(){
   options('historyEmployee',cache.employees,'Alle medarbejdere');renderHistory();
   if(currentPage==='billingPage')renderBilling();
   if(['overview','livePage'].includes(currentPage)){const state=fleetMaps.get(fleetPrefix()+'Map');renderFleetAdmin(!state?.fitted||state?.geometryKey==='[]');}
-  const box=$('assignmentList');box.replaceChildren();
+  const box=$('assignmentList');box.replaceChildren();cleanSavedRoadMaps();
   if(!a.length)box.append(create('p','Ingen ruter tildelt endnu.','muted'));
   for(const t of a){
     const c=create('article',undefined,'card');
@@ -571,8 +579,8 @@ function renderAdmin(){
     if(t.planlagt_start)c.append(create('p','Planlagt start: '+formatTime(t.planlagt_start),'scheduled'));
     if(t.bruger_pladsudvalg){
       const ps=selectedSnapshotRows(t);
-      const detail=create('details');detail.append(create('summary',ps.length+' valgte pladser · '+totalArea(ps)));detail.append(create('p',distanceString(ps,t.ds_plan_returtur===true)+(t.ds_plan_returtur?' · inkl. retur til første plads':''),'muted'));
-      for(const p of ps)detail.append(createPlaceInfo(p,true));c.append(detail);
+      const detail=create('details');detail.append(create('summary',ps.length+' valgte pladser · '+totalArea(ps)));detail.append(create('p',savedRoadText(t,ps),'muted'));
+      appendSavedRoad(c,t,ps);for(const p of ps)detail.append(createPlaceInfo(p,true));c.append(detail);
     }
     if(t.status==='startet'){
       c.append(progressBlock(t));
@@ -586,7 +594,7 @@ function renderAdmin(){
 function renderWorker(){
   const box=$('workerList');
   const selected=new Map([...box.querySelectorAll('select[data-assignment]')].map(s=>[s.dataset.assignment,s.value]));
-  box.replaceChildren();
+  box.replaceChildren();cleanSavedRoadMaps();
   const own=cache.assignments.filter(t=>t.medarbejder_id===profile.id);
   const open=own.filter(t=>t.status==='tildelt'||t.status==='startet');
   if(!open.length)box.append(create('p','Du har ingen aktive tildelte ruter.','muted'));
@@ -598,19 +606,19 @@ function renderWorker(){
     if(t.planlagt_start)c.append(create('p','Planlagt start: '+formatTime(t.planlagt_start),'scheduled'));
     const places=tourPlanRows(t);
     const details=create('details');details.open=t.status==='startet';
-    details.append(create('summary',places.length+' pladser · '+totalArea(places)));details.append(create('p',distanceString(places,t.ds_plan_returtur===true)+(t.ds_plan_returtur?' · inkl. retur til første plads':''),'muted'));
+    details.append(create('summary',places.length+' pladser · '+totalArea(places)));details.append(create('p',savedRoadText(t,places),'muted'));
     if(t.ds_plan_opdateret&&t.ds_plan_revision>0)c.append(create('p','Turplan opdateret '+formatTime(t.ds_plan_opdateret),'scheduled'));
     if(!places.length)details.append(create('p','Der er endnu ingen pladser på ruten.','muted'));
     const work=workFor(t.id);
     if(work.length){for(const p of work)details.append(workCard(p,t,t.status==='startet'));}
     else for(const p of places)details.append(createPlaceInfo(p,t.bruger_pladsudvalg));
     if(work.length)c.append(progressBlock(t));
-    c.append(details);
+    c.append(details);appendSavedRoad(c,t,places);
     if(t.status==='tildelt'){
       const label=create('label','Vælg dit køretøj'),select=create('select');
       select.id='vehicle-'+t.id;select.dataset.assignment=t.id;label.htmlFor=select.id;
       select.append(new Option('Vælg køretøj',''));
-      for(const v of cache.vehicles.filter(v=>v.aktiv)){
+      for(const v of cache.vehicles.filter(v=>v.aktiv&&(!t.ds_plan_koeretoejstype||v.ruteprofil===t.ds_plan_koeretoejstype))){
         const busy=cache.busy.includes(v.id);
         const option=new Option(v.navn+' · '+v.type+(validVehicleColor(v.kort_farve)?' · '+vehicleColorLabels[v.kort_farve]:'')+' · '+(busy?'Optaget':'Ledig'),v.id);option.disabled=busy;select.append(option);
       }
@@ -624,7 +632,7 @@ function renderWorker(){
       const gpsLabel=create('label',undefined,'gps-check'),gps=create('input');gps.type='checkbox';gps.checked=true;gpsLabel.append(gps,create('span','Aktivér GPS under turen'));
       start.onclick=async()=>{if(await routeAction(start,'ds_start_tur',{p_tildeling_id:t.id,p_koeretoej_id:select.value,p_arbejde:mode.value},'God tur💪🏻')&&gps.checked)await beginGPS(t.id);};
       c.append(label,select,mlabel,mode,gpsLabel,create('p','GPS deles kun under en aktiv tur, når du har tilladt det. Hold appen åben under kørsel.','muted'),start);
-      if(!cache.vehicles.some(v=>v.aktiv&&!cache.busy.includes(v.id)))c.append(create('p','Ingen ledige køretøjer. Tryk Opdater, når et køretøj er ledigt.','muted'));
+      if(!cache.vehicles.some(v=>v.aktiv&&!cache.busy.includes(v.id)&&(!t.ds_plan_koeretoejstype||v.ruteprofil===t.ds_plan_koeretoejstype)))c.append(create('p','Ingen ledige køretøjer af den tildelte type.','muted'));
     }else{
       c.append(create('p','Køretøj: '+vehicleName(t['køretøj_id'])),create('p','Startet: '+formatTime(t.startet)));
       c.append(gpsControls(t));
@@ -1164,55 +1172,122 @@ function tourPin(p){
   if(hasPin(p))return [p.kort_lat,p.kort_lng];
   return null; // GPS-prik er nødvendig; ingen gæt ud fra adresse.
 }
-function kmBetween(a,b){
-  const rad=Math.PI/180,dy=(b[0]-a[0])*rad,dx=(b[1]-a[1])*rad;
-  const h=Math.sin(dy/2)**2+Math.cos(a[0]*rad)*Math.cos(b[0]*rad)*Math.sin(dx/2)**2;
-  return 6371.0088*2*Math.asin(Math.sqrt(Math.max(0,Math.min(1,h))));
+// V22: Vejbaseret plan. Intet skøn i luftlinje og ingen bilfallback for traktor.
+let roadDraft=null,roadSignature='',roadRequest=0,roadBusy=false,roadMap=null,roadLayer=null,roadPaintKey='';
+const savedRoadMaps=new Set();
+const roadProfileLabel=p=>p==='traktor'?'🚜 Traktor':p==='bil'?'🚗 Bil':'Køretøjstype ikke valgt';
+const roadKm=n=>(n/1000).toLocaleString('da-DK',{maximumFractionDigits:1})+' km';
+const roadTime=n=>{const m=Math.round(n/60),h=Math.floor(m/60);return (h?h+' t ':'')+(m%60)+' min';};
+const roadPoint=p=>hasPin(p)?[p.kort_lng,p.kort_lat]:null;
+function roadInput(){
+  const ids=selectedDraftIds(),by=draftById(),rows=ids.map(i=>by.get(i)).filter(Boolean);
+  return {ids,rows,pins:rows.map(roadPoint),profile:$('assignRoadProfile').value,returnTrip:$('assignReturn').checked};
 }
-function planDistance(rows,returnTrip){
-  const pins=rows.map(tourPin).filter(Boolean);let km=0;
-  for(let i=1;i<pins.length;i++)km+=kmBetween(pins[i-1],pins[i]);
-  if(returnTrip&&pins.length>1)km+=kmBetween(pins[pins.length-1],pins[0]);
-  return {km,missing:rows.length-pins.length,pins:pins.length};
+function roadKey(input){return JSON.stringify([input.ids,input.pins,input.profile,input.returnTrip]);}
+function validRoadResult(r,input){
+  return !!r&&r.profile===input.profile&&JSON.stringify(r.ids)===JSON.stringify(input.ids)&&JSON.stringify(r.pins)===JSON.stringify(input.pins)&&r.returnTrip===input.returnTrip&&typeof r.meters==='number'&&Number.isFinite(r.meters)&&r.meters>=0&&typeof r.seconds==='number'&&Number.isFinite(r.seconds)&&r.seconds>=0&&Array.isArray(r.coordinates)&&r.coordinates.length>=2&&r.coordinates.length<=100000&&r.coordinates.every(p=>Array.isArray(p)&&p.length===2&&Number.isFinite(p[0])&&Number.isFinite(p[1])&&p[0]>=7&&p[0]<=16&&p[1]>=54&&p[1]<=58)&&((r.profile==='traktor'&&r.provider==='osrm-traktor')||(r.profile==='bil'&&['ors-bil','osrm-bil'].includes(r.provider)));
 }
-function distanceString(rows,returnTrip){
-  const d=planDistance(rows,returnTrip);
-  if(!rows.length)return 'Ingen pladser valgt';
-  if(d.missing&&d.pins<2)return 'Afstand ukendt · '+d.missing+' uden GPS-prik';
-  return (d.missing?'Mindst ':'Ca. ')+d.km.toLocaleString('da-DK',{maximumFractionDigits:1})+' km i luftlinje'+(d.missing?' · '+d.missing+' uden GPS-prik':'');
+function roadStatus(t,error=false){$('roadNotice').textContent=t;$('roadNotice').className=error?'error':'muted';}
+function clearRoadDraft(removeMap=false){
+  roadRequest++;roadBusy=false;roadDraft=null;roadSignature='';roadPaintKey='';roadStatus('');
+  if(roadLayer)roadLayer.clearLayers();
+  if(removeMap&&roadMap){roadMap.remove();roadMap=null;roadLayer=null;}
 }
-// Lokal afstandsoptimering: nærmeste nabo + 2-opt, med fast start og evt. retur.
-// Bevarer allerede påbegyndte/registrerede pladser og lægger ukendte punkter til sidst.
-function optimizeTourOrder(ids,byId,protectedIds,startId,returnTrip){
-  const locked=ids.filter(id=>protectedIds.has(id)),free=ids.filter(id=>!protectedIds.has(id));
-  const mapped=free.filter(id=>tourPin(byId.get(id))),unmapped=free.filter(id=>!tourPin(byId.get(id)));
-  if(!mapped.length)return [...locked,...unmapped];
-  const knownLocked=locked.filter(id=>tourPin(byId.get(id)));
-  const points=new Map([...knownLocked,...mapped].map(id=>[id,tourPin(byId.get(id))]));
-  const cacheDist=new Map();
-  const dist=(a,b)=>{if(!a||!b)return 0;const key=a<b?a+'|'+b:b+'|'+a;if(!cacheDist.has(key))cacheDist.set(key,kmBetween(points.get(a),points.get(b)));return cacheDist.get(key);};
-  const fixedStart=knownLocked[0]|| (mapped.includes(startId)?startId:mapped[0]);
-  const endpoint=returnTrip?fixedStart:null;
-  let previous=knownLocked.at(-1),order=[],remain=[...mapped];
-  if(!previous){order.push(fixedStart);remain=remain.filter(x=>x!==fixedStart);previous=fixedStart;}
-  while(remain.length){let best=0;for(let i=1;i<remain.length;i++)if(dist(previous,remain[i])<dist(previous,remain[best]))best=i;previous=remain.splice(best,1)[0];order.push(previous);}
-  const minIndex=knownLocked.length?0:1,anchor=knownLocked.at(-1);
-  // Første valgte startplads holdes fast. Vælg kun vendinger der forkorter turen.
-  for(let pass=0;pass<8;pass++){
-    let improvement=false;
-    for(let i=minIndex;i<order.length-1;i++)for(let j=i+1;j<order.length;j++){
-      const before=i?order[i-1]:anchor,after=j+1<order.length?order[j+1]:endpoint;
-      const delta=dist(before,order[j])+dist(order[i],after)-dist(before,order[i])-dist(order[j],after);
-      if(delta<-.00001){order.splice(i,j-i+1,...order.slice(i,j+1).reverse());improvement=true;}
-    }
-    if(!improvement)break;
+function routePinIcon(num,color){
+  return window.L.divIcon({className:'road-stop-icon',html:'<span style="background:'+color+'">'+num+'</span>',iconSize:[29,29],iconAnchor:[14,14]});
+}
+function addRoadLayers(layer,rows,geometry){
+  const L=window.L,bounds=[];
+  if(Array.isArray(geometry)&&geometry.length>=2){
+    const latlngs=geometry.map(([lng,lat])=>[lat,lng]);
+    L.polyline(latlngs,{color:'#153f9a',weight:8,opacity:.35,interactive:false}).addTo(layer);
+    L.polyline(latlngs,{color:'#1675df',weight:4,opacity:.98,interactive:false}).addTo(layer);
+    for(const p of latlngs)bounds.push(p);
   }
-  // Sammenlign også med eksisterende rækkefølge (med samme start), så beregning aldrig forkorter på papiret ved at vælge en dårligere løsning.
-  const baseline=knownLocked.length?mapped:[fixedStart,...mapped.filter(i=>i!==fixedStart)];
-  const score=arr=>{const route=[...knownLocked,...arr];let k=0;for(let i=1;i<route.length;i++)k+=dist(route[i-1],route[i]);if(returnTrip&&route.length>1)k+=dist(route.at(-1),route[0]);return k;};
-  if(score(baseline)<score(order))order=baseline;
-  return [...locked,...order,...unmapped];
+  rows.forEach((p,i)=>{
+    const pin=tourPin(p);if(!pin)return;
+    const m=L.marker(pin,{icon:routePinIcon(i+1,colorFor(p))}).addTo(layer);
+    const label=create('span',String(i+1)+'. '+(p.navn||'Plads'));m.bindTooltip(label);bounds.push(pin);
+  });
+  return bounds;
 }
+function newRoadMap(el){
+  const L=window.L,map=L.map(el,{scrollWheelZoom:true,maxZoom:19}).setView([55.86,9.78],10);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',referrerPolicy:'origin'}).addTo(map);
+  return map;
+}
+function renderRoadMap(fit=false){
+  if(currentPage!=='assignments'||!window.L)return;
+  if(!roadMap){roadMap=newRoadMap($('assignRoadMap'));roadLayer=window.L.layerGroup().addTo(roadMap);fit=true;}
+  roadMap.invalidateSize();
+  const input=roadInput(),result=validRoadResult(roadDraft,input)?roadDraft:null;
+  const key=roadKey(input)+'|'+(result?result.coordinates.length+'|'+result.meters:'none');
+  if(key===roadPaintKey&&!fit)return;
+  roadPaintKey=key;roadLayer.clearLayers();
+  const bounds=addRoadLayers(roadLayer,input.rows,result?.coordinates);
+  if(bounds.length)roadMap.fitBounds(bounds,{padding:[26,26],maxZoom:16});else roadMap.setView([55.86,9.78],10);
+}
+function refreshRoadDraft(){
+  const input=roadInput(),key=roadKey(input),missing=input.pins.filter(x=>!x).length;
+  if(key!==roadSignature){
+    roadRequest++;roadBusy=false;roadDraft=null;roadSignature=key;
+    roadStatus(input.rows.length?'Tryk Beregn vejkort efter ændring af pladser, rækkefølge eller køretøj.':'');
+  }
+  const r=validRoadResult(roadDraft,input)?roadDraft:null;
+  $('assignDistance').textContent=r?roadKm(r.meters):input.rows.length===1&&!missing?'0 km mellem pladser':'Ikke beregnet';
+  $('assignDriveTime').textContent=r?roadTime(r.seconds):'—';
+  $('assignGpsCount').textContent=(input.rows.length-missing)+' af '+input.rows.length+' med GPS-prik'+(missing?' · '+missing+' mangler':'');
+  const disabled=assigning||roadBusy||!['bil','traktor'].includes(input.profile)||input.rows.length<2||missing>0||input.rows.length+(input.returnTrip?1:0)>100;
+  $('calculateRoad').disabled=disabled;$('optimizeAssignment').disabled=disabled;
+  if(missing&&!roadBusy)roadStatus('Turen har '+missing+' pladser uden GPS-prik. Sæt dem på kortet for at beregne hele turen.');
+  else if(input.rows.length>=2&&!input.profile)roadStatus('Vælg Bil eller Traktor før beregning.');
+  else if(input.rows.length+(input.returnTrip?1:0)>100)roadStatus('Maks. 100 vejpunkter inklusive retur. Del turen i mindre ture.');
+  renderRoadMap();
+}
+async function calculateRoad(optimize){
+  const input=roadInput(),key=roadKey(input);
+  if(assigning||roadBusy||!['bil','traktor'].includes(input.profile)||input.rows.length<2||input.pins.some(x=>!x))return;
+  const uid=profile.id,serial=++roadRequest,locked=lockedDraftIds();
+  roadBusy=true;roadDraft=null;roadPaintKey='';draftCount();roadStatus(optimize?'Beregner køretider og foreslår en hurtig rækkefølge…':'Beregner vejkort…');
+  try{
+    const {data:{session}}=await db.auth.getSession();if(!session)throw Error('Log ind igen.');
+    const res=await call('ruteplan',{profile:input.profile,points:input.pins,returnTrip:input.returnTrip,optimize,start:Math.max(0,input.ids.indexOf($('assignStartPlace').value)),locked:input.ids.map((id,i)=>locked.has(id)?i:-1).filter(i=>i>=0)},session.access_token);
+    if(serial!==roadRequest||profile?.id!==uid||key!==roadKey(roadInput()))return;
+    if(!Array.isArray(res.order)||res.order.length!==input.ids.length||new Set(res.order).size!==input.ids.length||res.order.some(i=>!Number.isInteger(i)||i<0||i>=input.ids.length)||(!optimize&&res.order.some((v,i)=>v!==i))||res.order.some((v,i)=>locked.has(input.ids[i])&&v!==i))throw Error('Rutetjenesten gav en ugyldig rækkefølge.');
+    const order=res.order.map(i=>input.ids[i]),pins=res.order.map(i=>input.pins[i]);
+    const result={ids:order,pins,returnTrip:input.returnTrip,profile:res.profile,provider:res.provider,meters:res.meters,seconds:res.seconds,coordinates:res.coordinates};
+    const updated={ids:order,pins,returnTrip:input.returnTrip,profile:input.profile};
+    if(!validRoadResult(result,updated))throw Error('Rutetjenesten gav ingen gyldig vejlinje.');
+    if(optimize)setDraftOrder(order);
+    roadSignature=roadKey(updated);roadDraft=result;roadBusy=false;roadPaintKey='';renderDraft();
+    roadStatus((optimize?'Vejbaseret forslag. Du kan flytte pladserne og beregne igen. ':'Vejkort beregnet. ')+(result.profile==='traktor'?'Traktorprofil – kontrollér lokale skilte, adgang og maskinens mål.':'Kontrollér lokale skilte og adgang.'));
+  }catch(e){
+    if(serial===roadRequest&&profile?.id===uid){roadDraft=null;roadBusy=false;refreshRoadDraft();roadStatus(fail(e),true);}
+  }finally{if(serial===roadRequest&&profile?.id===uid){roadBusy=false;draftCount();}}
+}
+function savedRoadInput(t,rows){return {ids:rows.map(p=>p.id),pins:rows.map(roadPoint),profile:t.ds_plan_koeretoejstype,returnTrip:t.ds_plan_returtur===true};}
+function savedRoadResult(t,rows){const r=t.ds_plan_vej;return validRoadResult(r,savedRoadInput(t,rows))?r:null;}
+function savedRoadText(t,rows){
+  const r=savedRoadResult(t,rows);
+  return roadProfileLabel(t.ds_plan_koeretoejstype)+' · '+(r?roadKm(r.meters)+' · ca. '+roadTime(r.seconds):'Vejafstand ikke beregnet')+(t.ds_plan_returtur?' · inkl. retur til første plads':'');
+}
+function cleanSavedRoadMaps(){for(const pair of savedRoadMaps){if(!pair.el.isConnected){pair.map.remove();savedRoadMaps.delete(pair);}}}
+function resetSavedRoadMaps(){for(const pair of savedRoadMaps)pair.map.remove();savedRoadMaps.clear();}
+function appendSavedRoad(parent,t,rows){
+  const r=savedRoadResult(t,rows);
+  if(!r)return;
+  const details=create('details');details.append(create('summary','Vis planlagt vejkort'));
+  const box=create('div',undefined,'road-map saved-road-map');details.append(box,create('p','Planlagt vejforløb, ikke det faktiske GPS-spor. Kontrollér skiltning og adgang.','muted'));
+  let pair=null;
+  details.ontoggle=()=>{
+    if(!details.open)return;
+    if(!window.L){box.textContent='Kort kunne ikke indlæses.';return;}
+    if(!pair){const map=newRoadMap(box),layer=window.L.layerGroup().addTo(map);pair={el:box,map};savedRoadMaps.add(pair);const bounds=addRoadLayers(layer,rows,r.coordinates);map.invalidateSize();if(bounds.length)map.fitBounds(bounds,{padding:[20,20],maxZoom:16});}
+    else pair.map.invalidateSize();
+  };
+  parent.append(details);
+}
+
 const assignPriorities=[['all','Alle'],['høj','Høj'],['vip','VIP'],['lav','Lav'],['spare','Spare'],['kun sne','Kun sne']];
 function draftWorkProtected(w){return !!(w&&(w.registreret||w.saltet||w.skrabet||w.i_gang||w.indgang||w.udgang||w.saltet_tid||w.skrabet_tid||w.sidst_aendret));}
 function editedTour(){return assignmentEdit&&cache.assignments.find(t=>t.id===assignmentEdit.id);}
@@ -1261,6 +1336,7 @@ function syncAssignmentMode(){
   $('assignEditBanner').hidden=!editing;
   $('assignEditText').textContent=editing?'Redigerer '+routeName(t?.rute_id||draftBase)+' · '+employeeName(t?.medarbejder_id)+' · '+(statusLabel[t?.status]||'Opdater turen'):'';
   $('cancelAssignEdit').disabled=assigning;
+  $('assignRoadProfile').disabled=assigning||editing&&assignmentEdit.status==='startet'&&!!cache.vehicles.find(v=>v.id===t?.['køretøj_id'])?.ruteprofil;
   $('assignEmployee').disabled=assigning||editing;$('assignRoute').disabled=assigning||editing;
   $('assignDate').disabled=assigning||editing&&assignmentEdit.status==='startet';
   $('assignTime').disabled=$('assignDate').disabled;
@@ -1269,7 +1345,7 @@ function syncAssignmentMode(){
   $('startHelp').textContent=editing&&assignmentEdit.status==='startet'?'Turen er startet. Den faktiske start og medarbejder ændres ikke.':'Dansk tid. Valgfrit. Medarbejderen får en besked ved ny tildeling eller ændret fremtidig start og en påmindelse 30 minutter før (hvis muligt).';
 }
 function resetAssignmentDraft(){
-  assignmentEdit=null;draftBase='';draft.clear();draftPriority='all';sourcePriority='all';$('assignForm').reset();
+  assignmentEdit=null;draftBase='';draft.clear();draftPriority='all';sourcePriority='all';$('assignForm').reset();$('assignRoadProfile').value='';clearRoadDraft();
   $('assignReturn').checked=true;$('assignStartPlace').replaceChildren();$('optimizeNotice').textContent='';
   syncAssignmentMode();
 }
@@ -1288,6 +1364,8 @@ function openAssignmentEdit(t){
   options('sourceRoute',cache.routes.filter(r=>r.aktiv&&r.id!==draftBase),'Vælg en anden rute');
   const times=planTimeParts(t.planlagt_start);$('assignDate').value=times.date;$('assignTime').value=times.time;
   $('assignReturn').checked=t.ds_plan_returtur===true;
+  $('assignRoadProfile').value=t.status==='startet'?(cache.vehicles.find(v=>v.id===t['køretøj_id'])?.ruteprofil||t.ds_plan_koeretoejstype||''):(t.ds_plan_koeretoejstype||'');
+  const saved=savedRoadResult(t,original);if(saved){roadDraft=saved;roadSignature=roadKey(roadInput());}
   assignMessage('');syncAssignmentMode();renderDraft();$('assignForm').scrollIntoView({behavior:'smooth',block:'start'});
 }
 function changeBase(){
@@ -1308,18 +1386,16 @@ function draftCount(){
   const byId=draftById(),ids=selectedDraftIds(),ps=ids.map(id=>byId.get(id)).filter(Boolean);
   $('selectedCount').textContent=ids.length+' af '+draft.size+' pladser valgt';
   $('assignArea').textContent=totalArea(ps);
-  const d=planDistance(ps,$('assignReturn').checked);
-  $('assignDistance').textContent=distanceString(ps,$('assignReturn').checked);
-  $('assignGpsCount').textContent=d.pins+' af '+ps.length+' med GPS-prik';
+  refreshRoadDraft();
   const start=$('assignStartPlace'),prev=start.value;
   const mapped=ps.filter(tourPin);
   start.replaceChildren(new Option('Første plads med GPS',''),...mapped.map(p=>new Option(p.navn,p.id)));
   start.value=mapped.some(p=>p.id===prev)?prev:'';
   const locked=lockedDraftIds();
   start.disabled=assigning||locked.size>0||mapped.length===0;
-  $('optimizeAssignment').disabled=assigning||mapped.length<2;
+  // Beregn-knappernes tilstand håndteres af refreshRoadDraft.
   const edited=editedTour(),stale=assignmentEdit&&(!edited||edited.status!==assignmentEdit.status||(edited.ds_plan_revision??0)!==assignmentEdit.revision);
-  $('submitAssignment').disabled=assigning||!!stale||!draftBase||!$('assignEmployee').value||ids.length===0;
+  $('submitAssignment').disabled=assigning||!!stale||roadBusy||!draftBase||!$('assignEmployee').value||!['bil','traktor'].includes($('assignRoadProfile').value)||ids.length===0;
   if(stale&&!assigning)assignMessage('Turen er ændret eller afsluttet. Luk redigering og åbn turen igen.');
   $('selectAllPlaces').textContent=draftPriority==='all'?'Vælg alle':'Vælg viste';
   $('deselectAllPlaces').textContent=draftPriority==='all'?'Fravælg alle':'Fravælg viste';
@@ -1380,12 +1456,9 @@ $('assignReturn').onchange=()=>{$('optimizeNotice').textContent='';draftCount();
 $('selectAllPlaces').onclick=()=>{if(!assigning){for(const id of filteredDraftIds())draft.set(id,true);$('optimizeNotice').textContent='';renderDraft();}};
 $('deselectAllPlaces').onclick=()=>{if(!assigning){const locked=lockedDraftIds();for(const id of filteredDraftIds())if(!locked.has(id))draft.set(id,false);$('optimizeNotice').textContent='';renderDraft();}};
 $('addAllSource').onclick=()=>{if(!assigning&&draftBase){for(const p of filteredSourcePlaces())draft.set(p.id,true);$('optimizeNotice').textContent='';renderDraft();}};
-$('optimizeAssignment').onclick=()=>{
-  if(assigning)return;const ids=selectedDraftIds(),byId=draftById(),rows=ids.map(id=>byId.get(id)),d=planDistance(rows,$('assignReturn').checked),locked=lockedDraftIds();
-  const order=optimizeTourOrder(ids,byId,locked,$('assignStartPlace').value,$('assignReturn').checked);
-  setDraftOrder(order);const after=planDistance(order.map(id=>byId.get(id)),$('assignReturn').checked);
-  renderDraft();$('optimizeNotice').textContent='Forslag gemt i rækkefølgen. '+(after.km<d.km-.005?'Ca. '+(d.km-after.km).toLocaleString('da-DK',{maximumFractionDigits:1})+' km kortere i luftlinje. ':'')+(after.missing?after.missing+' pladser uden GPS kan ikke optimeres. ':'')+'Du kan selv flytte pladserne med pilene.';
-};
+$('assignRoadProfile').onchange=draftCount;
+$('optimizeAssignment').onclick=()=>calculateRoad(true);
+$('calculateRoad').onclick=()=>calculateRoad(false);
 $('cancelAssignEdit').onclick=()=>{if(!assigning&&confirm('Luk redigering uden at gemme ændringerne?')){resetAssignmentDraft();assignMessage('');renderAdmin();}};
 $('draftPanel').ondragover=e=>{if(draftBase&&!assigning){e.preventDefault();e.dataTransfer.dropEffect='copy';$('draftPanel').classList.add('drop-active');}};
 $('draftPanel').ondragleave=e=>{if(!$('draftPanel').contains(e.relatedTarget))$('draftPanel').classList.remove('drop-active');};
@@ -1397,11 +1470,14 @@ $('assignForm').onsubmit=async e=>{
   const date=$('assignDate').value,time=$('assignTime').value,keepStart=edit?.status==='startet';
   if(!keepStart&&!!date!==!!time){assignMessage('Vælg både dato og klokkeslæt, eller lad begge felter stå tomme.');return;}
   const planned=!keepStart&&date&&time?date+'T'+time:null,retur=$('assignReturn').checked,uid=profile.id;
+  const routeInput=roadInput(),road=validRoadResult(roadDraft,routeInput)?roadDraft:null;
+  if(!road&&sted_ids.length>1&&!confirm('Der er ikke beregnet et vejkort. Vil du gemme pladsrækkefølgen uden vejafstand og uden vejlinje?'))return;
   assigning=true;renderDraft();assignMessage('Gemmer tur…');
   try{
     const args=edit?{p_tildeling_id:edit.id,p_sted_ids:sted_ids,p_planlagt_start:planned,p_returtur:retur,p_revision:edit.revision,p_forventet_status:edit.status}:{p_medarbejder_id:medarbejder_id,p_rute_id:rute_id,p_sted_ids:sted_ids,p_planlagt_start:planned,p_returtur:retur};
-    const {error}=await db.rpc(edit?'ds_v21_rediger_tur':'ds_v21_tildel_tur',args);
-    if(error){if(['PGRST202','42883'].includes(error.code))throw Error('Kør V21 SQL i Supabase først.');throw error;}
+    Object.assign(args,{p_koeretoejstype:routeInput.profile,p_vej:road});
+    const {error}=await db.rpc(edit?'ds_v22_rediger_tur':'ds_v22_tildel_tur',args);
+    if(error){if(['PGRST202','42883'].includes(error.code))throw Error('Kør V22 SQL i Supabase først.');throw error;}
     if(profile?.id!==uid)return;
     resetAssignmentDraft();
     if(await refresh())assignMessage(edit?'Tur opdateret med '+sted_ids.length+' pladser. Medarbejderens åbne app opdaterer automatisk.':'Ruten er tildelt med '+sted_ids.length+' pladser.'+(planned?' Starttid gemt og besked lagt i kø.':''),true);
