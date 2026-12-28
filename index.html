@@ -219,6 +219,43 @@ button.tile:hover{background:#d3e4f5}button.tile:focus-visible,button:focus-visi
 .driver-account #fleetMap{height:clamp(280px,49vh,540px)}
 .driver-account #fleetRoutes{grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr))}
 .driver-account #fleetStatus{font-size:13px;line-height:1.45}
+/* V33: reviewed routes and permanent place ordering */
+#routeList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:22px 0}
+.route-review-group{border:1px solid #d6e0ea;border-radius:14px;padding:14px;background:#f7f9fc;min-width:0}
+.route-review-group.pending{border-top:4px solid #cc8b24}
+.route-review-group.approved{border-top:4px solid #249566;background:#f4faf6}
+.route-review-group h3{margin:0;font-size:17px}
+.route-review-group .group-count{font-size:13px;font-weight:650;border-radius:20px;padding:4px 10px;background:#e6edf5;color:#294361}
+.route-review-group.approved .group-count{background:#d9f0e2;color:#17633b}
+.route-review-group .group-intro{font-size:13px;color:#526477;margin:8px 0 12px}
+.route-review-card{margin:9px 0 0;background:#fff;padding:13px;border:1px solid #d6e0ea;border-left:5px solid #205da8;border-radius:10px;overflow-wrap:anywhere;min-width:0}
+.route-review-card.is-open{outline:2px solid #205da8;outline-offset:1px}
+.route-review-card h4{margin:0;font-size:16px}
+.route-review-card p{font-size:13px;margin:5px 0}
+.route-review-card .review-progress{margin:9px 0;height:7px}
+.route-review-card .route-card-actions{justify-content:flex-start;display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.route-review-card .route-card-actions button{margin:0;font-size:13px;padding:9px 12px}
+.review-status-tag{display:inline-flex;align-items:center;font-size:12px;padding:4px 8px;border-radius:20px;background:#fff0d7;color:#81520c;font-weight:650}
+.review-status-tag.complete{color:#17643e;background:#d9f0e2}
+#reviewPanel{border-top:1px solid #d6e0ea;padding-top:20px;scroll-margin-top:12px}
+.review-place-row{border:1px solid #d6e0ea;border-radius:10px;background:white;margin:0 0 8px;overflow:hidden}
+.review-place-row.selected{border-color:#205da8;box-shadow:0 0 0 1px #205da8}
+.review-place-row .review-item{border:0;border-left:5px solid #205da8;border-radius:0;margin:0;padding:11px 10px;min-height:0;outline:0}
+.review-place-row .review-item.active{background:#e8f1fb}
+.review-place-row .review-item:focus-visible{outline:2px solid #205da8;outline-offset:-2px}
+.review-place-row .review-item strong{display:block}
+.review-place-row .review-status-tag{margin-top:5px}
+.review-order-actions{display:flex;align-items:center;gap:5px;flex-wrap:wrap;padding:6px 9px;border-top:1px solid #e6edf3;background:#f9fbfd}
+.review-order-actions button{margin:0;font-size:12px;padding:8px 10px;min-height:36px}
+.review-order-actions button[aria-expanded=true]{background:#205da8;color:white}
+.review-transfer-box{border:1px solid #c0d3e8;border-radius:10px;background:#edf5ff;padding:12px;margin:8px 0 12px}
+.review-transfer-box p{font-size:13px;margin:0 0 8px;overflow-wrap:anywhere}
+.review-transfer-box label{font-size:13px}
+.review-transfer-box button{margin:0}
+.review-transfer-box .review-actions{margin-top:6px}
+#reviewOrderMsg:empty{display:none}
+#reviewOrderMsg{font-size:14px;overflow-wrap:anywhere}
+@media(max-width:720px){#routeList{grid-template-columns:1fr}.review-list{max-height:420px}.review-order-actions button{min-height:44px}.route-review-card .route-card-actions button{min-height:44px}}
 </style><header><b>❄ Dansk-Snerydning ApS</b><div>Vintertjeneste · Driftsplatform</div></header><main>
 <section id="login" class="login"><h1>Log ind</h1><form id="loginForm" method="post" onsubmit="return false"><fieldset id="loginFields" disabled style="border:0;padding:0;margin:0;min-width:0"><label>Brugernavn<input id="loginUsername" autocomplete="username" required></label><label>Adgangskode<input id="loginPassword" type="password" autocomplete="current-password" required></label><button type="submit">Log ind</button></fieldset></form><p id="loginMsg" class="error" role="alert">Indlæser login…</p></section>
 <section id="recovery" class="login" hidden><h1>Vælg ny adgangskode</h1><form id="recoveryForm" method="post" onsubmit="return false"><label>Ny adgangskode<input id="newPassword" type="password" autocomplete="new-password" minlength="12" required></label><label>Gentag adgangskode<input id="repeatPassword" type="password" autocomplete="new-password" minlength="12" required></label><button type="submit">Gem adgangskode</button><button type="button" class="secondary" id="cancelRecovery">Annuller</button></form><p id="recoveryMsg" class="error" role="alert"></p></section>
@@ -335,14 +372,18 @@ button.tile:hover{background:#d3e4f5}button.tile:focus-visible,button:focus-visi
 </form>
 <p id="routeEditMsg" role="status" aria-live="polite"></p>
 </div>
-<div id="routeList"></div>
+<div id="routeList" aria-label="Status på faste ruter"></div>
 <div id="reviewPanel" hidden>
   <div class="split"><h2 id="reviewHeading">Gennemgå pladser</h2><button id="closeReview" class="secondary" type="button">Luk gennemgang</button></div>
   <label>Fast rute<select id="reviewRoute"></select></label>
   <div class="split"><strong id="reviewProgressText"></strong><span id="reviewPosition" class="muted"></span></div>
   <div class="review-progress"><span id="reviewProgressBar"></span></div>
   <div class="review-layout">
-    <div><label>Søg i denne rute<input id="reviewSearch" type="search" placeholder="Navn, adresse eller prioritet" autocomplete="off"></label><p class="muted" id="reviewSearchCount"></p><div id="reviewList" class="review-list"></div></div>
+    <div><label>Søg i denne rute<input id="reviewSearch" type="search" placeholder="Navn, adresse eller prioritet" autocomplete="off"></label><p class="muted" id="reviewSearchCount"></p>
+    <p class="muted" style="font-size:13px">Brug pilene eller vælg en ny placering. Overfør flytter pladsen til en anden fast rute.</p>
+    <p id="reviewOrderMsg" role="status" aria-live="polite"></p>
+    <div id="reviewMovePanel" class="review-transfer-box" hidden></div>
+    <div id="reviewList" class="review-list"></div></div>
     <div class="review-editor" id="reviewEditor" hidden>
       <h3 id="reviewPlaceHeading">Redigér plads</h3>
       <form id="reviewForm" method="post" onsubmit="return false">
@@ -425,7 +466,7 @@ button.tile:hover{background:#d3e4f5}button.tile:focus-visible,button:focus-visi
 </div></div></div>
 <div class="billing-box"><div class="split"><h2>Apacta-overførsel</h2><button id="apRefresh" type="button" class="secondary">Opdater status</button></div><div class="billing-actions"><button id="apMailTest" type="button" class="secondary">Test mailforbindelse</button></div><p id="apMessage" role="status" class="muted"></p><p id="apCount" class="muted"></p><button id="apClear" type="button" class="secondary">Ryd udvalg</button><div id="apBasket"></div><p class="muted">Et PDF-bilag pr. sag sendes til sagens interne mail. Kontrollér modtagelsen i Apacta. Der oprettes ingen faktura.</p><details><summary><strong>Overførte bilag og fakturastatus</strong></summary><div id="apHistory"></div></details></div>
 </section>
-<section class="page" id="places" hidden><div class="split"><h2>Steder</h2><button type="button" class="secondary" data-page="driveHub">← Kørsel</button></div><form id="placeForm" method="post" onsubmit="return false"><label>Navn<input name="navn" required></label><label>Adresse<input name="adresse"></label><label>Fast rute<select name="rute_id" id="routeSelect" required></select></label><label>Prioritet<select name="prioritet"><option>Lav</option><option>Høj</option><option>VIP</option><option>Spare</option><option>Kun sne</option></select></label><label>Noter<input name="noter"></label><button>Opret sted</button></form><div class="place-search"><label>Søg efter pladser<input id="placeSearch" type="search" placeholder="Navn, adresse, rute eller prioritet" autocomplete="off"></label><p class="muted" id="placeSearchCount" role="status"></p></div><div id="placeList"></div></section></div><footer>Dansk-Snerydning ApS · Ruter, pladsgennemgang og GPS, driftsoverblik og fakturering · V30</footer></main><script>
+<section class="page" id="places" hidden><div class="split"><h2>Steder</h2><button type="button" class="secondary" data-page="driveHub">← Kørsel</button></div><form id="placeForm" method="post" onsubmit="return false"><label>Navn<input name="navn" required></label><label>Adresse<input name="adresse"></label><label>Fast rute<select name="rute_id" id="routeSelect" required></select></label><label>Prioritet<select name="prioritet"><option>Lav</option><option>Høj</option><option>VIP</option><option>Spare</option><option>Kun sne</option></select></label><label>Noter<input name="noter"></label><button>Opret sted</button></form><div class="place-search"><label>Søg efter pladser<input id="placeSearch" type="search" placeholder="Navn, adresse, rute eller prioritet" autocomplete="off"></label><p class="muted" id="placeSearchCount" role="status"></p></div><div id="placeList"></div></section></div><footer>Dansk-Snerydning ApS · Ruter, pladsgennemgang og GPS, driftsoverblik og fakturering · V33</footer></main><script>
 "use strict";
 const SUPABASE_URL = "https://nqssabmjjseuheqxnwnx.supabase.co";
 const KEY = "sb_publishable_99N9ap4zf13_b55Y7tAHBQ_C0TIQwrm";
@@ -441,6 +482,7 @@ let editingVehicleId='',vehicleBusy=false;
 let editingEmployeeId='',employeeBusy=false,checkingEmployeeProfile=false;
 let draftBase='',draft=new Map(),assigning=false,assignmentEdit=null,draftPriority='all',sourcePriority='all',ownTourChecking=false;
 let reviewRouteId='',reviewPlaceId='',reviewDirty=false,reviewSaving=false;
+let reviewMovePanel=null,reviewOrderEpoch=0;
 let tourTrashBusy=false,tourTrashEpoch=0;
 let cache={employees:[],vehicles:[],routes:[],places:[],assignments:[],archivedTours:[],busy:[],snapshots:[],work:[]};
 function fail(e){return e?.message||'Der opstod en fejl.'}
@@ -496,7 +538,7 @@ function resetPrivate(){
   closeRouteEditor();routeEditMessage('');
   closeVehicleEditor();$('vehicleArchiveList').replaceChildren();$('vehicleArchive').open=false;vehicleMessage('');$('vehicleCreatePanel').open=true;
   closeEmployeeEditor();$('employeeArchiveList').replaceChildren();$('employeeArchive').open=false;employeeMessage('');
-  clearRoadDraft(true);resetSavedRoadMaps();resetBilling();resetApacta();resetFleetPrivate();clearLocalGps();resetMapPrivate();pushStatus('');loadId++;resetAssignmentDraft();assignMessage('');reviewRouteId='';reviewPlaceId='';reviewDirty=false;reviewMessage('');show('reviewPanel',false);show('reviewEditor',false);profile=null;currentPage=null;cache={employees:[],vehicles:[],routes:[],places:[],assignments:[],archivedTours:[],busy:[],snapshots:[],work:[]};
+  clearRoadDraft(true);resetSavedRoadMaps();resetBilling();resetApacta();resetFleetPrivate();clearLocalGps();resetMapPrivate();pushStatus('');loadId++;resetAssignmentDraft();assignMessage('');reviewRouteId='';reviewPlaceId='';reviewDirty=false;reviewMovePanel=null;reviewOrderEpoch++;reviewSaving=false;reviewOrderMessage('');show('reviewMovePanel',false);reviewMessage('');show('reviewPanel',false);show('reviewEditor',false);profile=null;currentPage=null;cache={employees:[],vehicles:[],routes:[],places:[],assignments:[],archivedTours:[],busy:[],snapshots:[],work:[]};
   $('placeSearch').value='';$('reviewSearch').value='';$('placeSearchCount').textContent='';$('reviewSearchCount').textContent='';
   for(const id of ['employeeList','vehicleList','routeList','placeList','assignmentList','workerList','counts','draftList','sourceList','reviewList'])$(id).replaceChildren();
   for(const id of ['employeeForm','vehicleForm','routeForm','placeForm','assignForm','loginForm','recoveryForm','reviewForm'])$(id).reset();
@@ -1281,10 +1323,21 @@ for(const [id,table] of [['routeForm','ruter'],['placeForm','steder']]){
   formWork(id,async f=>{mustAdmin();const {error}=await db.from(table).insert(formData(f));if(error)throw error;f.reset();if(await refresh())message('Gemt.',true);},message);
 }
 function placesForRoute(id){
-  return cache.places.filter(p=>p.rute_id===id).sort((a,b)=>{
+  return cache.places.filter(p=>p.rute_id===id&&!p.slettet_tid).sort((a,b)=>{
+    // Before V33 migration, retain the previous imported ordering. After migration,
+    // new unnumbered places follow the saved sequence, with UUID as stable tie-break.
+    const byId=String(a.id)<String(b.id)?-1:String(a.id)>String(b.id)?1:0;
+    if('ds_rute_raekkefoelge' in a && 'ds_rute_raekkefoelge' in b){
+      return (a.ds_rute_raekkefoelge??Number.MAX_SAFE_INTEGER)-(b.ds_rute_raekkefoelge??Number.MAX_SAFE_INTEGER)||byId;
+    }
     const x=a.import_raekkefoelge??Number.MAX_SAFE_INTEGER,y=b.import_raekkefoelge??Number.MAX_SAFE_INTEGER;
-    return x-y||String(a.navn).localeCompare(String(b.navn),'da')||String(a.id).localeCompare(String(b.id));
+    return x-y||String(a.navn).localeCompare(String(b.navn),'da')||byId;
   });
+}
+function placeReviewApproved(p){return p.gennemgaaet===true&&p.kort_godkendt===true&&hasPin(p);}
+function routeReviewSummary(rid){
+  const ps=placesForRoute(rid),total=ps.length,done=ps.filter(placeReviewApproved).length;
+  return {ps,total,done,details:ps.filter(p=>p.gennemgaaet===true).length,maps:ps.filter(p=>p.kort_godkendt===true&&hasPin(p)).length,complete:total>0&&done===total};
 }
 function reviewMessage(t,ok=false){$('reviewMsg').textContent=t;$('reviewMsg').className=ok?'success':'error';}
 function routeEditMessage(t,ok=false){for(const id of ['routeEditStatus','routeEditMsg']){$(id).textContent=t;$(id).className=ok?'success':'error';}}
@@ -1326,18 +1379,24 @@ $('routeEditCancel').onclick=()=>{if(!routeEditBusy){closeRouteEditor();routeEdi
 formWork('routeEditForm',saveRouteEdit,routeEditMessage);
 function renderRouteReviewList(){
   const el=$('routeList');el.replaceChildren();
-  if(!cache.routes.length)el.append(create('p','Ingen ruter endnu.','muted'));
-  for(const r of cache.routes){
-    const ps=placesForRoute(r.id),done=ps.filter(p=>p.gennemgaaet).length;
-    const card=create('article',undefined,'card review-route');
-    if(/^#[0-9a-f]{6}$/i.test(r.farve||''))card.style.borderLeftColor=r.farve;
-    const info=create('div');info.append(create('h3',r.navn),create('p',done+' af '+ps.length+' pladser gennemgået · '+ps.filter(p=>p.kort_godkendt&&hasPin(p)).length+' kort godkendt','muted'),create('p','Samlet arbejdsareal: '+totalArea(ps),'muted'));
-    const swatch=create('span',undefined,'route-color-swatch');swatch.style.background=/^#[0-9a-f]{6}$/i.test(r.farve||'')?r.farve:'#205da8';
-    const colorRow=create('div',undefined,'route-color-row');colorRow.append(swatch,create('span','Rutefarve','muted'));info.append(colorRow);
-    const actions=create('div',undefined,'route-card-actions');
-    const edit=create('button','Redigér rute','secondary');edit.type='button';edit.onclick=()=>openRouteEditor(r);
-    const b=create('button','Gennemgå pladser');b.type='button';b.onclick=()=>openReview(r.id);
-    actions.append(edit,b);card.append(info,actions);el.append(card);
+  const routes=cache.routes.map(r=>({r,s:routeReviewSummary(r.id)}));
+  for(const [key,title,desc] of [['pending','Mangler gennemgang','Ruter med mindst én plads, der mangler kontrol eller kortgodkendelse.'],['approved','Godkendte ruter','Alle pladser er gennemgået, og alle kortplaceringer er godkendt.']]){
+    const approved=key==='approved',rows=routes.filter(x=>x.s.complete===approved);
+    const group=create('div',undefined,'route-review-group '+key),head=create('div',undefined,'split');
+    head.append(create('h3',title),create('span',String(rows.length),'group-count'));group.append(head,create('p',desc,'group-intro'));
+    if(!rows.length)group.append(create('p',approved?'Ingen færdigkontrollerede ruter endnu.':'Ingen ruter mangler gennemgang.','muted'));
+    for(const {r,s} of rows){
+      const card=create('article',undefined,'route-review-card'+(r.id===reviewRouteId?' is-open':''));
+      card.style.borderLeftColor=/^#[0-9a-f]{6}$/i.test(r.farve||'')?r.farve:'#205da8';
+      const row=create('div',undefined,'split');row.append(create('h4',r.navn),create('span',s.complete?'✓ Godkendt':s.total?(s.total-s.done)+' mangler':'Ingen pladser','review-status-tag'+(s.complete?' complete':'')));
+      const bar=create('div',undefined,'review-progress'),fill=create('span');fill.style.width=(s.total?100*s.done/s.total:0)+'%';bar.append(fill);bar.setAttribute('role','progressbar');bar.setAttribute('aria-label','Godkendte pladser');bar.setAttribute('aria-valuenow',String(s.done));bar.setAttribute('aria-valuemin','0');bar.setAttribute('aria-valuemax',String(s.total||1));
+      card.append(row,create('p',s.done+' af '+s.total+' pladser godkendt'),bar,create('p',s.details+' oplysninger gennemgået · '+s.maps+' kort godkendt','muted'),create('p','Arbejdsareal: '+totalArea(s.ps),'muted'));
+      const actions=create('div',undefined,'route-card-actions');
+      const b=create('button',s.complete?'Åbn rute':s.done?'Fortsæt gennemgang':'Gennemgå rute');b.type='button';b.disabled=reviewSaving;b.onclick=()=>openReview(r.id);
+      const edit=create('button','Redigér navn/farve','secondary');edit.type='button';edit.onclick=()=>openRouteEditor(r);
+      actions.append(b,edit);card.append(actions);group.append(card);
+    }
+    el.append(group);
   }
   options('reviewRoute',cache.routes,'Vælg fast rute');
   if(reviewRouteId)$('reviewRoute').value=reviewRouteId;
@@ -1369,9 +1428,9 @@ function canLeaveReview(){return !reviewSaving&&(!reviewDirty||confirm('Du har u
 function openReview(rid,pid){
   if(!admin()||!canLeaveReview())return;
   if(!cache.routes.some(r=>r.id===rid))return;
-  reviewRouteId=rid;$('reviewSearch').value='';const ps=placesForRoute(rid);
-  reviewPlaceId=ps.some(p=>p.id===pid)?pid:(ps.find(p=>!p.gennemgaaet)||ps[0])?.id||'';
-  reviewDirty=false;reviewMessage('');page('routes');renderReview(true);
+  reviewRouteId=rid;reviewMovePanel=null;reviewOrderMessage('');$('reviewSearch').value='';const ps=placesForRoute(rid);
+  reviewPlaceId=ps.some(p=>p.id===pid)?pid:(ps.find(p=>!placeReviewApproved(p))||ps[0])?.id||'';
+  reviewDirty=false;reviewMessage('');page('routes');renderRouteReviewList();renderReview(true);
   if($('reviewPanel').scrollIntoView)$('reviewPanel').scrollIntoView({block:'start',behavior:'smooth'});
 }
 function selectReviewPlace(pid){
@@ -1380,17 +1439,100 @@ function selectReviewPlace(pid){
   if(!placesForRoute(reviewRouteId).some(p=>p.id===pid))return;
   reviewPlaceId=pid;reviewDirty=false;reviewMessage('');renderReview(true);
 }
+function reviewOrderMessage(t,ok=false){$('reviewOrderMsg').textContent=t;$('reviewOrderMsg').className=ok?'success':'error';}
+function reviewOrderReady(){
+  if(!admin()||reviewSaving||!reviewRouteId)return false;
+  if(reviewDirty||drawing.length){reviewOrderMessage('Gem ændringer til pladsen, eller afslut tegningen, før du ændrer ruten.');return false;}
+  const ps=placesForRoute(reviewRouteId);
+  if(ps.some(p=>!Object.prototype.hasOwnProperty.call(p,'ds_rute_raekkefoelge'))){reviewOrderMessage('Kør først 16-rutegennemgang-V33.sql i Supabase, og opdater siden.');return false;}
+  return true;
+}
+function reviewOrderButton(label,title,disabled,fn){
+  const b=create('button',label,'secondary');b.type='button';b.title=title;b.setAttribute('aria-label',title);b.disabled=disabled||reviewSaving;b.onclick=fn;return b;
+}
+function openReviewMovePanel(pid,mode){
+  if(!reviewOrderReady())return;
+  reviewMovePanel={pid,mode,value:''};reviewOrderMessage('');renderReviewMatches();
+  const panel=$('reviewMovePanel');if(panel.scrollIntoView)panel.scrollIntoView({block:'nearest',behavior:'smooth'});
+}
+function renderReviewMovePanel(){
+  const box=$('reviewMovePanel');box.replaceChildren();
+  const state=reviewMovePanel,all=placesForRoute(reviewRouteId),p=state&&all.find(x=>x.id===state.pid);
+  if(!state||!p){reviewMovePanel=null;show('reviewMovePanel',false);return;}
+  show('reviewMovePanel',true);
+  const transfer=state.mode==='transfer',title=create('strong',transfer?'Overfør til anden rute':'Flyt til en ny placering');
+  const label=create('label',transfer?'Modtagerrute':'Ny placering'),select=create('select');select.setAttribute('aria-label',transfer?'Modtagerrute':'Ny placering');
+  const rows=transfer?cache.routes.filter(r=>r.id!==reviewRouteId&&r.aktiv!==false).map(r=>[r.id,r.navn+' · '+placesForRoute(r.id).length+' pladser']):all.map((x,i)=>[String(i),String(i+1)+' · '+x.navn]);
+  const placeholder=create('option',transfer?'Vælg rute':'Vælg placering');placeholder.value='';select.append(placeholder);
+  for(const [val,txt] of rows){const o=create('option',txt);o.value=val;select.append(o);}
+  const pos=all.findIndex(x=>x.id===p.id);select.value=state.value||(transfer?'':String(pos));select.disabled=reviewSaving||!rows.length;
+  const actions=create('div',undefined,'review-actions');
+  const save=create('button',transfer?'Overfør plads':'Gem placering');save.type='button';
+  const setDisabled=()=>{save.disabled=reviewSaving||!select.value||(!transfer&&Number(select.value)===pos);};setDisabled();
+  select.onchange=()=>{state.value=select.value;setDisabled();};
+  save.onclick=()=>{if(!select.value)return;if(transfer)changeFixedRouteOrder(p.id,null,select.value);else changeFixedRouteOrder(p.id,Number(select.value));};
+  const cancel=reviewOrderButton('Annullér','Annullér ændring',false,()=>{reviewMovePanel=null;renderReviewMatches();});
+  label.append(select);actions.append(save,cancel);
+  box.append(title,create('p',p.navn+' · '+routeName(reviewRouteId)),label,actions);
+  if(transfer)box.append(create('p',rows.length?'Pladsen sættes sidst på den nye rute. GPS, tegninger, godkendelser og sagsnummer følger med.':'Der er ingen andre aktive ruter at overføre til.','muted'));
+}
 function renderReviewMatches(){
   if(!admin()||!reviewRouteId)return;
   const all=placesForRoute(reviewRouteId),ps=all.filter(p=>matchesPlace(p,$('reviewSearch').value));
   $('reviewSearchCount').textContent=ps.length+' af '+all.length+' pladser';
-  const box=$('reviewList');box.replaceChildren();
+  const box=$('reviewList'),scroll=box.scrollTop;box.replaceChildren();
   for(const p of ps){
+    const i=all.findIndex(x=>x.id===p.id),approved=placeReviewApproved(p);
+    const row=create('div',undefined,'review-place-row'+(p.id===reviewPlaceId?' selected':''));
     const b=create('button',undefined,'review-item'+(p.id===reviewPlaceId?' active':''));b.type='button';b.disabled=reviewSaving;b.style.borderLeftColor=colorFor(p);
-    b.append(create('strong',(p.gennemgaaet?'✓ ':'')+p.navn),create('p',(p.adresse||'Adresse mangler')+' · '+(p.prioritet||'Ikke angivet')),create('p',(p.gennemgaaet?'Gennemgået':'Ikke gennemgået')+' · '+mapStatus(p)+' · '+areaLabel(p),'muted'));
-    b.onclick=()=>selectReviewPlace(p.id);box.append(b);
+    b.append(create('strong',(i+1)+'. '+p.navn),create('p',(p.adresse||'Adresse mangler')+' · '+(p.prioritet||'Ikke angivet')),create('span',approved?'✓ Godkendt':!p.gennemgaaet?'Mangler gennemgang':'Mangler kortgodkendelse','review-status-tag'+(approved?' complete':'')),create('p',mapStatus(p)+' · '+areaLabel(p),'muted'));
+    b.onclick=()=>selectReviewPlace(p.id);
+    const actions=create('div',undefined,'review-order-actions');
+    const up=reviewOrderButton('↑','Flyt '+p.navn+' én plads op',i===0,()=>changeFixedRouteOrder(p.id,i-1));
+    const down=reviewOrderButton('↓','Flyt '+p.navn+' én plads ned',i===all.length-1,()=>changeFixedRouteOrder(p.id,i+1));
+    const move=reviewOrderButton('Flyt til nr.','Vælg ny placering for '+p.navn,all.length<2,()=>openReviewMovePanel(p.id,'position'));
+    const transfer=reviewOrderButton('Overfør','Overfør '+p.navn+' til en anden fast rute',!cache.routes.some(r=>r.id!==reviewRouteId&&r.aktiv!==false),()=>openReviewMovePanel(p.id,'transfer'));
+    move.setAttribute('aria-expanded',String(reviewMovePanel?.pid===p.id&&reviewMovePanel.mode==='position'));transfer.setAttribute('aria-expanded',String(reviewMovePanel?.pid===p.id&&reviewMovePanel.mode==='transfer'));
+    actions.append(up,down,move,transfer);row.append(b,actions);box.append(row);
   }
   if(!ps.length)box.append(create('p',all.length?'Ingen pladser matcher søgningen.':'Denne rute har ingen pladser.','muted'));
+  box.scrollTop=scroll;renderReviewMovePanel();
+}
+async function changeFixedRouteOrder(pid,index,target=null){
+  if(!reviewOrderReady())return;
+  const rid=reviewRouteId,uid=profile.id,all=placesForRoute(rid),i=all.findIndex(p=>p.id===pid);
+  if(i<0)return;
+  const p=all[i],ids=all.map(x=>x.id),next=ids.slice();next.splice(i,1);
+  let targetIds=null;
+  if(target){
+    if(target===rid||!cache.routes.some(r=>r.id===target&&r.aktiv!==false))return;
+    targetIds=placesForRoute(target).map(x=>x.id);
+    if(!confirm('Overfør "'+p.navn+'" fra '+routeName(rid)+' til '+routeName(target)+'? Pladsen flyttes permanent; GPS, tegninger og godkendelser bevares.'))return;
+  }else{
+    if(!Number.isInteger(index)||index<0||index>=ids.length||index===i)return;
+    next.splice(index,0,pid);
+  }
+  const epoch=++reviewOrderEpoch,current=()=>profile?.id===uid&&admin()&&epoch===reviewOrderEpoch;
+  const controls=['reviewRoute','closeReview','saveReview','confirmReview','deleteReviewPlace','prevPlace','nextPlace','reviewName','reviewAddress','reviewPriority','reviewNotes','reviewDone','reviewWidth'];
+  reviewSaving=true;for(const id of controls)$(id).disabled=true;
+  lookupSerial++;$('addressResults').replaceChildren();updateMapControls();drawMapDraft();renderRouteReviewList();renderReviewMatches();
+  reviewOrderMessage(target?'Overfører plads…':'Gemmer rækkefølge…',true);
+  try{
+    const {error}=await db.rpc('ds_v33_gem_ruteorden',{p_fra_rute:rid,p_forventet_fra:ids,p_ny_fra:next,p_sted_id:target?pid:null,p_til_rute:target,p_forventet_til:targetIds});
+    if(error){if(['PGRST202','42883'].includes(error.code))throw Error('Kør først 16-rutegennemgang-V33.sql i Supabase og opdater siden.');throw error;}
+    if(!current())return;
+    // Update only after the database confirms; existing geometries, notes,
+    // case IDs and approval flags remain the very same records.
+    for(const [j,id] of next.entries()){const record=cache.places.find(x=>x.id===id);if(record)record.ds_rute_raekkefoelge=j+1;}
+    if(target){for(const [j,id] of [...targetIds,pid].entries()){const record=cache.places.find(x=>x.id===id);if(record){record.ds_rute_raekkefoelge=j+1;if(id===pid)record.rute_id=target;}}
+      if(reviewPlaceId===pid){reviewPlaceId=next[Math.min(i,next.length-1)]||'';reviewDirty=false;}
+    }
+    reviewMovePanel=null;
+    const ok=await refresh();if(!current())return;
+    if(!ok){renderAdmin();reviewOrderMessage('Ændringen er gemt. Opdater siden for at hente de nyeste oplysninger.',true);}
+    else reviewOrderMessage(target?'Pladsen er overført til '+routeName(target)+'.':'Rækkefølgen er gemt.',true);
+  }catch(e){if(current())reviewOrderMessage(fail(e));}
+  finally{if(current()){reviewSaving=false;for(const id of controls)$(id).disabled=false;renderRouteReviewList();renderReview(false);if(reviewPlaceId){updateMapControls();drawMapDraft();}}}
 }
 $('reviewSearch').oninput=renderReviewMatches;
 
@@ -1399,9 +1541,9 @@ function renderReview(fill){
   if(!cache.routes.some(r=>r.id===reviewRouteId)){reviewRouteId='';reviewPlaceId='';show('reviewPanel',false);return;}
   show('reviewPanel',true);$('reviewRoute').value=reviewRouteId;
   $('reviewHeading').textContent=routeName(reviewRouteId)+' – gennemgå pladser';
-  const ps=placesForRoute(reviewRouteId),done=ps.filter(p=>p.gennemgaaet).length;
+  const {ps,done,total}=routeReviewSummary(reviewRouteId);
   if(!ps.some(p=>p.id===reviewPlaceId)){reviewPlaceId=ps[0]?.id||'';fill=true;reviewDirty=false;}
-  $('reviewProgressText').textContent=done+' af '+ps.length+' gennemgået · '+totalArea(ps);$('reviewProgressBar').style.width=(ps.length?100*done/ps.length:0)+'%';
+  $('reviewProgressText').textContent=done+' af '+total+' pladser godkendt · '+totalArea(ps);$('reviewProgressBar').style.width=(total?100*done/total:0)+'%';
   renderReviewMatches();
   const i=ps.findIndex(p=>p.id===reviewPlaceId);$('reviewPosition').textContent=i<0?'':('Plads '+(i+1)+' af '+ps.length);
   show('reviewEditor',i>=0);
@@ -1416,7 +1558,7 @@ function renderReview(fill){
   }
 }
 $('reviewRoute').onchange=()=>{const rid=$('reviewRoute').value;if(rid!==reviewRouteId){openReview(rid);$('reviewRoute').value=reviewRouteId;}};
-$('closeReview').onclick=()=>{if(canLeaveReview()){reviewRouteId='';reviewPlaceId='';reviewDirty=false;$('reviewForm').reset();show('reviewPanel',false);}};
+$('closeReview').onclick=()=>{if(canLeaveReview()){reviewRouteId='';reviewPlaceId='';reviewDirty=false;reviewMovePanel=null;reviewOrderMessage('');$('reviewForm').reset();show('reviewPanel',false);renderRouteReviewList();}};
 for(const id of ['reviewName','reviewAddress','reviewPriority','reviewNotes','reviewDone','reviewWidth']){$(id).oninput=()=>{reviewDirty=true;if(id==='reviewWidth')updateMapControls();if(id==='reviewAddress'){lookupSerial++;$('addressResults').replaceChildren();mapDraft.approved=false;updateMapControls();}};$(id).onchange=$(id).oninput;}
 $('prevPlace').onclick=()=>{const ps=placesForRoute(reviewRouteId),i=ps.findIndex(p=>p.id===reviewPlaceId);if(i>0)selectReviewPlace(ps[i-1].id);};
 $('nextPlace').onclick=()=>{const ps=placesForRoute(reviewRouteId),i=ps.findIndex(p=>p.id===reviewPlaceId);if(i>=0&&i<ps.length-1)selectReviewPlace(ps[i+1].id);};
@@ -1443,7 +1585,7 @@ async function savePlaceReview(andNext){
     if(!reloaded&&profile?.id===uid){reviewMessage('Pladsen er gemt. Opdater siden for at se det nye areal.',true);return;}
     if(profile?.id===uid)reviewMessage(andNext&&!next?'Gemt. Du er nået til sidste plads på ruten.':'Pladsen er gemt.',true);
   }catch(err){if(profile?.id===uid)reviewMessage(fail(err));}
-  finally{reviewSaving=false;for(const id of controls)$(id).disabled=false;if(profile?.id===uid){renderAllPlaces();renderReview(false);updateMapControls();drawMapDraft();}}
+  finally{reviewSaving=false;for(const id of controls)$(id).disabled=false;if(profile?.id===uid){renderRouteReviewList();renderAllPlaces();renderReview(false);updateMapControls();drawMapDraft();}}
 }
 $('reviewForm').onsubmit=e=>{e.preventDefault();return savePlaceReview(false);};
 $('confirmReview').onclick=()=>savePlaceReview(true);
@@ -1473,7 +1615,7 @@ async function deletePlace(pid,fromReview){
   }catch(err){if(profile?.id===uid)report(fail(err));}
   finally{
     reviewSaving=false;for(const id of controls)$(id).disabled=false;
-    if(profile?.id===uid){renderAllPlaces();renderReview(removed&&ownReview);updateMapControls();drawMapDraft();}
+    if(profile?.id===uid){renderRouteReviewList();renderAllPlaces();renderReview(removed&&ownReview);updateMapControls();drawMapDraft();}
   }
 }
 $('deleteReviewPlace').onclick=()=>deletePlace(reviewPlaceId,true);
