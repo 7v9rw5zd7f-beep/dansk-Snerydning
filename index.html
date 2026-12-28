@@ -645,7 +645,7 @@ button{font-weight:650;transition:box-shadow .15s,filter .15s;background-image:l
 <label>Arbejdsudstyr<select name="type" id="vehicleNewType"><option>Sti-maskine</option><option>Kun sneskraber</option><option>Traktor med plov</option><option>Traktor med plov og salter</option><option>Saltbil</option></select></label>
 <label>Rutetype<select name="ruteprofil" id="vehicleNewProfile" required><option value="">Vælg rutetype</option><option value="traktor">Traktor (traktorregler)</option><option value="bil">Bil (bilregler)</option></select></label>
 <p class="muted vehicle-hint">Bruges som grundlag for fremtidig beregning af rute og køretid.</p>
-<label>Kortsymbol<select name="kort_emoji" id="vehicleNewEmoji"><option value="">Automatisk efter rutetype</option><option value="🚜">🚜 Traktor</option><option value="🚗">🚗 Bil</option><option value="🚙">🚙 Terrængående bil</option><option value="🛻">🛻 Pickup</option><option value="🚐">🚐 Varevogn</option><option value="🚚">🚚 Lastbil</option><option value="🚛">🚛 Tung lastbil</option></select></label>
+<label>Kortsymbol<select name="kort_emoji" id="vehicleNewEmoji"><option value="">Automatisk efter rutetype</option><option value="gummiged">Gummiged (hjullæsser)</option><option value="🚜">🚜 Traktor</option><option value="🚗">🚗 Bil</option><option value="🚙">🚙 Terrængående bil</option><option value="🛻">🛻 Pickup</option><option value="🚐">🚐 Varevogn</option><option value="🚚">🚚 Lastbil</option><option value="🚛">🚛 Tung lastbil</option></select></label>
 <label>Maskinfarve<select name="kort_farve" id="vehicleNewColor"><option value="">Automatisk efter maskinens navn</option><option value="groen">🟢 Grøn</option><option value="blaa">🔵 Blå</option><option value="roed">🔴 Rød</option><option value="gul">🟡 Gul</option></select></label>
 <div class="vehicle-preview"><span id="vehicleNewPreview" class="vehicle-emoji"></span><span class="muted">Selve maskinen skifter farve på live-kortet.</span></div><button type="submit">Opret køretøj</button></form></details>
 <p id="vehicleMsg" role="status" aria-live="polite"></p>
@@ -654,7 +654,7 @@ button{font-weight:650;transition:box-shadow .15s,filter .15s;background-image:l
 <label>Arbejdsudstyr<select name="type" id="vehicleEditType"><option>Sti-maskine</option><option>Kun sneskraber</option><option>Traktor med plov</option><option>Traktor med plov og salter</option><option>Saltbil</option></select></label>
 <label>Rutetype<select name="ruteprofil" id="vehicleEditProfile" required><option value="">Vælg rutetype</option><option value="traktor">Traktor (traktorregler)</option><option value="bil">Bil (bilregler)</option></select></label>
 <p class="muted vehicle-hint">Bruges som grundlag for fremtidig beregning af rute og køretid.</p>
-<label>Kortsymbol<select name="kort_emoji" id="vehicleEditEmoji"><option value="">Automatisk efter rutetype</option><option value="🚜">🚜 Traktor</option><option value="🚗">🚗 Bil</option><option value="🚙">🚙 Terrængående bil</option><option value="🛻">🛻 Pickup</option><option value="🚐">🚐 Varevogn</option><option value="🚚">🚚 Lastbil</option><option value="🚛">🚛 Tung lastbil</option></select></label>
+<label>Kortsymbol<select name="kort_emoji" id="vehicleEditEmoji"><option value="">Automatisk efter rutetype</option><option value="gummiged">Gummiged (hjullæsser)</option><option value="🚜">🚜 Traktor</option><option value="🚗">🚗 Bil</option><option value="🚙">🚙 Terrængående bil</option><option value="🛻">🛻 Pickup</option><option value="🚐">🚐 Varevogn</option><option value="🚚">🚚 Lastbil</option><option value="🚛">🚛 Tung lastbil</option></select></label>
 <label>Maskinfarve<select name="kort_farve" id="vehicleEditColor"><option value="">Automatisk efter maskinens navn</option><option value="groen">🟢 Grøn</option><option value="blaa">🔵 Blå</option><option value="roed">🔴 Rød</option><option value="gul">🟡 Gul</option></select></label>
 <div class="vehicle-preview"><span id="vehicleEditPreview" class="vehicle-emoji"></span><span class="muted">Selve maskinen skifter farve på live-kortet.</span></div><button type="submit">Gem ændringer</button></form><p id="vehicleEditMsg" role="status" aria-live="polite"></p></div>
 <h3>Aktive køretøjer</h3><div id="vehicleList"></div>
@@ -965,7 +965,7 @@ async function checkEmployeeProfile(){
     }else if(data.navn!==profile.navn){profile=data;$('who').textContent=data.navn+' · '+(admin()?'Administrator':'Medarbejder');}
   }catch{}finally{checkingEmployeeProfile=false;}
 }
-const vehicleIcons=['🚜','🚗','🚙','🛻','🚐','🚚','🚛'];
+const vehicleIcons=['gummiged','🚜','🚗','🚙','🛻','🚐','🚚','🚛'];
 function vehicleEmoji(v={}){
   if(vehicleIcons.includes(v.kort_emoji))return v.kort_emoji;
   if(v.ruteprofil==='traktor')return '🚜';
@@ -979,6 +979,7 @@ function validVehicleColor(value){return typeof value==='string'&&Object.hasOwn(
 function vehicleColor(v={}){
   if(validVehicleColor(v.kort_farve))return vehicleColors[v.kort_farve];
   const name=String(v.navn||'').toLowerCase();
+  if(v.kort_emoji==='gummiged')return vehicleColors.gul;
   return /case/.test(name)?vehicleColors.roed:/john deere|fendt/.test(name)?vehicleColors.groen:/new holland|ford/.test(name)?vehicleColors.blaa:'#334e75';
 }
 /* Farvelæg selve maskinens karrosseri i stedet for emojiens baggrund.
@@ -988,6 +989,9 @@ function vehicleIconMarkup(symbol,color){
   const tyre=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#243040" stroke="#111827" stroke-width="1"/><circle cx="${x}" cy="${y}" r="${r*.44}" fill="#cbd5e1" stroke="#64748b" stroke-width=".7"/>`;
   let body='';
   switch(symbol){
+    case 'gummiged':
+      body=`<path d="M3 23V13h13l5 5h10v9H3z" fill="${paint}"/><path d="M15 19V5h12l4 14z" fill="${paint}"/><path d="M18 8h7l3 9H18z" fill="#dbeafe"/><path d="M14 5h14" stroke="#243040" stroke-width="2"/><path d="M29 20l8-10 6 13" fill="none" stroke="${paint}" stroke-width="4"/><path d="M36 13l6 10" stroke="#243040" stroke-width="1"/><path d="M39 21l8 3-2 6h-7z" fill="${paint}"/>${tyre(10,26,6)}${tyre(29,26,6)}`;
+      break;
     case '🚜':
       body=`<path d="M7 21V10h14l4 4v5h14l4 4v4H6z" fill="${paint}"/><path d="M10 10V4h13l4 4v11H10z" fill="${paint}"/><path d="M13 7h8l3 3v6H13z" fill="#dbeafe"/><path d="M8 4h16" stroke="#243040" stroke-width="2.1"/><path d="M33 18v-6h2v6" fill="#475569"/><path d="M28 21h11" stroke="#ffffff" opacity=".65"/><path d="M40 23h3v3h-3z" fill="#f8fafc"/>${tyre(12,25,7)}${tyre(36,26,4.7)}`;
       break;
