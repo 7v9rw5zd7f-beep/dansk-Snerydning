@@ -3379,7 +3379,7 @@ function pushStatus(t,enabled=false){$('pushStatus').textContent=t;show('pushDis
 async function pushCall(action,extra={}){
   const {data:{session},error}=await db.auth.getSession();
   if(error||!session?.access_token)throw Error('Log ind igen.');
-  return call('notifikation',{action,...extra},session.access_token);
+  return call('notifikiation',{action,...extra},session.access_token);
 }
 function decodeKey(s){const a=s.replace(/-/g,'+').replace(/_/g,'/');return Uint8Array.from(atob(a+'='.repeat((4-a.length%4)%4)),c=>c.charCodeAt(0));}
 async function checkPush(){
@@ -3398,21 +3398,28 @@ $('pushEnable').onclick=async()=>{
   if(!profile)return;
   if(!pushSupported()){await checkPush();return;}
   const uid=profile.id;$('pushEnable').disabled=true;$('pushDisable').disabled=true;
+  let pushStep='telefonens tilladelse';
   try{
     // Tilladelsen skal anmodes direkte under brugerens tryk (især på iPhone).
     const permission=await Notification.requestPermission();
     if(permission!=='granted')throw Error('Tillad telefonbeskeder i telefonens indstillinger.');
-    const r=await pushReg(),key=await pushCall('public-key');
+    pushStep='appens beskedtjeneste';
+    const r=await pushReg();
+    pushStep='forbindelse til notifikationsserveren';
+    const key=await pushCall('public-key');
     if(profile?.id!==uid)throw Error('Login er ændret.');
+    pushStep='registrering hos telefonens beskedtjeneste';
+    if(typeof key.publicKey!=='string'||!key.publicKey)throw Error('Serveren returnerede ikke en gyldig beskednøgle.');
     const bytes=decodeKey(key.publicKey);
     let sub=await r.pushManager.getSubscription();
     const old=sub?.options?.applicationServerKey;
     if(sub&&old&&Array.from(new Uint8Array(old)).join(',')!==Array.from(bytes).join(',')){await sub.unsubscribe();sub=null;}
     if(!sub)sub=await r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:bytes});
     if(profile?.id!==uid){await sub.unsubscribe();return;}
+    pushStep='registrering på notifikationsserveren';
     await pushCall('subscribe',{subscription:sub.toJSON()});
     if(profile?.id===uid)pushStatus('Telefonbeskeder er aktiveret på denne enhed.',true);
-  }catch(e){if(profile?.id===uid)pushStatus('Beskeder ikke aktiveret: '+fail(e));}
+  }catch(e){if(profile?.id===uid)pushStatus('Beskeder ikke aktiveret ('+pushStep+'): '+fail(e));}
   finally{$('pushEnable').disabled=false;$('pushDisable').disabled=false;}
 };
 async function disablePush(){
