@@ -41,7 +41,18 @@ button.tile:hover{background:#d3e4f5}button.tile:focus-visible,button:focus-visi
 .review-editor .checkline input{width:21px;height:21px;margin:0;accent-color:#205da8}
 @media(max-width:720px){.review-layout{grid-template-columns:1fr}.review-list{max-height:260px}}
 
-.basemap-switch{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:8px 0}.basemap-switch button{margin:0;padding:9px 13px;font-size:14px;background:#e0eaf5;color:#18324e;border:1px solid #cad9e8}.basemap-switch button[aria-pressed="true"]{background:#205da8;border-color:#205da8;color:#fff}.basemap-status{font-size:13px;margin:5px 0 8px;min-height:1em}.map-box{height:390px;background:#dce7ed;border:1px solid #aebdcd;border-radius:10px;overflow:hidden;isolation:isolate}
+.basemap-switch{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:8px 0}.basemap-switch button{margin:0;padding:9px 13px;font-size:14px;background:#e0eaf5;color:#18324e;border:1px solid #cad9e8}.basemap-switch button[aria-pressed="true"]{background:#205da8;border-color:#205da8;color:#fff}.basemap-status{font-size:13px;margin:5px 0 8px;min-height:1em}
+.vertex-editor{border:1px solid #d5e0ec;background:#f4f8fc;border-radius:10px;padding:10px;margin:8px 0}
+.vertex-editor p{margin:5px 0;color:#43566d;font-size:13px}
+.vertex-editor .map-actions button{margin:0}
+.vertex-editor .map-actions button[aria-pressed=true]{background:#205da8;color:#fff}
+.map-vertex-icon{background:transparent!important;border:0!important;cursor:grab;display:grid;place-items:center}
+.map-vertex-dot{box-sizing:border-box;display:grid;place-items:center;width:22px;height:22px;background:#fff;border:2px solid #205da8;border-radius:50%;color:#18324e;font:bold 10px sans-serif;box-shadow:0 1px 5px #0005}
+.map-vertex-dot.selected{background:#ffdf72;border:3px solid #10243d;color:#10243d;box-shadow:0 0 0 3px #fff9}
+.map-vertex-icon:focus .map-vertex-dot{outline:2px solid #152f59;outline-offset:3px}
+@media(pointer:coarse){.map-vertex-dot{width:26px;height:26px}}
+#mapEditButton[aria-pressed=true]{background:#205da8;color:#fff}
+.map-box{height:390px;background:#dce7ed;border:1px solid #aebdcd;border-radius:10px;overflow:hidden;isolation:isolate}
 #allMap{height:520px}.map-actions{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.map-actions button{margin:0;font-size:14px;padding:10px}
 .map-details{border-top:1px solid #ccdbea;padding-top:16px;margin-top:12px}
 .map-details h3{margin:0 0 7px}.map-details p{margin:6px 0}
@@ -269,10 +280,20 @@ button.tile:hover{background:#d3e4f5}button.tile:focus-visible,button:focus-visi
             <button type="button" id="mapPin">Placér prik</button>
             <button type="button" id="mapLine">Tegn vej</button>
             <button type="button" id="mapArea">Tegn område</button>
+            <button type="button" class="secondary" id="mapEditButton" aria-pressed="false">Redigér tegning</button>
             <button type="button" id="mapFinish">Afslut tegning</button>
-            <button type="button" class="secondary" id="mapUndo">Fortryd punkt</button>
+            <button type="button" class="secondary" id="mapUndo">Fortryd sidste punkt</button>
             <button type="button" class="secondary" id="mapClear">Fjern tegninger</button>
             <button type="button" class="secondary" id="mapRemovePin">Fjern prik</button>
+          </div>
+          <div id="vertexEditor" class="vertex-editor" hidden>
+            <label id="mapEditShapeLabel" hidden>Vælg tegning<select id="mapEditShape"></select></label>
+            <p id="mapVertexInfo" role="status">Vælg et punkt på kortet.</p>
+            <div class="map-actions">
+              <button type="button" id="mapDeleteVertex" class="employee-danger">Slet valgt punkt</button>
+              <button type="button" id="mapInsertVertex" class="secondary" aria-pressed="false">Indsæt punkt efter valgt</button>
+              <button type="button" id="mapUndoEdit" class="secondary">Fortryd redigering</button>
+            </div>
           </div>
           <p id="shapeCount" class="muted"></p>
           <div class="area-info"><strong id="reviewArea">Areal mangler</strong><label for="reviewWidth">Arbejdsbredde for tegnede veje (meter)</label><input type="number" id="reviewWidth" min="0.1" max="100" step="0.1" placeholder="F.eks. 3,5"><p class="muted">Områder måles automatisk. Ved tegnede veje angives den samlede bredde, der skal ryddes. Areal opdateres, når du gemmer.</p></div>
@@ -318,7 +339,7 @@ button.tile:hover{background:#d3e4f5}button.tile:focus-visible,button:focus-visi
 </div></div></div>
 <div class="billing-box"><div class="split"><h2>Apacta-overførsel</h2><button id="apRefresh" type="button" class="secondary">Opdater status</button></div><div class="billing-actions"><button id="apMailTest" type="button" class="secondary">Test mailforbindelse</button></div><p id="apMessage" role="status" class="muted"></p><p id="apCount" class="muted"></p><button id="apClear" type="button" class="secondary">Ryd udvalg</button><div id="apBasket"></div><p class="muted">Et PDF-bilag pr. sag sendes til sagens interne mail. Kontrollér modtagelsen i Apacta. Der oprettes ingen faktura.</p><details><summary><strong>Overførte bilag og fakturastatus</strong></summary><div id="apHistory"></div></details></div>
 </section>
-<section class="page" id="places" hidden><div class="split"><h2>Steder</h2><button type="button" class="secondary" data-page="driveHub">← Kørsel</button></div><form id="placeForm" method="post" onsubmit="return false"><label>Navn<input name="navn" required></label><label>Adresse<input name="adresse"></label><label>Fast rute<select name="rute_id" id="routeSelect" required></select></label><label>Prioritet<select name="prioritet"><option>Lav</option><option>Høj</option><option>VIP</option><option>Spare</option><option>Kun sne</option></select></label><label>Noter<input name="noter"></label><button>Opret sted</button></form><div class="place-search"><label>Søg efter pladser<input id="placeSearch" type="search" placeholder="Navn, adresse, rute eller prioritet" autocomplete="off"></label><p class="muted" id="placeSearchCount" role="status"></p></div><div id="placeList"></div></section></div><footer>Dansk-Snerydning ApS · Ruter, pladsgennemgang og GPS, driftsoverblik og fakturering · V27</footer></main><script>
+<section class="page" id="places" hidden><div class="split"><h2>Steder</h2><button type="button" class="secondary" data-page="driveHub">← Kørsel</button></div><form id="placeForm" method="post" onsubmit="return false"><label>Navn<input name="navn" required></label><label>Adresse<input name="adresse"></label><label>Fast rute<select name="rute_id" id="routeSelect" required></select></label><label>Prioritet<select name="prioritet"><option>Lav</option><option>Høj</option><option>VIP</option><option>Spare</option><option>Kun sne</option></select></label><label>Noter<input name="noter"></label><button>Opret sted</button></form><div class="place-search"><label>Søg efter pladser<input id="placeSearch" type="search" placeholder="Navn, adresse, rute eller prioritet" autocomplete="off"></label><p class="muted" id="placeSearchCount" role="status"></p></div><div id="placeList"></div></section></div><footer>Dansk-Snerydning ApS · Ruter, pladsgennemgang og GPS, driftsoverblik og fakturering · V28</footer></main><script>
 "use strict";
 const SUPABASE_URL = "https://nqssabmjjseuheqxnwnx.supabase.co";
 const KEY = "sb_publishable_99N9ap4zf13_b55Y7tAHBQ_C0TIQwrm";
@@ -1008,7 +1029,7 @@ async function deletePlace(pid,fromReview){
     const {error}=await db.rpc('slet_plads',{p_sted_id:pid});if(error)throw error;
     if(profile?.id!==uid)return;
     removed=true;cache.places=cache.places.filter(x=>x.id!==pid);draft.delete(pid);
-    if(ownReview){reviewDirty=false;reviewPlaceId=next?.id||'';$('reviewSearch').value='';drawing=[];mapMode='';}
+    if(ownReview){reviewDirty=false;reviewPlaceId=next?.id||'';$('reviewSearch').value='';drawing=[];mapMode='';resetVertexEdit();}
     const ok=await refresh();
     if(profile?.id===uid){
       if(!ok){renderAdmin();renderWorker();}
@@ -1024,6 +1045,81 @@ $('deleteReviewPlace').onclick=()=>deletePlace(reviewPlaceId,true);
 const mapCenter=[55.83,9.73];
 const emptyGeo=()=>({type:'FeatureCollection',features:[]});
 let mapDraft={lat:null,lng:null,geo:emptyGeo(),approved:false},drawing=[],mapMode='',editMap=null,overviewMap=null,editLayers=null,overviewLayers=null,lookupSerial=0;
+// V28: edit individual vertices in existing saved shapes or the current drawing.
+let editShapeIndex=-1,selectedVertex=-1,insertVertexArmed=false,vertexUndo=[];
+function resetVertexEdit(){editShapeIndex=-1;selectedVertex=-1;insertVertexArmed=false;vertexUndo=[];}
+const sameMapPoint=(a,b)=>Array.isArray(a)&&Array.isArray(b)&&a[0]===b[0]&&a[1]===b[1];
+function editableShape(index){
+  const g=mapDraft.geo.features[index]?.geometry;
+  // This editor works with the LineStrings and single-ring Polygons created
+  // by these drawing tools. Other stored geometries remain unmodified.
+  if(!g||!['LineString','Polygon'].includes(g.type))return null;
+  const polygon=g.type==='Polygon';
+  if(polygon&&(!Array.isArray(g.coordinates)||g.coordinates.length!==1))return null;
+  const source=polygon?g.coordinates[0]:g.coordinates;
+  if(!Array.isArray(source)||source.some(p=>!Array.isArray(p)||p.length!==2||!validPoint(p[1],p[0])))return null;
+  const points=source.map(p=>p.slice());
+  // Expose the closing corner only once, even in older double-closed rings.
+  if(polygon)while(points.length>1&&sameMapPoint(points[0],points.at(-1)))points.pop();
+  return {index,polygon,points};
+}
+function editableShapeIndexes(){return mapDraft.geo.features.map((_,i)=>i).filter(i=>editableShape(i)!==null);}
+function vertexTarget(){
+  if(mapMode==='edit')return editableShape(editShapeIndex);
+  if(['line','area'].includes(mapMode))return {index:-1,polygon:mapMode==='area',points:drawing};
+  return null;
+}
+function vertexMinimum(target){return target.polygon?3:2;}
+function validEditedPoints(target,points){
+  if(points.length>1900||points.some(p=>!Array.isArray(p)||p.length!==2||!validPoint(p[1],p[0])))return false;
+  // An unfinished drawing is allowed to have fewer than the final minimum.
+  if(target.index<0)return true;
+  return points.length>=vertexMinimum(target)&&new Set(points.map(p=>p.join(','))).size>=vertexMinimum(target);
+}
+function setVertexPoints(target,points){
+  const copy=points.map(p=>p.slice());
+  if(target.index<0){drawing=copy;return;}
+  const geometry=mapDraft.geo.features[target.index].geometry;
+  geometry.coordinates=target.polygon?[copy.length?[...copy,copy[0].slice()]:copy]:copy;
+}
+function commitVertexChange(next,pointIndex){
+  if(!admin()||reviewSaving)return false;
+  const t=vertexTarget();if(!t)return false;
+  if(!validEditedPoints(t,next)){mapNote('Tegningen skal have mindst '+vertexMinimum(t)+' forskellige punkter og højst 1900 punkter.');drawMapDraft();return false;}
+  vertexUndo.push({mode:mapMode,index:t.index,points:t.points.map(p=>p.slice()),selected:selectedVertex});if(vertexUndo.length>25)vertexUndo.shift();
+  setVertexPoints(t,next);selectedVertex=pointIndex;insertVertexArmed=false;markMapDirty();mapNote('Tegningen er rettet. Husk at gemme ændringerne.',true);return true;
+}
+function selectEditableShape(index){
+  if(reviewSaving||mapMode!=='edit'||!editableShape(index))return;
+  editShapeIndex=index;selectedVertex=-1;insertVertexArmed=false;updateMapControls();drawMapDraft();
+}
+function selectMapVertex(index){
+  const t=vertexTarget();if(reviewSaving||!t||index<0||index>=t.points.length)return;
+  selectedVertex=index;insertVertexArmed=false;updateMapControls();drawMapDraft();
+}
+function moveMapVertex(index,lat,lng){
+  const t=vertexTarget();if(reviewSaving||!t||index>=t.points.length||index<0)return;
+  if(!validPoint(lat,lng)){mapNote('Punktet skal ligge inden for Danmark.');drawMapDraft();return;}
+  const p=[lng,lat];if(sameMapPoint(t.points[index],p)){selectMapVertex(index);return;}
+  const next=t.points.map(x=>x.slice());next[index]=p;commitVertexChange(next,index);
+}
+function deleteMapVertex(){
+  const t=vertexTarget();if(reviewSaving||!t||selectedVertex<0||selectedVertex>=t.points.length)return;
+  const next=t.points.filter((_,i)=>i!==selectedVertex);commitVertexChange(next,next.length?Math.min(selectedVertex,next.length-1):-1);
+}
+function armVertexInsert(){
+  const t=vertexTarget();if(reviewSaving||!t||selectedVertex<0||selectedVertex>=t.points.length||t.points.length>=1900)return;
+  insertVertexArmed=!insertVertexArmed;updateMapControls();
+}
+function undoVertexChange(){
+  if(!admin()||reviewSaving||!vertexUndo.length)return;
+  const prev=vertexUndo.at(-1);if(prev.mode!==mapMode)return;
+  const t=prev.index<0?vertexTarget():editableShape(prev.index);
+  if(!t)return;
+  vertexUndo.pop();if(prev.index>=0)editShapeIndex=prev.index;
+  setVertexPoints(t,prev.points);selectedVertex=prev.selected;insertVertexArmed=false;markMapDirty();mapNote('Sidste redigering er fortrudt.',true);
+}
+
 const validPoint=(lat,lng)=>typeof lat==='number'&&typeof lng==='number'&&Number.isFinite(lat)&&Number.isFinite(lng)&&lat>=54&&lat<=58&&lng>=7&&lng<=16;
 const hasPin=p=>validPoint(p.kort_lat,p.kort_lng);
 const mapAvailable=p=>p&&Object.prototype.hasOwnProperty.call(p,'kort_lat');
@@ -1131,7 +1227,7 @@ $('allPhoto').onclick=()=>switchBasemap('allMap','photo');
 $('overviewFleetStreet').onclick=()=>switchBasemap('overviewFleetMap','street');
 $('overviewFleetPhoto').onclick=()=>switchBasemap('overviewFleetMap','photo');
 function resetMapPrivate(){
-  lookupSerial++;mapDraft={lat:null,lng:null,geo:emptyGeo(),approved:false};drawing=[];mapMode='';
+  lookupSerial++;mapDraft={lat:null,lng:null,geo:emptyGeo(),approved:false};drawing=[];mapMode='';resetVertexEdit();
   for(const state of basemapStates.values()){state.generation++;state.token=null;state.tokenUntil=0;}
   basemapStates.clear();
   for(const which of ['reviewMap','allMap','overviewFleetMap']){basemapButtons(which,'street');basemapStatus(which,'');}
@@ -1143,12 +1239,35 @@ function drawMapDraft(){
   if(!editMap)return;
   const L=window.L,p=cache.places.find(x=>x.id===reviewPlaceId),color=colorFor(p||{});
   editLayers.clearLayers();
-  L.geoJSON(mapDraft.geo,{style:{color,weight:5,fillColor:color,fillOpacity:.22}}).addTo(editLayers);
-  if(validPoint(mapDraft.lat,mapDraft.lng)){
-    const marker=L.marker([mapDraft.lat,mapDraft.lng],{draggable:!reviewSaving,icon:L.divIcon({className:'custom-pin',html:'<span style="background:'+color+'"></span>',iconSize:[25,25],iconAnchor:[12,12]})}).addTo(editLayers);
-    marker.on('dragend',()=>{if(reviewSaving)return;const q=marker.getLatLng();setMapPin(q.lat,q.lng);});
+  L.geoJSON(mapDraft.geo,{style:{color,weight:5,fillColor:color,fillOpacity:.22},onEachFeature:(feature,layer)=>{
+    const index=mapDraft.geo.features.indexOf(feature);
+    if(mapMode==='edit'&&editableShape(index))layer.on('click',e=>{
+      if(insertVertexArmed)return;
+      if(e.originalEvent)L.DomEvent.stopPropagation(e.originalEvent);
+      selectEditableShape(index);
+    });
+  }}).addTo(editLayers);
+  if(mapMode==='edit'&&editableShape(editShapeIndex)){
+    L.geoJSON(mapDraft.geo.features[editShapeIndex],{style:{color:'#152f59',weight:3,dashArray:'6 5',fillOpacity:0},interactive:false}).addTo(editLayers);
   }
-  if(drawing.length){const points=drawing.map(([lng,lat])=>[lat,lng]);L.polyline(points,{color,weight:4,dashArray:'6 6'}).addTo(editLayers);points.forEach(pt=>L.circleMarker(pt,{radius:4,color,fillOpacity:1}).addTo(editLayers));}
+  if(validPoint(mapDraft.lat,mapDraft.lng)){
+    const marker=L.marker([mapDraft.lat,mapDraft.lng],{draggable:!reviewSaving&&!['edit','line','area'].includes(mapMode),icon:L.divIcon({className:'custom-pin',html:'<span style="background:'+color+'"></span>',iconSize:[25,25],iconAnchor:[12,12]})}).addTo(editLayers);
+    marker.on('dragend',()=>{if(reviewSaving||['edit','line','area'].includes(mapMode))return;const q=marker.getLatLng();setMapPin(q.lat,q.lng);});
+  }
+  if(drawing.length){
+    const points=drawing.map(([lng,lat])=>[lat,lng]);
+    if(mapMode==='area'&&points.length>=3)L.polygon(points,{color,fillColor:color,fillOpacity:.18,weight:4,dashArray:'6 6',interactive:false}).addTo(editLayers);
+    else if(points.length>1)L.polyline(points,{color,weight:4,dashArray:'6 6',interactive:false}).addTo(editLayers);
+  }
+  const target=vertexTarget();if(!target)return;
+  const mode=mapMode,shape=target.index,pid=reviewPlaceId;
+  const current=()=>!reviewSaving&&reviewPlaceId===pid&&mapMode===mode&&(shape<0||editShapeIndex===shape);
+  for(const [index,[lng,lat]] of target.points.entries()){
+    const selected=index===selectedVertex,icon=L.divIcon({className:'map-vertex-icon',html:'<span class="map-vertex-dot'+(selected?' selected':'')+'">'+(index+1)+'</span>',iconSize:[26,26],iconAnchor:[13,13]});
+    const marker=L.marker([lat,lng],{icon,draggable:!reviewSaving,keyboard:true,title:'Punkt '+(index+1),alt:'Punkt '+(index+1),zIndexOffset:selected?2200:1800,bubblingMouseEvents:false,riseOnHover:true}).addTo(editLayers);
+    marker.on('click',e=>{if(e.originalEvent)L.DomEvent.stopPropagation(e.originalEvent);if(current())selectMapVertex(index);});
+    marker.on('dragend',()=>{if(current()){const q=marker.getLatLng();moveMapVertex(index,q.lat,q.lng);}});
+  }
 }
 function updateMapControls(){
   const p=cache.places.find(x=>x.id===reviewPlaceId),ready=mapAvailable(p);
@@ -1157,12 +1276,31 @@ function updateMapControls(){
   $('mapCoords').textContent=validPoint(mapDraft.lat,mapDraft.lng)?'GPS: '+mapDraft.lat.toFixed(6)+', '+mapDraft.lng.toFixed(6):'Ingen GPS-prik endnu';
   if(p)$('reviewArea').textContent='Gemt areal: '+areaLabel(p)+(reviewDirty?' (gem for at opdatere)':'');
   $('shapeCount').textContent=mapDraft.geo.features.length+' gemmeklare tegninger'+(drawing.length?' · '+drawing.length+' punkter i ny tegning':'');
-  $('mapInstruction').textContent=mapMode==='pin'?'Tryk på kortet for at placere prikken.':mapMode==='line'?'Tryk langs vejen, og vælg derefter Afslut tegning.':mapMode==='area'?'Tryk langs områdets kant, og vælg derefter Afslut tegning.':'Flyt prikken ved at trække den, eller vælg en tegneværktøj.';
-  for(const id of ['mapPin','mapLine','mapArea','mapFinish','mapUndo','mapClear','mapRemovePin','findAddress'])$(id).disabled=reviewSaving||!ready||!editMap;
-  $('mapFinish').disabled||=!((mapMode==='line'&&drawing.length>=2)||(mapMode==='area'&&drawing.length>=3));
+  const editing=mapMode==='edit',drafting=['line','area'].includes(mapMode),target=vertexTarget(),indexes=editableShapeIndexes(),selected=!!target&&selectedVertex>=0&&selectedVertex<target.points.length;
+  $('mapInstruction').textContent=insertVertexArmed?'Tryk på kortet for at indsætte punktet efter det valgte punkt.':mapMode==='pin'?'Tryk på kortet for at placere prikken.':editing?'Vælg en tegning. Tryk på et punkt for at vælge det, eller træk det til en ny placering.':drafting?'Tryk langs '+(mapMode==='line'?'vejen':'områdets kant')+'. Du kan også vælge eller flytte punkterne. Afslut tegningen, når du er færdig.':'Flyt prikken ved at trække den, eller vælg et tegne- eller redigeringsværktøj.';
+  const disabled=reviewSaving||!ready||!editMap;
+  for(const id of ['mapPin','mapLine','mapArea','mapFinish','mapUndo','mapClear','mapRemovePin','findAddress','mapEditButton'])$(id).disabled=disabled;
+  $('mapFinish').textContent=editing?'Afslut redigering':'Afslut tegning';
+  $('mapFinish').disabled||=!editing&&!((mapMode==='line'&&drawing.length>=2)||(mapMode==='area'&&drawing.length>=3));
   $('mapUndo').disabled||=!drawing.length;
   $('mapClear').disabled||=!mapDraft.geo.features.length&&!drawing.length;
   $('mapRemovePin').disabled||=!validPoint(mapDraft.lat,mapDraft.lng);
+  $('mapEditButton').disabled||=!indexes.length;
+  $('mapEditButton').setAttribute('aria-pressed',String(editing));
+  $('vertexEditor').hidden=!(editing||drafting);
+  $('mapEditShapeLabel').hidden=!editing;
+  const select=$('mapEditShape');
+  if(editing){
+    const opts=indexes.map(i=>{const t=editableShape(i);return new Option((t.polygon?'Område':'Vej')+' '+(i+1)+' · '+t.points.length+' punkter',String(i));});
+    select.replaceChildren(...opts);select.value=String(editShapeIndex);
+  }
+  select.disabled=disabled||!editing;
+  $('mapVertexInfo').textContent=selected?'Punkt '+(selectedVertex+1)+' af '+target.points.length+' valgt.':target?.points.length?'Vælg et punkt på kortet.':'Tegn punkter på kortet.';
+  $('mapDeleteVertex').disabled=disabled||!selected||target.index>=0&&target.points.length<=vertexMinimum(target);
+  $('mapInsertVertex').disabled=disabled||!selected||target.points.length>=1900;
+  $('mapInsertVertex').setAttribute('aria-pressed',String(insertVertexArmed));
+  $('mapInsertVertex').textContent=insertVertexArmed?'Annullér indsættelse':'Indsæt punkt efter valgt';
+  $('mapUndoEdit').disabled=disabled||!vertexUndo.length;
 }
 function markMapDirty(){mapDraft.approved=false;reviewDirty=true;updateMapControls();drawMapDraft();}
 function setMapPin(lat,lng){
@@ -1170,25 +1308,38 @@ function setMapPin(lat,lng){
   mapDraft.lat=lat;mapDraft.lng=lng;markMapDirty();
 }
 function chooseMode(mode){
-  if(reviewSaving)return;
+  if(!admin()||reviewSaving)return;
+  if(mode==='edit'&&!editableShapeIndexes().length){mapNote('Der er ingen tegninger, der kan redigeres.');return;}
+  if(mode===mapMode&&mode==='edit'){finishDrawing();return;}
   if(drawing.length&&mode!==mapMode&&!confirm('Kassér den uafsluttede tegning?'))return;
-  if(mode!==mapMode)drawing=[];mapMode=mode;updateMapControls();drawMapDraft();
+  if(mode!==mapMode){
+    drawing=[];resetVertexEdit();mapMode=mode;
+    if(mode==='edit')editShapeIndex=editableShapeIndexes()[0];
+  }
+  updateMapControls();drawMapDraft();
 }
 function mapClick(lat,lng){
-  if(reviewSaving||!validPoint(lat,lng)||!mapMode)return;
-  if(mapMode==='pin'){mapMode='';setMapPin(lat,lng);}
-  else if(drawing.length<1900){drawing.push([lng,lat]);reviewDirty=true;drawMapDraft();updateMapControls();}
+  if(!admin()||reviewSaving||!validPoint(lat,lng)||!mapMode)return;
+  if(mapMode==='pin'){mapMode='';setMapPin(lat,lng);return;}
+  const target=vertexTarget();
+  if(insertVertexArmed&&target&&selectedVertex>=0&&selectedVertex<target.points.length){
+    const next=target.points.map(p=>p.slice());next.splice(selectedVertex+1,0,[lng,lat]);commitVertexChange(next,selectedVertex+1);return;
+  }
+  if(['line','area'].includes(mapMode)&&drawing.length<1900){drawing.push([lng,lat]);selectedVertex=-1;vertexUndo=[];reviewDirty=true;drawMapDraft();updateMapControls();}
 }
 function finishDrawing(){
-  if(reviewSaving||!['line','area'].includes(mapMode)||drawing.length<(mapMode==='area'?3:2))return;
+  if(!admin()||reviewSaving)return;
+  if(mapMode==='edit'){mapMode='';resetVertexEdit();updateMapControls();drawMapDraft();return;}
+  if(!['line','area'].includes(mapMode)||drawing.length<(mapMode==='area'?3:2))return;
   if(mapDraft.geo.features.length>=50){mapNote('Højst 50 tegninger pr. plads.');return;}
-  if(new Set(drawing.map(x=>x.join(','))).size<(mapMode==='area'?3:2)){mapNote('Vælg flere forskellige punkter.');return;}
   const points=drawing.map(x=>x.slice());
-  const geometry=mapMode==='area'?{type:'Polygon',coordinates:[[...points,points[0]]]}:{type:'LineString',coordinates:points};
-  mapDraft.geo.features.push({type:'Feature',properties:{},geometry});drawing=[];mapMode='';markMapDirty();
+  if(mapMode==='area')while(points.length>1&&sameMapPoint(points[0],points.at(-1)))points.pop();
+  if(new Set(points.map(x=>x.join(','))).size<(mapMode==='area'?3:2)){mapNote('Vælg flere forskellige punkter.');return;}
+  const geometry=mapMode==='area'?{type:'Polygon',coordinates:[[...points,points[0].slice()]]}:{type:'LineString',coordinates:points};
+  mapDraft.geo.features.push({type:'Feature',properties:{},geometry});drawing=[];mapMode='';resetVertexEdit();markMapDirty();
 }
 function loadMapDraft(p){
-  lookupSerial++;drawing=[];mapMode='';$('addressResults').replaceChildren();mapNote('');
+  lookupSerial++;drawing=[];mapMode='';resetVertexEdit();$('addressResults').replaceChildren();mapNote('');
   mapDraft={lat:hasPin(p)?p.kort_lat:null,lng:hasPin(p)?p.kort_lng:null,geo:p.kort_geometri?.type==='FeatureCollection'&&Array.isArray(p.kort_geometri.features)?JSON.parse(JSON.stringify(p.kort_geometri)):emptyGeo(),approved:p.kort_godkendt===true&&hasPin(p)};
   if(!mapAvailable(p))mapNote('Installér først 02-kort.sql i Supabase.');
   if(!editMap&&window.L){editMap=initMap('reviewMap');editLayers=window.L.layerGroup().addTo(editMap);editMap.on('click',e=>mapClick(e.latlng.lat,e.latlng.lng));}
@@ -1222,8 +1373,13 @@ function renderOverviewMap(fit=false){
 $('mapRouteFilter').onchange=()=>renderOverviewMap(true);
 $('mapFit').onclick=()=>renderOverviewMap(true);
 $('mapPin').onclick=()=>chooseMode('pin');$('mapLine').onclick=()=>chooseMode('line');$('mapArea').onclick=()=>chooseMode('area');$('mapFinish').onclick=finishDrawing;
-$('mapUndo').onclick=()=>{drawing.pop();updateMapControls();drawMapDraft();};
-$('mapClear').onclick=()=>{if(confirm('Fjern alle tegninger for denne plads?')){mapDraft.geo=emptyGeo();drawing=[];mapMode='';markMapDirty();}};
+$('mapUndo').onclick=()=>{if(reviewSaving||!['line','area'].includes(mapMode)||!drawing.length)return;drawing.pop();selectedVertex=-1;insertVertexArmed=false;vertexUndo=[];updateMapControls();drawMapDraft();};
+$('mapEditButton').onclick=()=>chooseMode('edit');
+$('mapEditShape').onchange=()=>selectEditableShape(Number($('mapEditShape').value));
+$('mapDeleteVertex').onclick=deleteMapVertex;
+$('mapInsertVertex').onclick=armVertexInsert;
+$('mapUndoEdit').onclick=undoVertexChange;
+$('mapClear').onclick=()=>{if(confirm('Fjern alle tegninger for denne plads?')){mapDraft.geo=emptyGeo();drawing=[];mapMode='';resetVertexEdit();markMapDirty();}};
 $('mapRemovePin').onclick=()=>{if(confirm('Fjern GPS-prikken?')){mapDraft.lat=null;mapDraft.lng=null;markMapDirty();}};
 $('mapApprove').onchange=()=>{mapDraft.approved=$('mapApprove').checked&&validPoint(mapDraft.lat,mapDraft.lng);reviewDirty=true;updateMapControls();};
 $('findAddress').onclick=async()=>{
