@@ -74,6 +74,30 @@ button.tile:hover{background:#d3e4f5}button.tile:focus-visible,button:focus-visi
 .overview-route-card .live-route-filter[aria-pressed=true]{background:#e2eefc}
 .overview-route-body{display:grid;gap:8px;margin-top:5px}.overview-route-body .live-driver{background:#fff;border-left-width:3px;padding:10px}
 .overview-route-body .live-driver[aria-pressed=true]{background:#e2eefc}
+/* V46: one shared progress panel per actual team, with equipment and task per vehicle. */
+.overview-team{min-width:0;background:#fff;border:1px solid #d5e0eb;border-radius:11px;padding:12px;display:grid;gap:10px}
+.overview-team-title{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px}
+.overview-team-title strong{font-size:15px;color:#18324e}
+.overview-team-title small{font-size:12px;font-weight:600;color:#526984}
+.overview-team-progress{display:grid;gap:10px;padding:10px;background:#f2f6fb;border:1px solid #e1e9f2;border-radius:9px}
+.overview-team-metric{display:grid;gap:4px;min-width:0}
+.overview-team-metric-head{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;font-weight:700;color:#19354f}
+.overview-team-metric-head strong{font-size:18px;font-variant-numeric:tabular-nums}
+.overview-team-metric-head .snow-value{color:#a20d63}.overview-team-metric-head .salt-value{color:#17643e}
+.overview-team-progress .work-progress{height:11px;margin:3px 0}
+.overview-team-progress .work-progress.team-snow span{background:#d51580}
+.overview-team-progress .work-progress.team-salt span{background:#218550}
+.overview-team-metric small{color:#526984;font-size:12px}
+.overview-team-vehicles{display:grid;gap:6px;min-width:0}
+.overview-team-vehicles>strong{font-size:13px;color:#526984}
+.overview-team-vehicles .live-driver{background:#fff;margin:0}
+.live-driver .overview-machine-task{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px}
+.overview-task-badge{display:inline-flex;align-items:center;gap:5px;border-radius:7px;padding:5px 8px;font-size:12px;font-weight:750;line-height:1.3;background:#e8edf4;color:#415671}
+.overview-task-badge.salt{background:#daf1e3;color:#17643e}
+.overview-task-badge.sne{background:#fce0f0;color:#a20d63}
+.overview-task-badge.begge{background:#e5e9f9;color:#35458c}
+.overview-equipment{font-size:12px;font-weight:550;color:#526984;overflow-wrap:anywhere}
+.overview-team-note{font-size:12px;line-height:1.4;color:#526984}
 .overview-waiting{padding:10px;border:1px dashed #cbd7e4;background:#fff;border-radius:9px;display:grid;gap:4px;font-size:13px;color:#415671}
 .overview-waiting strong{font-size:14px;color:#17283f}.overview-route-empty{font-size:13px;color:#637488;padding:9px 5px}
 .overview-idle-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,218px),1fr));gap:9px}
@@ -750,7 +774,7 @@ button.tile:hover{background:#d3e4f5}button.tile:focus-visible,button:focus-visi
 <section class="page" id="places" hidden><div class="split"><h2>Steder</h2><button type="button" class="secondary" data-page="driveHub">← Kørsel</button></div><details class="group-manager"><summary>Administrér faktureringsgrupper</summary>
  <form id="placeGroupForm" method="post" onsubmit="return false"><label>Opret eller redigér<select id="placeGroupEdit"></select></label><label>Navn<input id="placeGroupName" maxlength="100" placeholder="F.eks. nyt firma" required></label><button type="submit" id="placeGroupSave">Gem gruppe</button></form>
  <p class="muted" id="placeGroupNote"></p></details><form id="placeForm" method="post" onsubmit="return false"><label>Navn<input name="navn" required></label><label>Adresse<input name="adresse"></label><label>Fast rute<select name="rute_id" id="routeSelect" required></select></label><label>Prioritet<select name="prioritet"><option>Lav</option><option>Høj</option><option>VIP</option><option>Spare</option><option>Kun sne</option></select></label><label>Noter<input name="noter"></label><label>Faktureringsgruppe<select name="ds_faktureringsgruppe_id" id="newPlaceGroup"></select></label><button>Opret sted</button></form><div class="place-search"><label>Søg efter pladser<input id="placeSearch" type="search" placeholder="Navn, adresse, rute eller prioritet" autocomplete="off"></label><label>Vis pladser fra<select id="placeGroupFilter"></select></label><p class="muted" id="placeSearchCount" role="status"></p></div>
- <div class="group-panel" id="placeGroupBulk"><h3>Tildel gruppe til eksisterende pladser</h3><div class="group-selected-tools"><button type="button" class="secondary" id="placeGroupSelectAll">Vælg viste pladser</button><button type="button" class="secondary" id="placeGroupClear">Fjern valg</button><strong id="placeGroupCount"></strong></div><div class="group-controls"><label>Faktureringsgruppe<select id="placeGroupBulkChoice"></select></label><button type="button" id="placeGroupBulkSave">Gem for valgte</button></div><p id="placeGroupStatus" role="status" aria-live="polite"></p></div><div id="placeList"></div></section></div><footer>Dansk-Snerydning ApS · Ruter, pladsgennemgang og GPS, driftsoverblik og fakturering · V45</footer></main><script>
+ <div class="group-panel" id="placeGroupBulk"><h3>Tildel gruppe til eksisterende pladser</h3><div class="group-selected-tools"><button type="button" class="secondary" id="placeGroupSelectAll">Vælg viste pladser</button><button type="button" class="secondary" id="placeGroupClear">Fjern valg</button><strong id="placeGroupCount"></strong></div><div class="group-controls"><label>Faktureringsgruppe<select id="placeGroupBulkChoice"></select></label><button type="button" id="placeGroupBulkSave">Gem for valgte</button></div><p id="placeGroupStatus" role="status" aria-live="polite"></p></div><div id="placeList"></div></section></div><footer>Dansk-Snerydning ApS · Ruter, pladsgennemgang og GPS, driftsoverblik og fakturering · V46</footer></main><script>
 "use strict";
 const SUPABASE_URL = "https://nqssabmjjseuheqxnwnx.supabase.co";
 const KEY = "sb_publishable_99N9ap4zf13_b55Y7tAHBQ_C0TIQwrm";
@@ -4399,6 +4423,7 @@ function fleetActiveRows(roster,gps){
       medarbejder:g?.medarbejder||employeeName(t.medarbejder_id),rute:g?.rute||routeName(t.rute_id),
       koeretoej_id:id,koeretoej:v?.navn||g?.koeretoej||(id?vehicleName(id):null),
       koeretoej_type:v?.type||g?.koeretoej_type,ruteprofil:v?.ruteprofil||g?.ruteprofil,kort_emoji:v?.kort_emoji??g?.kort_emoji,kort_farve:v?.kort_farve??g?.kort_farve,
+      arbejdstype:t.arbejdstype??g?.arbejdstype??null,ds_v40_opgave:t.ds_v40_opgave,ds_v40_team:t.ds_v40_team,ds_v40_turtype:t.ds_v40_turtype,
       planRevision:t.ds_plan_revision??0,progressKnown:!!g&&g.antal!=null&&g.faerdige!=null};
   });
 }
@@ -4420,15 +4445,101 @@ function fleetRouteGroups(rows,waiting){
   for(const t of waiting)ensure(t.rute_id,routeName(t.rute_id)).waiting.push(t);
   return [...groups.values()].sort((a,b)=>a.route.navn.localeCompare(b.route.navn,'da'));
 }
-function fleetDriverCard(r,sig,compact=false){
+function fleetTourFor(r){
+  return (admin()?(fleetRoster.tours||[]).find(t=>t.id===r.tildeling_id):null)||cache.assignments.find(t=>t.id===r.tildeling_id);
+}
+function overviewTourKey(r){
+  const t=fleetTourFor(r),team=t?.ds_v40_team||r.ds_v40_team;
+  return team?'team:'+team:'tour:'+r.tildeling_id;
+}
+function fleetTaskInfo(r,t=fleetTourFor(r)){
+  const actual=t?.arbejdstype||r.arbejdstype,planned=t?.ds_v40_opgave||r.ds_v40_opgave;
+  const kind=['salt','sne','begge'].includes(actual)?actual:['salt','sne','begge'].includes(planned)?planned:'';
+  const equip=String(r.koeretoej_type||'').trim();
+  const task=kind==='begge'?'Skraber + salter':kind==='sne'?'Skraber':kind==='salt'?(equip.toLowerCase()==='saltbil'?'Saltbil':'Salter'):'Opgave ikke valgt';
+  return {kind,label:kind&&actual!==kind?'Tildelt: '+task:task,equipment:equip};
+}
+function overviewTaskBadge(r,t){
+  const info=fleetTaskInfo(r,t),wrap=create('div',undefined,'overview-machine-task');
+  wrap.append(create('span',info.label,'overview-task-badge'+(info.kind?' '+info.kind:'')));
+  if(info.equipment&&info.equipment!==info.label)wrap.append(create('span',info.equipment,'overview-equipment'));
+  return wrap;
+}
+// A common team ID, not employee names or the base route alone, defines one operation.
+function overviewOperationGroups(active,pending){
+  const groups=new Map();
+  function add(t,r){
+    if(!t||!isTeamTour(t))return;
+    const k=teamKey(t);
+    if(!groups.has(k))groups.set(k,{key:k,t,active:[],pending:[]});
+    const g=groups.get(k);if(r)g.active.push(r);else g.pending.push(t);
+  }
+  for(const a of active)add(fleetTourFor(a),a);
+  for(const t of pending)add(t,null);
+  return [...groups.values()];
+}
+// Team RPC already combines registered work across members, including finished
+// colleagues. Include pending plan sites without counting the same place twice.
+function overviewTeamMetrics(group){
+  const g=teamStatus(group.t);
+  if(!g||!Array.isArray(g.places)||cache.teamError)return null;
+  const unique=new Map();
+  function add(p,planned=false){
+    const id=p.sted_id;if(!id)return;
+    const old=unique.get(id)||{sted_id:id,saltet:false,skrabet:false,salt_required:false};
+    if(!planned){old.saltet||=p.saltet===true;old.skrabet||=p.skrabet===true;}
+    old.salt_required||=planned?String(p.prioritet||'').toLowerCase()!=='kun sne':p.salt_required===true;
+    unique.set(id,old);
+  }
+  for(const p of g.places)add(p);
+  if(group.pending.length){
+    if(fleetRoster.plannedError)return null;
+    const planned=fleetRoster.planned||[];
+    for(const t of group.pending){
+      const ps=planned.filter(p=>p.tildeling_id===t.id);
+      if(!ps.length)return null;
+      for(const p of ps)add(p,true);
+    }
+  }
+  const rows=[...unique.values()];
+  if(!rows.length)return null;
+  function calc(ps,key){const done=ps.filter(p=>p[key]).length;return {n:ps.length,done,pct:ps.length?Math.round(done*100/ps.length):null};}
+  return {salt:calc(rows.filter(p=>p.salt_required),'saltet'),snow:calc(rows,'skrabet')};
+}
+function overviewTeamProgress(group){
+  const block=create('div',undefined,'overview-team-progress'),metrics=overviewTeamMetrics(group);
+  const keys=group.t.ds_v40_turtype==='kombi'?['salt','snow']:group.t.ds_v40_turtype==='salt'?['salt']:['snow'];
+  for(const key of keys){
+    const m=metrics?.[key],row=create('div',undefined,'overview-team-metric'),head=create('div',undefined,'overview-team-metric-head');
+    const label=key==='salt'?'Saltning':'Skrabning';
+    head.append(create('span',label),create('strong',m&&m.n?m.pct+' %':m?'—':'Afventer',key+'-value'));
+    row.append(head);
+    if(m&&m.n){
+      const bar=create('div',undefined,'work-progress team-'+key),fill=create('span');fill.style.width=m.pct+'%';
+      bar.setAttribute('role','progressbar');bar.setAttribute('aria-label',label);bar.setAttribute('aria-valuemin','0');bar.setAttribute('aria-valuemax','100');bar.setAttribute('aria-valuenow',String(m.pct));
+      bar.append(fill);row.append(bar,create('small',m.done+' af '+m.n+' pladser'));
+    }else row.append(create('small',m?'Ingen pladser kræver '+label.toLowerCase():'Fælles status afventer opdatering'));
+    block.append(row);
+  }
+  return block;
+}
+function overviewWaitingCard(t){
+  const item=create('div',undefined,'overview-waiting');item.append(create('strong',employeeName(t.medarbejder_id)),create('span','Afventer start · køretøj vælges ved start'),create('span',t.planlagt_start?'Planlagt: '+formatTime(t.planlagt_start):'Ingen fast starttid','muted'));
+  if(t.ds_v40_opgave)item.append(overviewTaskBadge({},t));
+  return item;
+}
+function fleetDriverCard(r,sig,compact=false,grouped=false){
   const n=Math.max(0,Number(r.antal)||0),done=Math.max(0,Number(r.faerdige)||0),known=r.progressKnown!==false&&r.antal!=null&&r.faerdige!=null,percent=known&&n?Math.min(100,Math.round(100*done/n)):0,sym=fleetSymbol(r);
   const b=create('button',undefined,'live-driver'),on=fleetFilter.type==='tour'&&fleetFilter.id===r.tildeling_id;
   b.type='button';b.style.borderLeftColor=fleetRouteColor(r);b.setAttribute('aria-pressed',String(on));
   const top=create('div',undefined,'live-driver-head'),veh=create('span',undefined,'live-vehicle');paintVehicleIcon(veh,sym.symbol,sym.color);
-  top.append(veh,create('strong',compact?(r.koeretoej||'Køretøj ikke valgt'):r.medarbejder),create('span',known?percent+' %':'—','live-pct'));
+  top.append(veh,create('strong',compact?(r.koeretoej||'Køretøj ikke valgt'):r.medarbejder));
+  if(!grouped)top.append(create('span',known?percent+' %':'—','live-pct'));
   b.append(top,create('div',compact?r.medarbejder:r.rute+' · '+(r.koeretoej||'Intet køretøj'),'live-route-label'));
-  const teamTour=(admin()?(fleetRoster.tours||[]).find(t=>t.id===r.tildeling_id):null)||cache.assignments.find(t=>t.id===r.tildeling_id);
-  if(teamTour&&isTeamTour(teamTour)){b.append(teamProgressBlock(teamTour));if(teamTour.ds_v40_turtype==='kombi')top.children[2].textContent='Hold';}
+  const teamTour=fleetTourFor(r);
+  if(compact)b.append(overviewTaskBadge(r,teamTour));
+  if(grouped){/* Team progress belongs to the enclosing panel, not each machine. */}
+  else if(teamTour&&isTeamTour(teamTour)){b.append(teamProgressBlock(teamTour));if(teamTour.ds_v40_turtype==='kombi')top.children[2].textContent='Hold';}
   else if(known){
     const bar=create('div',undefined,'work-progress'),fill=create('span');fill.style.width=percent+'%';bar.append(fill);
     b.append(bar,create('div',done+' af '+n+' pladser færdige','live-progress-label'));
@@ -4446,13 +4557,26 @@ function renderOverviewRoutes(rows,signals){
     const head=create('button',undefined,'live-route-filter'),swatch=create('span',undefined,'live-swatch');
     head.type='button';head.setAttribute('aria-pressed',String(fleetFilter.type==='route'&&fleetFilter.id===r.id));swatch.style.background=colorFor({rute_id:r.id});
     const count=fleetFixedPlaces().filter(p=>p.rute_id===r.id).length;
-    head.append(swatch,create('strong',r.navn),create('small',count+' faste pladser · '+active.length+' i gang'+(pending.length?' · '+pending.length+' afventer':'')));
+    const activeTours=new Set(active.map(overviewTourKey)).size;
+    head.append(swatch,create('strong',r.navn),create('small',count+' faste pladser · '+activeTours+' '+(activeTours===1?'tur':'ture')+' i gang · '+active.length+' '+(active.length===1?'maskine':'maskiner')+(pending.length?' · '+pending.length+' afventer':'')));
     head.onclick=()=>setFleetFilter('route',r.id);card.append(head);
     const body=create('div',undefined,'overview-route-body');
-    for(const a of active.slice().sort((x,y)=>x.medarbejder.localeCompare(y.medarbejder,'da')))body.append(fleetDriverCard(a,signals.get(a.tildeling_id),true));
-    for(const t of pending.slice().sort((x,y)=>String(x.planlagt_start||'').localeCompare(String(y.planlagt_start||'')))){
-      const item=create('div',undefined,'overview-waiting');item.append(create('strong',employeeName(t.medarbejder_id)),create('span','Afventer start · køretøj vælges ved start'),create('span',t.planlagt_start?'Planlagt: '+formatTime(t.planlagt_start):'Ingen fast starttid','muted'));body.append(item);
+    const teams=overviewOperationGroups(active,pending),grouped=new Set();
+    const byName=(x,y)=>(x.medarbejder||'').localeCompare(y.medarbejder||'','da');
+    const byStart=(x,y)=>String(x.planlagt_start||'').localeCompare(String(y.planlagt_start||''));
+    for(const [index,g] of teams.entries()){
+      const panel=create('section',undefined,'overview-team'),title=create('div',undefined,'overview-team-title');
+      const heading=teamTypeLabel[g.t.ds_v40_turtype]||'Fællestur';
+      title.append(create('strong',heading+(teams.length>1?' '+(index+1):'')),create('small',g.active.length+' '+(g.active.length===1?'maskine':'maskiner')+' i gang'+(g.pending.length?' · '+g.pending.length+' afventer':'')));
+      panel.append(title,overviewTeamProgress(g));
+      const machines=create('div',undefined,'overview-team-vehicles');
+      if(g.active.length)machines.append(create('strong','Maskiner på turen'));
+      for(const a of g.active.slice().sort(byName)){grouped.add(a.tildeling_id);machines.append(fleetDriverCard(a,signals.get(a.tildeling_id),true,true));}
+      for(const t of g.pending.slice().sort(byStart)){grouped.add(t.id);machines.append(overviewWaitingCard(t));}
+      panel.append(machines);body.append(panel);
     }
+    for(const a of active.slice().sort(byName))if(!grouped.has(a.tildeling_id))body.append(fleetDriverCard(a,signals.get(a.tildeling_id),true));
+    for(const t of pending.slice().sort(byStart))if(!grouped.has(t.id))body.append(overviewWaitingCard(t));
     if(!active.length&&!pending.length)body.append(create('div',fleetRoster.loaded?'Ingen ture i gang eller tildelt':'Afventer turstatus','overview-route-empty'));
     card.append(body);routesBox.append(card);
   }
@@ -4501,7 +4625,7 @@ function renderFleetAdmin(fit=false){
   const nBase=new Set(rows.map(fleetRouteId).filter(Boolean)).size;
   const ready=fleetRoster.loaded&&!fleetRosterError,gpsReady=fleetLoaded&&!fleetError;
   if(prefix==='overviewFleet'){
-    stats.replaceChildren(fleetStat(ready?rows.length:'—','Ture i gang'),fleetStat(ready?fleetWaitingTours(fleetRoster).length:'—','Afventer start'),fleetStat(ready?fleetIdleVehicles(fleetRoster).length:'—','Ledige køretøjer'),fleetStat(gpsReady?nGps:'—','GPS online'));
+    stats.replaceChildren(fleetStat(ready?new Set(rows.map(overviewTourKey)).size:'—','Ture i gang'),fleetStat(ready?fleetWaitingTours(fleetRoster).length:'—','Medarbejdere afventer'),fleetStat(ready?fleetIdleVehicles(fleetRoster).length:'—','Ledige køretøjer'),fleetStat(gpsReady?nGps:'—','GPS online'));
     renderOverviewRoutes(rows,signals);
   }else{
     stats.replaceChildren(fleetStat(ready?rows.length:'—','Ture i gang'),fleetStat(ready?nDrivers:'—','Medarbejdere på tur'),fleetStat(gpsReady?nGps:'—','GPS online'),fleetStat(cache.routes.length,'Faste ruter'));
@@ -4519,7 +4643,8 @@ function renderFleetAdmin(fit=false){
   }
   const mapped=places.filter(fleetHasGeometry).length,missing=places.length-mapped;
   const visGPS=shown.filter(r=>signals.get(r.tildeling_id).valid).length;
-  const info=(fleetRoster.loaded?rows.length+' '+(rows.length===1?'tur':'ture')+' i gang'+(nBase&&nBase!==rows.length?' på '+nBase+' faste ruter':''):'Henter live-status')+' · '+mapped+' kortlagte pladser'+(missing?' · '+missing+' uden kortplacering':'')+' · '+visGPS+' synlige GPS-positioner';
+  const openCount=prefix==='overviewFleet'?new Set(rows.map(overviewTourKey)).size:rows.length;
+  const info=(fleetRoster.loaded?openCount+' '+(openCount===1?'tur':'ture')+' i gang'+(prefix==='overviewFleet'?' · '+rows.length+' '+(rows.length===1?'maskine':'maskiner'):'')+(nBase&&nBase!==openCount?' på '+nBase+' faste ruter':''):'Henter live-status')+' · '+mapped+' kortlagte pladser'+(missing?' · '+missing+' uden kortplacering':'')+' · '+visGPS+' synlige GPS-positioner';
   $(statusId).textContent=info+(fleetRosterError?' · Turstatus kunne ikke opdateres (senest kendte status)':'')+(fleetError?' · Live-opdatering mislykkedes: '+fleetError+' (senest kendte status)':fleetDetailsError?' · Tildelte pladser kunne ikke hentes: '+fleetDetailsError:!fleetLoaded?'':fleetUpdated?' · Opdateret '+new Date(fleetUpdated).toLocaleTimeString('da-DK',{timeZone:'Europe/Copenhagen',hour:'2-digit',minute:'2-digit',second:'2-digit'}):'');
   if(mapScrapeNotice())$(statusId).textContent+=' · '+mapScrapeNotice();
   if(fleetFilter.type!=='all'&&shown.length&&!places.length)$(statusId).textContent+=' · Ingen tildelte kortdata til denne tur endnu.';
@@ -4529,7 +4654,7 @@ function renderFleetAdmin(fit=false){
     const sig=signals.get(r.tildeling_id);if(!sig.valid)continue;
     const sym=fleetSymbol(r),xy=[r.lat,r.lng];
     const marker=window.L.marker(xy,{zIndexOffset:1000,opacity:sig.fresh?1:.55,icon:window.L.divIcon({className:'live-marker',html:'<span>'+vehicleIconMarkup(sym.symbol,sym.color)+'</span>',iconSize:[48,38],iconAnchor:[24,19]})}).addTo(state.markers);
-    const label=create('span',r.medarbejder+' · '+r.rute+' · '+(Number(r.antal)?Math.round(100*Number(r.faerdige)/Number(r.antal)):0)+' %');
+    const label=create('span',r.medarbejder+' · '+r.rute+' · '+(prefix==='overviewFleet'?(r.koeretoej?r.koeretoej+' · ':'')+fleetTaskInfo(r).label:(r.antal!=null&&r.faerdige!=null&&Number(r.antal)?Math.round(100*Number(r.faerdige)/Number(r.antal))+' %':'Fremdrift afventer')));
     marker.bindTooltip(label,{direction:'top',offset:[0,-15]});marker.on('click',()=>setFleetFilter('tour',r.tildeling_id));
   }
   if(fit||!state.fitted){
@@ -4649,13 +4774,16 @@ async function readFleetRoster(){
   const tours=[],size=200;
   const readOpen=async()=>{
     for(let offset=0;;offset+=size){
-      const res=await db.from('rutetildelinger').select('id,rute_id,medarbejder_id,køretøj_id,status,planlagt_start,ds_plan_revision,ds_slettet_tid,ds_v40_team,ds_v40_turtype,ds_v40_opgave').in('status',['tildelt','startet']).is('ds_slettet_tid',null).order('id').range(offset,offset+size-1);
+      const res=await db.from('rutetildelinger').select('id,rute_id,medarbejder_id,køretøj_id,status,arbejdstype,planlagt_start,ds_plan_revision,ds_slettet_tid,ds_v40_team,ds_v40_turtype,ds_v40_opgave').in('status',['tildelt','startet']).is('ds_slettet_tid',null).order('id').range(offset,offset+size-1);
       if(res.error)throw res.error;
       tours.push(...(res.data||[]));if((res.data||[]).length<size)return tours;
     }
   };
   const [ts,vs]=await Promise.all([readOpen(),allRows('køretøjer','navn','id')]);if(vs.error)throw vs.error;
-  return {loaded:true,tours:ts,vehicles:vs.data||[],at:Date.now()};
+  const pendingIds=ts.filter(t=>t.status==='tildelt'&&isTeamTour(t)).map(t=>t.id);
+  let planned=[],plannedError='';
+  if(pendingIds.length)try{planned=await exportRead('rutetildeling_pladser','tildeling_id,sted_id,prioritet',pendingIds,'tildeling_id','sted_id');}catch(e){plannedError=fail(e);}
+  return {loaded:true,tours:ts,vehicles:vs.data||[],planned,plannedError,at:Date.now()};
 }
 async function readFleetGPS(){
   let result=await db.rpc('ds_livekort_v19');if(result.error&&['PGRST202','42883'].includes(result.error.code))result=await db.rpc('ds_livekort_v17');if(result.error&&['PGRST202','42883'].includes(result.error.code))result=await db.rpc('ds_livekort');
