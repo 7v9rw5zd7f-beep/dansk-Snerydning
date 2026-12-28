@@ -79,7 +79,7 @@ button.tile:hover{background:#d3e4f5}button.tile:focus-visible,button:focus-visi
 .vehicle-emoji{width:54px;min-width:54px;height:44px;background:#fff;border:1px solid #d5e0ec;padding:4px;box-sizing:border-box}
 .live-vehicle{width:43px;height:34px;background:#fff;border:1px solid #d5e0ec;padding:2px;box-sizing:border-box}
 .live-marker span{display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:48px;height:38px;padding:2px;background:#fff;border:1px solid #94a3b8;border-radius:10px}
-/* V23 bilvejnet + traktorestimat */
+/* V24 bilvejnet + traktorens beregningshastighed */
 .tractor-estimate{padding:10px 14px;background:#fff3dd;border:1px solid #e8c278;border-radius:10px;margin:6px 0 12px}
 .tractor-estimate input{max-width:180px}.tractor-estimate p{margin:0 0 5px}
 .tractor-estimate .muted{color:#714612}
@@ -133,10 +133,10 @@ button.tile:hover{background:#d3e4f5}button.tile:focus-visible,button:focus-visi
 </div>
 <div class="assign-plan">
 <h3>Turens areal og vejkort</h3>
-<label>Vælg rutetype<select id="assignRoadProfile" required><option value="">Vælg bil eller traktor</option><option value="bil">🚗 Bil · bilprofil</option><option value="traktor">🚜 Traktor · bilvejnet med tidsestimat</option></select></label>
+<label>Vælg køretøjstype<select id="assignRoadProfile" required><option value="">Vælg bil eller traktor</option><option value="bil">🚗 Bil</option><option value="traktor">🚜 Traktor (42 km/t)</option></select></label>
 <div id="assignTractorEstimate" class="tractor-estimate" hidden>
-<label>Forventet gennemsnitshastighed (km/t)<input id="assignTractorSpeed" type="number" min="5" max="40" step="1" value="30" inputmode="numeric"></label>
-<p class="muted">Kun et planlægningsskøn. Vejkortet og rækkefølgen er beregnet på bilvejnettet og kan omfatte veje, hvor traktoren ikke må køre. Ikke en traktornavigation. Kontrollér lovlige veje og adgang.</p>
+<label>Beregningshastighed (km/t)<input id="assignTractorSpeed" type="number" min="5" max="42" step="1" value="42" inputmode="numeric"></label>
+<p class="muted">Traktorens beregningshastighed er som udgangspunkt 42 km/t. Sænk den ved behov. Køretiden estimeres ud fra vejafstand og bilens køretid; den kan undervurdere faktisk køretid. Bilvejkortet kan omfatte veje, hvor traktoren ikke må køre. Kontrollér lovlige veje og adgang.</p>
 </div>
 <div class="assign-metrics">
 <div><span>Samlet arbejdsareal</span><strong id="assignArea">0 m²</strong></div>
@@ -296,7 +296,7 @@ button.tile:hover{background:#d3e4f5}button.tile:focus-visible,button:focus-visi
 </div></div></div>
 <div class="billing-box"><div class="split"><h2>Apacta-overførsel</h2><button id="apRefresh" type="button" class="secondary">Opdater status</button></div><div class="billing-actions"><button id="apMailTest" type="button" class="secondary">Test mailforbindelse</button></div><p id="apMessage" role="status" class="muted"></p><p id="apCount" class="muted"></p><button id="apClear" type="button" class="secondary">Ryd udvalg</button><div id="apBasket"></div><p class="muted">Et PDF-bilag pr. sag sendes til sagens interne mail. Kontrollér modtagelsen i Apacta. Der oprettes ingen faktura.</p><details><summary><strong>Overførte bilag og fakturastatus</strong></summary><div id="apHistory"></div></details></div>
 </section>
-<section class="page" id="places" hidden><div class="split"><h2>Steder</h2><button type="button" class="secondary" data-page="driveHub">← Kørsel</button></div><form id="placeForm" method="post" onsubmit="return false"><label>Navn<input name="navn" required></label><label>Adresse<input name="adresse"></label><label>Fast rute<select name="rute_id" id="routeSelect" required></select></label><label>Prioritet<select name="prioritet"><option>Lav</option><option>Høj</option><option>VIP</option><option>Spare</option><option>Kun sne</option></select></label><label>Noter<input name="noter"></label><button>Opret sted</button></form><div class="place-search"><label>Søg efter pladser<input id="placeSearch" type="search" placeholder="Navn, adresse, rute eller prioritet" autocomplete="off"></label><p class="muted" id="placeSearchCount" role="status"></p></div><div id="placeList"></div></section></div><footer>Dansk-Snerydning ApS · Ruter, pladsgennemgang og GPS, driftsoverblik og fakturering · V23</footer></main><script>
+<section class="page" id="places" hidden><div class="split"><h2>Steder</h2><button type="button" class="secondary" data-page="driveHub">← Kørsel</button></div><form id="placeForm" method="post" onsubmit="return false"><label>Navn<input name="navn" required></label><label>Adresse<input name="adresse"></label><label>Fast rute<select name="rute_id" id="routeSelect" required></select></label><label>Prioritet<select name="prioritet"><option>Lav</option><option>Høj</option><option>VIP</option><option>Spare</option><option>Kun sne</option></select></label><label>Noter<input name="noter"></label><button>Opret sted</button></form><div class="place-search"><label>Søg efter pladser<input id="placeSearch" type="search" placeholder="Navn, adresse, rute eller prioritet" autocomplete="off"></label><p class="muted" id="placeSearchCount" role="status"></p></div><div id="placeList"></div></section></div><footer>Dansk-Snerydning ApS · Ruter, pladsgennemgang og GPS, driftsoverblik og fakturering · V24</footer></main><script>
 "use strict";
 const SUPABASE_URL = "https://nqssabmjjseuheqxnwnx.supabase.co";
 const KEY = "sb_publishable_99N9ap4zf13_b55Y7tAHBQ_C0TIQwrm";
@@ -1180,19 +1180,21 @@ function tourPin(p){
   if(hasPin(p))return [p.kort_lat,p.kort_lng];
   return null; // GPS-prik er nødvendig; ingen gæt ud fra adresse.
 }
-// V23: Bilruting til planlægning. Traktorens tid er et særskilt skøn, aldrig traktornavigation.
+// V24: Bilruting til planlægning. Traktorens tid er et særskilt skøn, aldrig traktornavigation.
 let roadDraft=null,roadSignature='',roadRequest=0,roadBusy=false,roadMap=null,roadLayer=null,roadPaintKey='';
 const savedRoadMaps=new Set();
 const roadProfileLabel=p=>p==='traktor'?'🚜 Traktor':p==='bil'?'🚗 Bil':'Køretøjstype ikke valgt';
 const roadKm=n=>(n/1000).toLocaleString('da-DK',{maximumFractionDigits:1})+' km';
 const roadTime=n=>{const m=Math.round(n/60),h=Math.floor(m/60);return (h?h+' t ':'')+(m%60)+' min';};
 const roadPoint=p=>hasPin(p)?[p.kort_lng,p.kort_lat]:null;
-const validTractorSpeed=n=>Number.isInteger(n)&&n>=5&&n<=40;
+const validTractorSpeed=n=>Number.isInteger(n)&&n>=5&&n<=42;
 const tractorSpeed=()=>{const v=$('assignTractorSpeed').value;return v!==''&&validTractorSpeed(Number(v))?Number(v):null;};
-const estimateTractorSeconds=(meters,kmh)=>Math.round(meters*3.6/kmh);
+// Bilens køretid er et yderligere nedre skøn; aldrig kortere end bilens tid.
+const validCarSeconds=n=>typeof n==='number'&&Number.isFinite(n)&&n>=0&&n<=604800;
+const estimateTractorSeconds=(meters,kmh,carSeconds=0)=>Math.max(Math.ceil(meters*3.6/kmh),Math.ceil(carSeconds));
 const isTractorEstimate=r=>r?.profile==='traktor'&&r.provider==='bil-estimat';
 function withEstimatedSpeed(r,speed){
-  return isTractorEstimate(r)&&validTractorSpeed(speed)?{...r,expected_kmh:speed,seconds:estimateTractorSeconds(r.meters,speed)}:r;
+  return isTractorEstimate(r)&&validTractorSpeed(speed)?{...r,expected_kmh:speed,seconds:estimateTractorSeconds(r.meters,speed,validCarSeconds(r.car_seconds)?r.car_seconds:0)}:r;
 }
 function roadInput(){
   const ids=selectedDraftIds(),by=draftById(),rows=ids.map(i=>by.get(i)).filter(Boolean);
@@ -1200,7 +1202,7 @@ function roadInput(){
 }
 function roadKey(input){return JSON.stringify([input.ids,input.pins,input.profile,input.returnTrip]);}
 function validRoadResult(r,input){
-  return !!r&&r.profile===input.profile&&JSON.stringify(r.ids)===JSON.stringify(input.ids)&&JSON.stringify(r.pins)===JSON.stringify(input.pins)&&r.returnTrip===input.returnTrip&&typeof r.meters==='number'&&Number.isFinite(r.meters)&&r.meters>=0&&typeof r.seconds==='number'&&Number.isFinite(r.seconds)&&r.seconds>=0&&Array.isArray(r.coordinates)&&r.coordinates.length>=2&&r.coordinates.length<=100000&&r.coordinates.every(p=>Array.isArray(p)&&p.length===2&&Number.isFinite(p[0])&&Number.isFinite(p[1])&&p[0]>=7&&p[0]<=16&&p[1]>=54&&p[1]<=58)&&((r.profile==='traktor'&&(r.provider==='osrm-traktor'||r.provider==='bil-estimat'&&r.routing_profile==='bil'&&validTractorSpeed(r.expected_kmh)&&Math.abs(r.seconds-estimateTractorSeconds(r.meters,r.expected_kmh))<=1))||(r.profile==='bil'&&['ors-bil','osrm-bil'].includes(r.provider)));
+  return !!r&&r.profile===input.profile&&JSON.stringify(r.ids)===JSON.stringify(input.ids)&&JSON.stringify(r.pins)===JSON.stringify(input.pins)&&r.returnTrip===input.returnTrip&&typeof r.meters==='number'&&Number.isFinite(r.meters)&&r.meters>=0&&typeof r.seconds==='number'&&Number.isFinite(r.seconds)&&r.seconds>=0&&Array.isArray(r.coordinates)&&r.coordinates.length>=2&&r.coordinates.length<=100000&&r.coordinates.every(p=>Array.isArray(p)&&p.length===2&&Number.isFinite(p[0])&&Number.isFinite(p[1])&&p[0]>=7&&p[0]<=16&&p[1]>=54&&p[1]<=58)&&((r.profile==='traktor'&&(r.provider==='osrm-traktor'||r.provider==='bil-estimat'&&r.routing_profile==='bil'&&validTractorSpeed(r.expected_kmh)&&(r.car_seconds===undefined||validCarSeconds(r.car_seconds))&&Math.abs(r.seconds-estimateTractorSeconds(r.meters,r.expected_kmh,r.car_seconds??0))<=1))||(r.profile==='bil'&&['ors-bil','osrm-bil'].includes(r.provider)));
 }
 function roadStatus(t,error=false){$('roadNotice').textContent=t;$('roadNotice').className=error?'error':'muted';}
 function clearRoadDraft(removeMap=false){
@@ -1267,7 +1269,7 @@ function refreshRoadDraft(){
   if(missing&&!roadBusy)roadStatus('Turen har '+missing+' pladser uden GPS-prik. Sæt dem på kortet for at beregne hele turen.');
   else if(input.rows.length>=2&&!input.profile)roadStatus('Vælg Bil eller Traktor før beregning.');
   else if(input.rows.length+(input.returnTrip?1:0)>49)roadStatus('Maks. 49 vejpunkter inklusive retur på den valgte bilrutetjeneste. Del turen i mindre ture.');
-  else if(traktor&&!speed)roadStatus('Vælg en gennemsnitshastighed mellem 5 og 40 km/t til planlægningsskønnet.',true);
+  else if(traktor&&!speed)roadStatus('Vælg en beregningshastighed mellem 5 og 42 km/t til planlægningsskønnet.',true);
   renderRoadMap();
 }
 async function calculateRoad(optimize){
@@ -1281,9 +1283,9 @@ async function calculateRoad(optimize){
     if(serial!==roadRequest||profile?.id!==uid||key!==roadKey(roadInput()))return;
     if(!Array.isArray(res.order)||res.order.length!==input.ids.length||new Set(res.order).size!==input.ids.length||res.order.some(i=>!Number.isInteger(i)||i<0||i>=input.ids.length)||(!optimize&&res.order.some((v,i)=>v!==i))||res.order.some((v,i)=>locked.has(input.ids[i])&&v!==i))throw Error('Rutetjenesten gav en ugyldig rækkefølge.');
     const order=res.order.map(i=>input.ids[i]),pins=res.order.map(i=>input.pins[i]);
-    if(res.profile!=='bil'||!['ors-bil','osrm-bil'].includes(res.provider))throw Error('Rutetjenesten gav ikke en bilrute.');
+    if(res.profile!=='bil'||!['ors-bil','osrm-bil'].includes(res.provider)||!validCarSeconds(res.seconds))throw Error('Rutetjenesten gav ikke en bilrute.');
     const carEstimate=input.profile==='traktor';
-    const result={ids:order,pins,returnTrip:input.returnTrip,profile:input.profile,provider:carEstimate?'bil-estimat':res.provider,meters:res.meters,seconds:res.seconds,coordinates:res.coordinates,...(carEstimate?{routing_profile:'bil',expected_kmh:speed,seconds:estimateTractorSeconds(res.meters,speed)}:{})};
+    const result={ids:order,pins,returnTrip:input.returnTrip,profile:input.profile,provider:carEstimate?'bil-estimat':res.provider,meters:res.meters,seconds:res.seconds,coordinates:res.coordinates,...(carEstimate?{routing_profile:'bil',expected_kmh:speed,car_seconds:res.seconds,seconds:estimateTractorSeconds(res.meters,speed,res.seconds)}:{})};
     const updated={ids:order,pins,returnTrip:input.returnTrip,profile:input.profile};
     if(!validRoadResult(result,updated))throw Error('Rutetjenesten gav ingen gyldig vejlinje.');
     if(optimize)setDraftOrder(order);
@@ -1378,7 +1380,7 @@ function syncAssignmentMode(){
   $('startHelp').textContent=editing&&assignmentEdit.status==='startet'?'Turen er startet. Den faktiske start og medarbejder ændres ikke.':'Dansk tid. Valgfrit. Medarbejderen får en besked ved ny tildeling eller ændret fremtidig start og en påmindelse 30 minutter før (hvis muligt).';
 }
 function resetAssignmentDraft(){
-  assignmentEdit=null;draftBase='';draft.clear();draftPriority='all';sourcePriority='all';$('assignForm').reset();$('assignRoadProfile').value='';$('assignTractorSpeed').value='30';$('assignTractorEstimate').hidden=true;$('assignTractorSpeed').required=false;clearRoadDraft();
+  assignmentEdit=null;draftBase='';draft.clear();draftPriority='all';sourcePriority='all';$('assignForm').reset();$('assignRoadProfile').value='';$('assignTractorSpeed').value='42';$('assignTractorEstimate').hidden=true;$('assignTractorSpeed').required=false;clearRoadDraft();
   $('assignReturn').checked=true;$('assignStartPlace').replaceChildren();$('optimizeNotice').textContent='';
   syncAssignmentMode();
 }
@@ -1511,8 +1513,8 @@ $('assignForm').onsubmit=async e=>{
   try{
     const args=edit?{p_tildeling_id:edit.id,p_sted_ids:sted_ids,p_planlagt_start:planned,p_returtur:retur,p_revision:edit.revision,p_forventet_status:edit.status}:{p_medarbejder_id:medarbejder_id,p_rute_id:rute_id,p_sted_ids:sted_ids,p_planlagt_start:planned,p_returtur:retur};
     Object.assign(args,{p_koeretoejstype:routeInput.profile,p_vej:road});
-    const {error}=await db.rpc(edit?'ds_v23_rediger_tur':'ds_v23_tildel_tur',args);
-    if(error){if(['PGRST202','42883'].includes(error.code))throw Error('Kør V23 SQL i Supabase først.');throw error;}
+    const {error}=await db.rpc(edit?'ds_v24_rediger_tur':'ds_v24_tildel_tur',args);
+    if(error){if(['PGRST202','42883'].includes(error.code))throw Error('Kør V24 SQL i Supabase først.');throw error;}
     if(profile?.id!==uid)return;
     resetAssignmentDraft();
     if(await refresh())assignMessage(edit?'Tur opdateret med '+sted_ids.length+' pladser. Medarbejderens åbne app opdaterer automatisk.':'Ruten er tildelt med '+sted_ids.length+' pladser.'+(planned?' Starttid gemt og besked lagt i kø.':''),true);
