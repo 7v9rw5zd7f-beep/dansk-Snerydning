@@ -59,7 +59,7 @@ button.tile:hover{background:#d3e4f5}button.tile:focus-visible,button:focus-visi
 
 .billing-layout{display:grid;grid-template-columns:minmax(0,0.82fr) minmax(0,1.18fr);gap:18px;margin-top:16px;align-items:start}.billing-side{min-width:0}.billing-side h3{margin:0 0 8px}.billing-list{max-height:680px;overflow:auto;display:flex;flex-direction:column;gap:6px;padding:2px}.billing-place{display:block;width:100%;margin:0;padding:12px;text-align:left;background:#fff;border:1px solid #d5e0ec;color:#14263d;border-radius:9px;white-space:normal;overflow-wrap:anywhere}.billing-place:hover,.billing-place[aria-pressed=true]{background:#e7f0fb;border-color:#205da8}.billing-place[aria-pressed=true]{outline:2px solid #205da8;outline-offset:-2px}.billing-place-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}.billing-place .muted,.billing-last{font-size:13px;margin-top:4px}.billing-days-badge{font-size:12px;white-space:nowrap;background:#e1ebf7;color:#23436a;border-radius:12px;padding:3px 8px}.billing-last{color:#405a74}.billing-detail{background:#f8fafc;border:1px solid #d5e0ec;padding:16px;border-radius:12px;min-width:0}.billing-detail h2{margin-bottom:4px;overflow-wrap:anywhere}.billing-detail h3{margin:16px 0 8px}.billing-date-filter{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}.billing-date-filter input{background:#fff;min-width:0}.billing-actions{display:flex;flex-wrap:wrap;gap:6px;margin:9px 0}.billing-actions button{margin:0}.billing-date-row{display:flex;align-items:center;gap:10px;padding:11px 9px;border-bottom:1px solid #dce5ed;cursor:pointer;background:#fff}.billing-date-row:first-child{border-top:1px solid #dce5ed}.billing-date-row:has(input:checked){background:#e5effb}.billing-date-row input{width:21px;height:21px;flex-shrink:0;margin:0;accent-color:#205da8}.billing-date-info{display:flex;align-items:center;justify-content:space-between;gap:8px;flex:1;flex-wrap:wrap}.billing-date-info strong{font-size:15px}.billing-work-label{font-size:14px;color:#17643e;font-weight:650}.billing-days{max-height:480px;overflow:auto}.billing-box{background:#e6eef7;border:1px solid #d0ddec;border-radius:10px;padding:12px;margin:14px 0 0}.billing-box p{margin:8px 0}.billing-box strong{display:block}.billing-box .billing-actions{margin-bottom:0}.billing-note{font-size:13px;color:#53677d;margin:8px 0}.billing-prompt{border:1px dashed #b5c8dc;border-radius:10px;padding:20px;background:#f8fafc;color:#425973}.billing-place:disabled{opacity:.68}
 @media(max-width:720px){.billing-layout{grid-template-columns:1fr}.billing-list{max-height:300px}.billing-detail{padding:12px}.billing-days{max-height:390px}.billing-date-info{align-items:flex-start;flex-direction:column;gap:3px}}
-.employee-danger{background:#a52d38;color:white}#employeeEditor{scroll-margin-top:16px}#employeeMsg:empty,#employeeEditMsg:empty{display:none}
+.tour-trash{margin:18px 0 0;padding:12px;border:1px solid #d5dde7;border-radius:10px;background:#f8fafc}.tour-trash summary{cursor:pointer;font-weight:650}.tour-trash .item{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.tour-trash button{flex-shrink:0}.tour-action-status:empty{display:none}.employee-danger{background:#a52d38;color:white}#employeeEditor{scroll-margin-top:16px}#employeeMsg:empty,#employeeEditMsg:empty{display:none}
 /* V17 administration */
 .admin-folder-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin:12px 0}
 .admin-folder{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-height:180px;padding:20px;margin:0;text-align:left;background:#f3f7fb;color:#14263d;border:1px solid #d5e0ec;border-radius:12px}
@@ -155,7 +155,8 @@ button.tile:hover{background:#d3e4f5}button.tile:focus-visible,button:focus-visi
 <button type="submit" id="submitAssignment" disabled>Gem og tildel rute</button>
 <p id="assignmentMsg" role="status"></p>
 </form>
-<div class="split"><h2>Rutestatus</h2><button id="refreshAssignments" type="button" class="secondary">Opdater</button></div><div id="assignmentList"></div></section>
+<div class="split"><h2>Rutestatus</h2><button id="refreshAssignments" type="button" class="secondary">Opdater</button></div><p id="assignmentDeleteStatus" class="tour-action-status" role="status"></p><div id="assignmentList"></div>
+<details id="assignmentTrash" class="tour-trash"><summary id="assignmentTrashTitle">Papirkurv – tildelte ture (0)</summary><p class="muted">Tildelte ture kan gendannes. Allerede sendte telefonbeskeder kan ikke trækkes tilbage.</p><div id="assignmentTrashList"></div></details></section>
 <section class="page" id="overview" hidden><div class="live-overview-head"><h1>Driftsoverblik</h1><div><button type="button" class="secondary" id="refresh">Opdater</button><button type="button" class="secondary" id="openLive">Åbn live-kort</button></div></div><div class="live-card"><div class="fleet-admin-content" id="overviewFleetAdmin" hidden><div class="live-stats" id="overviewFleetStats"></div><div class="live-map-toolbar"><strong id="overviewFleetFilter">Alle ruter og pladser</strong><button type="button" class="secondary" id="overviewFleetAll" aria-pressed="true">Vis alle ruter</button></div></div><div id="overviewFleetMap" class="live-map live-admin-map" aria-label="Alle ruter, pladser og aktive køretøjer"></div><p id="overviewFleetStatus" class="muted" role="status"></p><div class="fleet-admin-content" id="overviewFleetHead" hidden><h3>Medarbejdere på tur</h3></div><div id="overviewFleetList" class="live-driver-grid"></div><div class="fleet-admin-content" id="overviewFleetRoutePanel" hidden><h3>Faste ruter og rutefarver</h3><div id="overviewFleetRoutes" class="live-route-grid"></div></div></div><p class="muted">GPS vises kun fra aktive ture med deling slået til. Klik på en medarbejder eller rute for at vise dens pladser og signal.</p><div class="overview-management"><h2>Administration</h2><div class="grid" id="counts"></div></div></section>
 <section class="page" id="adminHub" hidden>
 <div class="split"><h2>Administration</h2><button type="button" class="secondary" data-page="overview">Tilbage til overblik</button></div>
@@ -275,7 +276,8 @@ button.tile:hover{background:#d3e4f5}button.tile:focus-visible,button:focus-visi
 <h3>Pladser der mangler kortkontrol</h3><div id="mapMissingList"></div>
 </section>
 <section class="page" id="livePage" hidden><div class="split"><h2>Live-kort</h2><button class="secondary" id="liveFit">Tilpas kortet</button></div><label class="gps-check" id="followGPSLabel"><input id="followGPS" type="checkbox" checked> Følg min telefon på kortet</label><div class="fleet-admin-content" id="fleetAdmin" hidden><div class="live-stats" id="fleetStats"></div><div class="live-map-toolbar"><strong id="fleetFilter">Alle ruter og pladser</strong><button type="button" class="secondary" id="fleetAll" aria-pressed="true">Vis alle ruter</button></div></div><div id="fleetMap" class="live-map" aria-label="Live-kort"></div><p id="fleetStatus" class="muted" role="status"></p><div class="fleet-admin-content" id="fleetHead" hidden><h3>Medarbejdere på tur</h3></div><div id="fleetList" class="live-driver-grid"></div><div class="fleet-admin-content" id="fleetRoutePanel" hidden><h3>Faste ruter og rutefarver</h3><div id="fleetRoutes" class="live-route-grid"></div></div><p class="muted">Positioner er seneste modtagne GPS-måling. Pladser vises med deres oprindelige rutefarver.</p></section>
-<section class="page" id="historyPage" hidden><div class="split"><h2>Kørte ruter</h2><button type="button" class="secondary" id="refreshHistory">Opdater</button></div><div class="history-filter"><label>Filtrér efter dato (afsluttet)<input type="date" id="historyDate"></label><label>Medarbejder<select id="historyEmployee"></select></label></div><div class="history-export"><div class="split"><h3>PDF og fakturabilag</h3><strong id="historySelectedCount">0 valgt</strong></div><div class="history-buttons"><button id="historySelectAll" type="button" class="secondary">Vælg alle viste</button><button id="historyClear" type="button" class="secondary">Fjern alle valg</button></div><div class="history-buttons"><button id="historyOpenPdf" type="button" disabled>Åbn valgte som PDF</button><button id="historyOpenBilag" type="button" disabled>Åbn valgte bilag</button><button id="historyGetBilag" type="button" disabled>Hent samlet bilag</button><button id="historyGetZip" type="button" class="secondary" disabled>Hent separate bilag (ZIP)</button></div><p class="muted">PDF viser alle tildelte pladser og deres behandling. Fakturabilag viser kun pladser med bekræftet saltning eller skrabning. Ingen klokkeslæt eller adgangskoder.</p><p id="historyExportStatus" class="muted" role="status"></p></div><p class="muted">Du kan også rette registreringerne på den enkelte tur.</p><div id="historyList"></div></section>
+<section class="page" id="historyPage" hidden><div class="split"><h2>Kørte ruter</h2><button type="button" class="secondary" id="refreshHistory">Opdater</button></div><div class="history-filter"><label>Filtrér efter dato (afsluttet)<input type="date" id="historyDate"></label><label>Medarbejder<select id="historyEmployee"></select></label></div><div class="history-export"><div class="split"><h3>PDF og fakturabilag</h3><strong id="historySelectedCount">0 valgt</strong></div><div class="history-buttons"><button id="historySelectAll" type="button" class="secondary">Vælg alle viste</button><button id="historyClear" type="button" class="secondary">Fjern alle valg</button></div><div class="history-buttons"><button id="historyOpenPdf" type="button" disabled>Åbn valgte som PDF</button><button id="historyOpenBilag" type="button" disabled>Åbn valgte bilag</button><button id="historyGetBilag" type="button" disabled>Hent samlet bilag</button><button id="historyGetZip" type="button" class="secondary" disabled>Hent separate bilag (ZIP)</button></div><p class="muted">PDF viser alle tildelte pladser og deres behandling. Fakturabilag viser kun pladser med bekræftet saltning eller skrabning. Ingen klokkeslæt eller adgangskoder.</p><p id="historyExportStatus" class="muted" role="status"></p></div><p class="muted">Du kan også rette registreringerne på den enkelte tur.</p><p id="historyDeleteStatus" class="tour-action-status" role="status"></p><div id="historyList"></div>
+<details id="historyTrash" class="tour-trash"><summary id="historyTrashTitle">Papirkurv – afsluttede ture (0)</summary><p class="muted">Slettede ture er skjult fra Kørte ruter og turrapporter. Fakturagrundlag, Apacta-bilag og registreringer bevares. Gendan turen for at se eller rette registreringerne igen.</p><div id="historyTrashList"></div></details></section>
 <section class="page" id="billingPage" hidden>
 <div class="split"><h2>Fakturering</h2><button id="billingRefresh" type="button" class="secondary">Opdater</button></div>
 <p class="muted">Vælg pladser og datoer. Hent et PDF-bilag eller saml behandlingerne pr. Apacta-sag.</p>
@@ -296,7 +298,7 @@ button.tile:hover{background:#d3e4f5}button.tile:focus-visible,button:focus-visi
 </div></div></div>
 <div class="billing-box"><div class="split"><h2>Apacta-overførsel</h2><button id="apRefresh" type="button" class="secondary">Opdater status</button></div><div class="billing-actions"><button id="apMailTest" type="button" class="secondary">Test mailforbindelse</button></div><p id="apMessage" role="status" class="muted"></p><p id="apCount" class="muted"></p><button id="apClear" type="button" class="secondary">Ryd udvalg</button><div id="apBasket"></div><p class="muted">Et PDF-bilag pr. sag sendes til sagens interne mail. Kontrollér modtagelsen i Apacta. Der oprettes ingen faktura.</p><details><summary><strong>Overførte bilag og fakturastatus</strong></summary><div id="apHistory"></div></details></div>
 </section>
-<section class="page" id="places" hidden><div class="split"><h2>Steder</h2><button type="button" class="secondary" data-page="driveHub">← Kørsel</button></div><form id="placeForm" method="post" onsubmit="return false"><label>Navn<input name="navn" required></label><label>Adresse<input name="adresse"></label><label>Fast rute<select name="rute_id" id="routeSelect" required></select></label><label>Prioritet<select name="prioritet"><option>Lav</option><option>Høj</option><option>VIP</option><option>Spare</option><option>Kun sne</option></select></label><label>Noter<input name="noter"></label><button>Opret sted</button></form><div class="place-search"><label>Søg efter pladser<input id="placeSearch" type="search" placeholder="Navn, adresse, rute eller prioritet" autocomplete="off"></label><p class="muted" id="placeSearchCount" role="status"></p></div><div id="placeList"></div></section></div><footer>Dansk-Snerydning ApS · Ruter, pladsgennemgang og GPS, driftsoverblik og fakturering · V25</footer></main><script>
+<section class="page" id="places" hidden><div class="split"><h2>Steder</h2><button type="button" class="secondary" data-page="driveHub">← Kørsel</button></div><form id="placeForm" method="post" onsubmit="return false"><label>Navn<input name="navn" required></label><label>Adresse<input name="adresse"></label><label>Fast rute<select name="rute_id" id="routeSelect" required></select></label><label>Prioritet<select name="prioritet"><option>Lav</option><option>Høj</option><option>VIP</option><option>Spare</option><option>Kun sne</option></select></label><label>Noter<input name="noter"></label><button>Opret sted</button></form><div class="place-search"><label>Søg efter pladser<input id="placeSearch" type="search" placeholder="Navn, adresse, rute eller prioritet" autocomplete="off"></label><p class="muted" id="placeSearchCount" role="status"></p></div><div id="placeList"></div></section></div><footer>Dansk-Snerydning ApS · Ruter, pladsgennemgang og GPS, driftsoverblik og fakturering · V26</footer></main><script>
 "use strict";
 const SUPABASE_URL = "https://nqssabmjjseuheqxnwnx.supabase.co";
 const KEY = "sb_publishable_99N9ap4zf13_b55Y7tAHBQ_C0TIQwrm";
@@ -312,7 +314,8 @@ let editingVehicleId='',vehicleBusy=false;
 let editingEmployeeId='',employeeBusy=false,checkingEmployeeProfile=false;
 let draftBase='',draft=new Map(),assigning=false,assignmentEdit=null,draftPriority='all',sourcePriority='all',ownTourChecking=false;
 let reviewRouteId='',reviewPlaceId='',reviewDirty=false,reviewSaving=false;
-let cache={employees:[],vehicles:[],routes:[],places:[],assignments:[],busy:[],snapshots:[],work:[]};
+let tourTrashBusy=false,tourTrashEpoch=0;
+let cache={employees:[],vehicles:[],routes:[],places:[],assignments:[],archivedTours:[],busy:[],snapshots:[],work:[]};
 function fail(e){return e?.message||'Der opstod en fejl.'}
 const formatTime=t=>t?new Date(t).toLocaleString('da-DK',{timeZone:'Europe/Copenhagen',dateStyle:'short',timeStyle:'short'}):'—';
 const m2=n=>Number(n).toLocaleString('da-DK',{maximumFractionDigits:1})+' m²';
@@ -359,10 +362,12 @@ async function call(name,body,token){
   return data;
 }
 function resetPrivate(){
+  tourTrashEpoch++;tourTrashBusy=false;
+  for(const p of ['assignment','history']){$(p+'TrashList').replaceChildren();$(p+'Trash').open=false;$(p+'DeleteStatus').textContent='';$(p+'TrashTitle').textContent='Papirkurv (0)';}
   closeRouteEditor();routeEditMessage('');
   closeVehicleEditor();$('vehicleArchiveList').replaceChildren();$('vehicleArchive').open=false;vehicleMessage('');$('vehicleCreatePanel').open=true;
   closeEmployeeEditor();$('employeeArchiveList').replaceChildren();$('employeeArchive').open=false;employeeMessage('');
-  clearRoadDraft(true);resetSavedRoadMaps();resetBilling();resetApacta();resetFleetPrivate();clearLocalGps();resetMapPrivate();pushStatus('');loadId++;resetAssignmentDraft();assignMessage('');reviewRouteId='';reviewPlaceId='';reviewDirty=false;reviewMessage('');show('reviewPanel',false);show('reviewEditor',false);profile=null;currentPage=null;cache={employees:[],vehicles:[],routes:[],places:[],assignments:[],busy:[],snapshots:[],work:[]};
+  clearRoadDraft(true);resetSavedRoadMaps();resetBilling();resetApacta();resetFleetPrivate();clearLocalGps();resetMapPrivate();pushStatus('');loadId++;resetAssignmentDraft();assignMessage('');reviewRouteId='';reviewPlaceId='';reviewDirty=false;reviewMessage('');show('reviewPanel',false);show('reviewEditor',false);profile=null;currentPage=null;cache={employees:[],vehicles:[],routes:[],places:[],assignments:[],archivedTours:[],busy:[],snapshots:[],work:[]};
   $('placeSearch').value='';$('reviewSearch').value='';$('placeSearchCount').textContent='';$('reviewSearchCount').textContent='';
   for(const id of ['employeeList','vehicleList','routeList','placeList','assignmentList','workerList','counts','draftList','sourceList','reviewList'])$(id).replaceChildren();
   for(const id of ['employeeForm','vehicleForm','routeForm','placeForm','assignForm','loginForm','recoveryForm','reviewForm'])$(id).reset();
@@ -552,6 +557,46 @@ function renderVehicles(rows){
   }
   if(editingVehicleId&&!rows.some(v=>v.id===editingVehicleId))closeVehicleEditor();
 }
+// V26: Reversible archive of individual tours; master routes and accounting stay intact.
+function tourTrashMessage(text='',ok=false){
+  for(const p of ['assignment','history']){const el=$(p+'DeleteStatus');el.textContent=text;el.className='tour-action-status '+(ok?'success':'error');}
+}
+function tourTrashButton(t,restore=false){
+  const b=create('button',restore?'Gendan tur':'Slet tur',restore?'secondary':'employee-danger');b.type='button';
+  b.dataset.tourTrashButton='true';b.disabled=tourTrashBusy;
+  b.onclick=()=>changeTourArchive(t,restore);return b;
+}
+function renderTourTrash(prefix,status){
+  if(!admin())return;
+  const rows=(cache.archivedTours||[]).filter(t=>t.status===status).sort((a,b)=>String(b.ds_slettet_tid).localeCompare(String(a.ds_slettet_tid)));
+  $(prefix+'TrashTitle').textContent='Papirkurv – '+(status==='tildelt'?'tildelte':'afsluttede')+' ture ('+rows.length+')';
+  const box=$(prefix+'TrashList');box.replaceChildren();
+  if(!rows.length){box.append(create('p','Papirkurven er tom.','muted'));return;}
+  for(const t of rows){
+    const row=create('div',undefined,'item'),info=create('div');info.append(create('strong',routeName(t.rute_id)),create('div',employeeName(t.medarbejder_id)+' · '+(t.status==='afsluttet'?'Afsluttet '+formatTime(t.afsluttet):'Planlagt '+formatTime(t.planlagt_start))),create('div','Slettet '+formatTime(t.ds_slettet_tid),'muted'));row.append(info,tourTrashButton(t,true));box.append(row);
+  }
+}
+async function changeTourArchive(t,restore=false){
+  if(!admin()||tourTrashBusy||assigning||!['tildelt','afsluttet'].includes(t.status))return;
+  const name=routeName(t.rute_id)+' · '+employeeName(t.medarbejder_id);
+  const detail=restore?(t.status==='tildelt'?'Turen bliver synlig hos medarbejderen igen. Telefonbeskeder sendes ikke automatisk igen.':'Turen bliver synlig under Kørte ruter igen.'):
+    (t.status==='tildelt'?'Turen fjernes fra medarbejderens liste. Ikke sendte telefonbeskeder annulleres.':'Turen fjernes fra Kørte ruter og eksport af turrapporter. Fakturagrundlag, Apacta-bilag og registreringer bevares.');
+  if(!confirm((restore?'Gendan':'Slet')+' "'+name+'"?\n'+detail+(!restore&&assignmentEdit?.id===t.id?'\nUgemte ændringer til denne tur kasseres.':'')))return;
+  const uid=profile.id,epoch=++tourTrashEpoch;const current=()=>profile?.id===uid&&epoch===tourTrashEpoch&&admin();
+  tourTrashBusy=true;for(const b of document.querySelectorAll('[data-tour-trash-button]'))b.disabled=true;tourTrashMessage(restore?'Gendanner tur…':'Flytter tur til papirkurven…',true);
+  try{
+    const {error}=await db.rpc('ds_v26_tur_papirkurv',{p_tildeling_id:t.id,p_forventet_status:t.status,p_revision:t.ds_plan_revision??0,p_forventet_slettet_tid:t.ds_slettet_tid??null,p_gendan:restore});
+    if(error){if(['PGRST202','42883'].includes(error.code))throw Error('Kør V26 SQL i Supabase først.');throw error;}
+    if(!current())return;
+    if(!restore&&assignmentEdit?.id===t.id)resetAssignmentDraft();
+    if(!restore)historySelected.delete(t.id);
+    // Refresh from server; do not claim changes unless the RPC succeeded.
+    const ok=await refresh();if(!current())return;
+    if(!ok){tourTrashMessage('Ændringen er gemt. Tryk Opdater for at hente den nye liste.',true);return;}
+    tourTrashMessage(restore?'Turen er gendannet.':'Turen er slettet fra listen. Den kan gendannes under '+(t.status==='afsluttet'?'Kørte ruter':'Tildel ruter')+' → Papirkurv.'+(t.status==='afsluttet'?' Fakturering er uændret.':''),true);
+  }catch(e){if(current())tourTrashMessage(fail(e));}
+  finally{if(current()){tourTrashBusy=false;for(const b of document.querySelectorAll('[data-tour-trash-button]'))b.disabled=false;}}
+}
 function renderAdmin(){
   const {employees:e,vehicles:v,routes:r,places:s,assignments:a}=cache;
   const empCount=e.filter(x=>x.aktiv).length,vehCount=v.filter(x=>x.aktiv).length;
@@ -578,7 +623,7 @@ function renderAdmin(){
   options('historyEmployee',cache.employees,'Alle medarbejdere');renderHistory();
   if(currentPage==='billingPage')renderBilling();
   if(['overview','livePage'].includes(currentPage)){const state=fleetMaps.get(fleetPrefix()+'Map');renderFleetAdmin(!state?.fitted||state?.geometryKey==='[]');}
-  const box=$('assignmentList');box.replaceChildren();cleanSavedRoadMaps();
+  const box=$('assignmentList');box.replaceChildren();cleanSavedRoadMaps();renderTourTrash('assignment','tildelt');
   if(!a.length)box.append(create('p','Ingen ruter tildelt endnu.','muted'));
   for(const t of a){
     const c=create('article',undefined,'card');
@@ -596,6 +641,7 @@ function renderAdmin(){
     }
     if(['tildelt','startet'].includes(t.status)&&t.bruger_pladsudvalg){const edit=create('button','Redigér udsendt tur','secondary');edit.type='button';edit.onclick=()=>openAssignmentEdit(t);c.append(edit);}
     if(t.status==='afsluttet'){const b=create('button','Se og ret kørt rute','secondary');b.onclick=()=>{page('historyPage');$('historyDate').value='';$('historyEmployee').value='';renderHistory(t.id);};c.append(b);}
+    if(['tildelt','afsluttet'].includes(t.status))c.append(tourTrashButton(t));
     box.append(c);
   }
 }
@@ -678,6 +724,15 @@ async function allRows(table,sort,second){
     all.push(...(res.data||[]));if((res.data||[]).length<size)return {data:all};
   }
 }
+async function readTours(isAdmin,uid){
+  const all=[],size=200;
+  for(let offset=0;;offset+=size){
+    let q=db.from('rutetildelinger').select('*').order('oprettet',{ascending:false}).order('id');
+    if(!isAdmin)q=q.eq('medarbejder_id',uid).is('ds_slettet_tid',null);
+    const res=await q.range(offset,offset+size-1);if(res.error)return res;
+    all.push(...(res.data||[]));if((res.data||[]).length<size)return {data:all};
+  }
+}
 async function refresh(){
   if(!profile)return false;
   const id=++loadId,uid=profile.id,isAdmin=admin();
@@ -687,7 +742,7 @@ async function refresh(){
       db.from('køretøjer').select('*').order('navn'),
       db.from('ruter').select('*').order('navn'),
       allRows('steder','navn','id'),
-      isAdmin?db.from('rutetildelinger').select('*').order('oprettet',{ascending:false}):db.from('rutetildelinger').select('*').eq('medarbejder_id',uid).order('oprettet',{ascending:false}),
+      readTours(isAdmin,uid),
       db.rpc('optagede_koeretoejer'),
       allRows('rutetildeling_pladser','tildeling_id','raekkefoelge'),
       allRows('ds_behandling','tildeling_id','sted_id')
@@ -695,7 +750,7 @@ async function refresh(){
     if(id!==loadId||profile?.id!==uid)return false;
     for(const res of results)if(res.error)throw res.error;
     const [employees,vehicles,routes,places,assignments,busy,snapshots,work]=results.map(x=>x.data||[]);
-    cache={employees,vehicles,routes,places,assignments,busy:busy.map(x=>x.koeretoej_id),snapshots,work};
+    cache={employees,vehicles,routes,places,assignments:assignments.filter(t=>!t.ds_slettet_tid),archivedTours:isAdmin?assignments.filter(t=>!!t.ds_slettet_tid):[],busy:busy.map(x=>x.koeretoej_id),snapshots,work};
     if(isAdmin)renderAdmin();renderWorker();updateGPSControls();if(gpsTour&&!assignments.some(t=>t.id===gpsTour&&t.status==='startet'))clearLocalGps();message('');return true;
   }catch(e){if(id===loadId){message('Kunne ikke hente oplysninger: '+fail(e));}return false;}
 }
@@ -1633,11 +1688,11 @@ async function loadReportData(ids){
   const uid=profile.id,unique=[...new Set(ids)];
   if(!unique.length)throw Error('Vælg mindst én rute først.');
   const [ts,ps]=await Promise.all([
-    exportRead('rutetildelinger','id,rute_id,status,afsluttet,arbejdstype',unique,'id'),
+    exportRead('rutetildelinger','id,rute_id,status,afsluttet,arbejdstype,ds_slettet_tid',unique,'id'),
     exportRead('ds_behandling','tildeling_id,sted_id,navn,adresse,prioritet,raekkefoelge,saltet,skrabet,registreret',unique,'tildeling_id','sted_id')
   ]);
   if(!admin()||profile.id!==uid)throw Error('Login er ændret. Eksport afbrudt.');
-  if(ts.length!==unique.length||ts.some(t=>t.status!=='afsluttet'||!t.afsluttet))throw Error('En eller flere ture er ikke længere afsluttet. Opdater og prøv igen.');
+  if(ts.length!==unique.length||ts.some(t=>t.status!=='afsluttet'||!t.afsluttet||t.ds_slettet_tid))throw Error('En eller flere ture er slettet eller ikke længere afsluttet. Opdater og prøv igen.');
   return ts.map(t=>{
     const places=ps.filter(p=>p.tildeling_id===t.id).sort((a,b)=>(a.raekkefoelge??0)-(b.raekkefoelge??0)||String(a.navn).localeCompare(String(b.navn),'da'));
     return{id:t.id,name:routeName(t.rute_id),date:historyDay(t.afsluttet),mode:t.arbejdstype,places:places.map(p=>({name:p.navn||'Uden navn',address:p.adresse||'',salt:p.saltet===true,snow:p.skrabet===true,registered:!!p.registreret,priority:p.prioritet||''}))};
@@ -1821,7 +1876,7 @@ function billingBuildIndex(rows){
       if(!site.days.has(day))site.days.set(day,{date:day,salt:0,snow:0,fallback:false,entries:[]});
       const d=site.days.get(day);if(type==='salt')d.salt++;else d.snow++;
       d.fallback=d.fallback||fallback;
-      d.entries.push({tour:p.tildeling_id,type,name:p.navn||'Plads uden navn',address:p.adresse||'',fallback});
+      d.entries.push({tour:p.tildeling_id,type,name:p.navn||'Plads uden navn',address:p.adresse||'',fallback,archived:!!t.ds_slettet_tid});
     }
   }
   return sites;
@@ -1854,7 +1909,7 @@ async function readBillingRows(stedId=null){
   const rows=[],size=200;
   for(let offset=0;;offset+=size){
     // FK ds_behandling.tildeling_id -> rutetildelinger.id. RLS is still enforced on both tables.
-    let q=db.from('ds_behandling').select('tildeling_id,sted_id,navn,adresse,saltet,skrabet,saltet_tid,skrabet_tid,rutetildelinger!inner(id,status,startet,afsluttet)')
+    let q=db.from('ds_behandling').select('tildeling_id,sted_id,navn,adresse,saltet,skrabet,saltet_tid,skrabet_tid,rutetildelinger!inner(id,status,startet,afsluttet,ds_slettet_tid)')
       .eq('rutetildelinger.status','afsluttet').or('saltet.eq.true,skrabet.eq.true').order('sted_id').order('tildeling_id');
     if(stedId)q=q.eq('sted_id',stedId);
     const {data,error}=await q.range(offset,offset+size-1);if(error)throw error;
@@ -1926,7 +1981,7 @@ function renderBilling(){
   for(const d of visible){
     const row=create('label',undefined,'billing-date-row'),check=create('input');check.type='checkbox';check.setAttribute('aria-label','Vælg '+dayText(d.date));
     const date=create('strong',dayText(d.date)+(d.fallback?' *':'')),work=create('span',billingWorkText(d),'billing-work-label');
-    const info=create('span',undefined,'billing-date-info');info.append(date,work);const apStatus=apDateStatus(site,d);if(apStatus)info.append(create('span',apStatus,'muted'));
+    const info=create('span',undefined,'billing-date-info');info.append(date,work);if(d.entries.some(e=>e.archived))info.append(create('span','Inkl. tur i papirkurv · fakturagrundlag bevaret','muted'));const apStatus=apDateStatus(site,d);if(apStatus)info.append(create('span',apStatus,'muted'));
     row.append(check,info);row.dataset.date=d.date;
     billingChecks.push({el:check,date:d.date});check.onchange=()=>{if(billingLoading||billingExporting)return;if(check.checked)billingDates.add(d.date);else billingDates.delete(d.date);updateBillingControls(site);};
     $('billingDays').append(row);
@@ -2275,7 +2330,7 @@ $('apRefresh').onclick=()=>refreshApacta();
 function renderHistory(openId){
   if(!admin())return;
   const box=$('historyList'),date=$('historyDate').value,employee=$('historyEmployee').value;box.replaceChildren();
-  historyChecks=[];historyGroupChecks=[];
+  historyChecks=[];historyGroupChecks=[];renderTourTrash('history','afsluttet');
   const ts=cache.assignments.filter(t=>t.status==='afsluttet'&&(!date||historyDay(t.afsluttet)===date)&&(!employee||t.medarbejder_id===employee)).sort((a,b)=>historyDay(b.afsluttet).localeCompare(historyDay(a.afsluttet))||routeName(a.rute_id).localeCompare(routeName(b.rute_id),'da'));
   historyVisible=ts.map(t=>t.id);
   if(!ts.length){box.append(create('p','Ingen afsluttede ture matcher.','muted'));historySelectionUpdate();return;}
@@ -2293,7 +2348,7 @@ function renderHistory(openId){
       rc.type='checkbox';rc.setAttribute('aria-label','Vælg '+routeName(t.rute_id)+' den '+dayText(date));historyChecks.push({el:rc,id:t.id});rc.onchange=()=>chooseHistory([t.id],rc.checked);
       rl.append(rc,create('h3',routeName(t.rute_id)));rh.append(rl);c.append(rh,create('p',employeeName(t.medarbejder_id)+' · '+vehicleName(t['køretøj_id'])),create('p','Start '+formatTime(t.startet)+' · Slut '+formatTime(t.afsluttet)),progressBlock(t));
       const actions=create('div',undefined,'history-file-actions'),pdf=create('button','Åbn PDF','secondary'),openBilag=create('button','Åbn bilag','secondary'),bilag=create('button','Hent bilag','secondary');
-      pdf.onclick=()=>exportHistory([t.id],'pdf',true);openBilag.onclick=()=>exportHistory([t.id],'bilag',true);bilag.onclick=()=>exportHistory([t.id],'bilag',false);actions.append(pdf,openBilag,bilag);c.append(actions);
+      pdf.onclick=()=>exportHistory([t.id],'pdf',true);openBilag.onclick=()=>exportHistory([t.id],'bilag',true);bilag.onclick=()=>exportHistory([t.id],'bilag',false);actions.append(pdf,openBilag,bilag,tourTrashButton(t));c.append(actions);
       const ps=workFor(t.id),d=create('details');d.open=t.id===openId;d.append(create('summary','Se og ret '+ps.length+' pladser'));
       function fill(){if(d.children.length>1)return;const latest=workFor(t.id);if(!latest.length)d.append(create('p','Denne ældre tur har ikke et gemt pladsudvalg. Der kan ikke rekonstrueres sikker historik.','muted'));for(const p of latest)d.append(workCard(p,t,true));}
       d.ontoggle=()=>{if(d.open)fill();};if(d.open)fill();
@@ -2591,7 +2646,7 @@ async function checkOwnTourChanges(){
   if(ownTourChecking||!profile||currentPage!=='worker'||document.hidden)return;
   const uid=profile.id,version=loadId;ownTourChecking=true;
   try{
-    const {data,error}=await db.from('rutetildelinger').select('id,status,ds_plan_revision').eq('medarbejder_id',uid).in('status',['tildelt','startet']);
+    const {data,error}=await db.from('rutetildelinger').select('id,status,ds_plan_revision').eq('medarbejder_id',uid).is('ds_slettet_tid',null).in('status',['tildelt','startet']);
     if(error||profile?.id!==uid||loadId!==version||currentPage!=='worker')return;
     const key=rows=>JSON.stringify(rows.map(t=>[t.id,t.status,t.ds_plan_revision??0]).sort((a,b)=>a[0].localeCompare(b[0])));
     const own=cache.assignments.filter(t=>t.medarbejder_id===uid&&['tildelt','startet'].includes(t.status));
