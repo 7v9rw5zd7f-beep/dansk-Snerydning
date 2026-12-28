@@ -278,6 +278,38 @@ button.tile:hover{background:#d3e4f5}button.tile:focus-visible,button:focus-visi
 .group-selected-tools{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.group-selected-tools button{margin:0;font-size:13px}
 #billingGroupBasketNote{margin:7px 0 0;font-size:13px}
 @media(max-width:720px){.group-manager form{grid-template-columns:1fr}.group-panel .group-controls{align-items:stretch}.group-panel .group-controls label{flex-basis:100%}.group-place-row{flex-wrap:wrap}.billing-group-tab{flex-grow:1}}
+/* V35: final ordered review, independent of the place-selection filters */
+.final-order-panel{border:1px solid #c6d8e9;border-radius:14px;background:#f6f9fc;padding:16px;margin:16px 0}
+.final-order-panel h3{margin:0;font-size:19px}
+.final-order-header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.final-order-header p{margin:5px 0 0;font-size:13px;color:#526477}
+.final-order-badge{display:inline-flex;font-size:12px;font-weight:650;padding:5px 9px;border-radius:20px;background:#e0eaf5;color:#244a70}
+.final-order-badge.suggested{background:#d9f0e2;color:#17633b}
+.final-order-tools{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.final-order-tools button{margin:0;font-size:13px;padding:9px 12px}
+.final-order-stops{list-style:none;padding:0 3px 0 0;margin:0;max-height:520px;overflow:auto;overscroll-behavior:contain}
+.final-order-stops.expanded{max-height:none;overflow:visible}
+.final-order-row{display:flex;align-items:center;gap:8px;min-height:54px;padding:7px 9px;margin:5px 0;background:#fff;border:1px solid #d6e0ea;border-left:4px solid #205da8;border-radius:9px;min-width:0;position:relative}
+.final-order-row.drop-before{box-shadow:0 -3px 0 #205da8}
+.final-order-row.drop-after{box-shadow:0 3px 0 #205da8}
+.final-order-row.dragging{opacity:.55}
+.final-order-handle{cursor:grab;color:#627891;font-size:21px;line-height:1;flex-shrink:0;padding:5px 2px;user-select:none;touch-action:pan-y}
+.final-order-handle:active{cursor:grabbing}
+.final-order-number{display:grid;place-items:center;min-width:32px;height:32px;border-radius:50%;background:#dfebf7;color:#244a70;font-size:14px;font-weight:700;flex-shrink:0}
+.final-order-name{min-width:0;flex:1;overflow-wrap:anywhere;line-height:1.3}
+.final-order-name strong{display:block;font-size:15px}
+.final-order-name small{display:block;margin-top:3px;color:#53687d;font-size:11px}
+.final-order-moves{display:flex;align-items:center;gap:4px;flex-shrink:0}
+.final-order-moves button{margin:0;min-width:33px;padding:7px 9px;font-size:15px;line-height:1.1}
+.final-order-moves select,.final-order-moves input{width:63px;font-size:13px;margin:0;min-height:34px;padding:5px 6px}
+.final-order-moves .position-label{font-size:11px;color:#526477;display:block;margin-right:2px}
+.final-order-position{display:flex;align-items:center;gap:3px}
+.final-order-locked{font-size:12px;color:#785b20;white-space:nowrap}
+.final-road-message{display:flex;gap:9px;align-items:center;flex-wrap:wrap;padding:9px 11px;margin-top:12px;border:1px solid #d6e0ea;background:white;border-radius:9px}
+.final-road-message p{flex:1;min-width:150px;margin:0;font-size:13px}.final-road-message button{margin:0;font-size:13px}
+#finalOrderMessage{font-size:13px;margin:8px 0 0;min-height:1em}
+@media(max-width:600px){.final-order-panel{padding:10px}.final-order-row{flex-wrap:wrap;gap:6px}.final-order-name{flex:1;min-width:120px}.final-order-moves{margin-left:auto}.final-order-moves button,.final-order-moves select,.final-order-moves input{min-height:44px}.final-order-moves button{min-width:44px}.final-order-stops{max-height:440px}}
+@media(pointer:coarse){.final-order-handle{display:none}}
 </style><header><b>❄ Dansk-Snerydning ApS</b><div>Vintertjeneste · Driftsplatform</div></header><main>
 <section id="login" class="login"><h1>Log ind</h1><form id="loginForm" method="post" onsubmit="return false"><fieldset id="loginFields" disabled style="border:0;padding:0;margin:0;min-width:0"><label>Brugernavn<input id="loginUsername" autocomplete="username" required></label><label>Adgangskode<input id="loginPassword" type="password" autocomplete="current-password" required></label><button type="submit">Log ind</button></fieldset></form><p id="loginMsg" class="error" role="alert">Indlæser login…</p></section>
 <section id="recovery" class="login" hidden><h1>Vælg ny adgangskode</h1><form id="recoveryForm" method="post" onsubmit="return false"><label>Ny adgangskode<input id="newPassword" type="password" autocomplete="new-password" minlength="12" required></label><label>Gentag adgangskode<input id="repeatPassword" type="password" autocomplete="new-password" minlength="12" required></label><button type="submit">Gem adgangskode</button><button type="button" class="secondary" id="cancelRecovery">Annuller</button></form><p id="recoveryMsg" class="error" role="alert"></p></section>
@@ -320,11 +352,19 @@ button.tile:hover{background:#d3e4f5}button.tile:focus-visible,button:focus-visi
 <label class="assign-return"><input type="checkbox" id="assignReturn" checked> Medregn retur til første plads</label>
 <label>Startplads til optimering<select id="assignStartPlace"><option value="">Første plads med GPS</option></select></label>
 <div><button type="button" id="optimizeAssignment">Foreslå hurtigste rækkefølge</button><button type="button" class="secondary" id="calculateRoad">Beregn vejkort i nuværende rækkefølge</button></div>
-<p class="muted">Numrene følger rækkefølgen ovenfor. Blå linje = bilvejkort; orange stiplet linje = bilbaseret planlægningsskøn for traktor, ikke en lovlig traktorrute. Efter manuelle ændringer: beregn igen. Kørsel på pladser, til/fra garage, saltning og skrabning medregnes ikke.</p>
+<p class="muted">Numrene på kortet følger den endelige kørselsrækkefølge nedenfor. Blå linje = bilvejkort; orange stiplet linje = bilbaseret planlægningsskøn for traktor, ikke en lovlig traktorrute. Efter manuelle ændringer: beregn igen. Kørsel på pladser, til/fra garage, saltning og skrabning medregnes ikke.</p>
 <p id="optimizeNotice" role="status" class="muted" hidden></p>
 <p id="roadNotice" role="status" class="muted"></p><div id="assignRoadMap" class="road-map" aria-label="Planlagt vejforløb og nummererede pladser"></div>
 </div>
-<p class="muted">De faste ruter ændres ikke. Medarbejderen vælger et køretøj af den tildelte type.</p>
+<div id="finalOrderPanel" class="final-order-panel" aria-label="Endelig kørselsrækkefølge">
+ <div class="final-order-header"><div><h3>Endelig kørselsrækkefølge <span id="finalOrderCount"></span></h3><p id="finalOrderEnds"></p></div><span id="finalOrderBadge" class="final-order-badge"></span></div>
+ <div class="final-order-tools"><button type="button" class="secondary" id="finalOrderUndo">Fortryd flytning</button><button type="button" class="secondary" id="finalOrderRestore">Gendan forslag</button><button type="button" class="secondary" id="finalOrderExpand" aria-expanded="false">Vis hele listen</button></div>
+ <p class="muted" style="font-size:13px;margin:5px 0 10px">Træk i håndtaget, brug pilene eller vælg et nyt nummer. Listen er den rækkefølge, medarbejderen får.</p>
+ <ol id="finalOrderList" class="final-order-stops" aria-label="Alle valgte pladser i kørselsrækkefølge"></ol>
+ <p id="finalOrderMessage" role="status" aria-live="polite"></p>
+ <div class="final-road-message"><p id="finalOrderRoadStatus"></p><button type="button" class="secondary" id="finalOrderRecalculate">Beregn vejkort i denne rækkefølge</button></div>
+ </div>
+ <p class="muted">De faste ruter ændres ikke. Medarbejderen vælger et køretøj af den tildelte type.</p>
 <div class="assign-time"><h3>Planlagt start</h3><div class="assign-date-grid"><label for="assignDate">Dato<input id="assignDate" type="date"></label><label for="assignTime">Klokkeslæt<input id="assignTime" type="time" step="60"></label></div><p class="muted" id="startHelp">Dansk tid. Valgfrit. Medarbejderen får besked, hvis telefonbeskeder er aktiveret.</p></div>
 <button type="submit" id="submitAssignment" disabled>Gem og tildel rute</button>
 <p id="assignmentMsg" role="status"></p>
@@ -497,7 +537,7 @@ button.tile:hover{background:#d3e4f5}button.tile:focus-visible,button:focus-visi
 <section class="page" id="places" hidden><div class="split"><h2>Steder</h2><button type="button" class="secondary" data-page="driveHub">← Kørsel</button></div><details class="group-manager"><summary>Administrér faktureringsgrupper</summary>
  <form id="placeGroupForm" method="post" onsubmit="return false"><label>Opret eller redigér<select id="placeGroupEdit"></select></label><label>Navn<input id="placeGroupName" maxlength="100" placeholder="F.eks. nyt firma" required></label><button type="submit" id="placeGroupSave">Gem gruppe</button></form>
  <p class="muted" id="placeGroupNote"></p></details><form id="placeForm" method="post" onsubmit="return false"><label>Navn<input name="navn" required></label><label>Adresse<input name="adresse"></label><label>Fast rute<select name="rute_id" id="routeSelect" required></select></label><label>Prioritet<select name="prioritet"><option>Lav</option><option>Høj</option><option>VIP</option><option>Spare</option><option>Kun sne</option></select></label><label>Noter<input name="noter"></label><label>Faktureringsgruppe<select name="ds_faktureringsgruppe_id" id="newPlaceGroup"></select></label><button>Opret sted</button></form><div class="place-search"><label>Søg efter pladser<input id="placeSearch" type="search" placeholder="Navn, adresse, rute eller prioritet" autocomplete="off"></label><label>Vis pladser fra<select id="placeGroupFilter"></select></label><p class="muted" id="placeSearchCount" role="status"></p></div>
- <div class="group-panel" id="placeGroupBulk"><h3>Tildel gruppe til eksisterende pladser</h3><div class="group-selected-tools"><button type="button" class="secondary" id="placeGroupSelectAll">Vælg viste pladser</button><button type="button" class="secondary" id="placeGroupClear">Fjern valg</button><strong id="placeGroupCount"></strong></div><div class="group-controls"><label>Faktureringsgruppe<select id="placeGroupBulkChoice"></select></label><button type="button" id="placeGroupBulkSave">Gem for valgte</button></div><p id="placeGroupStatus" role="status" aria-live="polite"></p></div><div id="placeList"></div></section></div><footer>Dansk-Snerydning ApS · Ruter, pladsgennemgang og GPS, driftsoverblik og fakturering · V34</footer></main><script>
+ <div class="group-panel" id="placeGroupBulk"><h3>Tildel gruppe til eksisterende pladser</h3><div class="group-selected-tools"><button type="button" class="secondary" id="placeGroupSelectAll">Vælg viste pladser</button><button type="button" class="secondary" id="placeGroupClear">Fjern valg</button><strong id="placeGroupCount"></strong></div><div class="group-controls"><label>Faktureringsgruppe<select id="placeGroupBulkChoice"></select></label><button type="button" id="placeGroupBulkSave">Gem for valgte</button></div><p id="placeGroupStatus" role="status" aria-live="polite"></p></div><div id="placeList"></div></section></div><footer>Dansk-Snerydning ApS · Ruter, pladsgennemgang og GPS, driftsoverblik og fakturering · V35</footer></main><script>
 "use strict";
 const SUPABASE_URL = "https://nqssabmjjseuheqxnwnx.supabase.co";
 const KEY = "sb_publishable_99N9ap4zf13_b55Y7tAHBQ_C0TIQwrm";
@@ -2183,6 +2223,7 @@ function tourPin(p){
 }
 // V25: Bilruting til planlægning. Traktorens tid er et særskilt skøn, aldrig traktornavigation.
 let roadDraft=null,roadSignature='',roadRequest=0,roadBusy=false,roadMap=null,roadLayer=null,roadPaintKey='';
+let finalOrderSuggestion=null,finalOrderUndoState=null,finalOrderDragId='',finalOrderExpanded=false;
 const savedRoadMaps=new Set();
 const roadProfileLabel=p=>p==='traktor'?'🚜 Traktor':p==='bil'?'🚗 Bil':'Køretøjstype ikke valgt';
 const roadKm=n=>(n/1000).toLocaleString('da-DK',{maximumFractionDigits:1})+' km';
@@ -2297,9 +2338,10 @@ async function calculateRoad(optimize){
     const result={ids:order,pins,returnTrip:input.returnTrip,profile:input.profile,provider:carEstimate?'bil-estimat':res.provider,meters:res.meters,seconds:res.seconds,coordinates:res.coordinates,...(carEstimate?{routing_profile:'bil',expected_kmh:speed,car_seconds:res.seconds,seconds:res.tractor_seconds,estimate_method:res.estimate_method,order_method:res.order_method}:{})};
     const updated={ids:order,pins,returnTrip:input.returnTrip,profile:input.profile,speed:input.speed};
     if(!validRoadResult(result,updated))throw Error('Rutetjenesten gav ingen gyldig vejlinje.');
-    if(optimize)setDraftOrder(order);
+    if(optimize){setDraftOrder(order);finalOrderSuggestion=order.slice();finalOrderUndoState=null;$('finalOrderMessage').textContent='Forslaget er klar. Kontrollér eller ret rækkefølgen her, før du tildeler.';}
     roadSignature=roadKey(updated);roadDraft=result;roadBusy=false;roadPaintKey='';renderDraft();
     roadStatus(isTractorEstimate(result)?(optimize?'Rækkefølgen er foreslået med traktorens hastighedsgrænse. ':'Manuel rækkefølge bevaret. ')+'Tiden er estimeret pr. vejafsnit. Orange linje er et bilvejkort; kontrollér lovlige veje.':(optimize?'Vejbaseret forslag. Du kan flytte pladserne og beregne igen. ':'Vejkort beregnet. ')+'Kontrollér lokale skilte og adgang.');
+    if(optimize&&currentPage==='assignments')$('finalOrderPanel').scrollIntoView?.({behavior:'smooth',block:'start'});
   }catch(e){
     if(serial===roadRequest&&profile?.id===uid){roadDraft=null;roadBusy=false;refreshRoadDraft();roadStatus(fail(e),true);}
   }finally{if(serial===roadRequest&&profile?.id===uid){roadBusy=false;draftCount();}}
@@ -2389,7 +2431,7 @@ function syncAssignmentMode(){
   $('startHelp').textContent=editing&&assignmentEdit.status==='startet'?'Turen er startet. Den faktiske start og medarbejder ændres ikke.':'Dansk tid. Valgfrit. Medarbejderen får en besked ved ny tildeling eller ændret fremtidig start og en påmindelse 30 minutter før (hvis muligt).';
 }
 function resetAssignmentDraft(){
-  assignmentEdit=null;draftBase='';draft.clear();draftPriority='all';sourcePriority='all';$('assignForm').reset();$('assignRoadProfile').value='';$('assignTractorSpeed').value='42';$('assignTractorEstimate').hidden=true;$('assignTractorSpeed').required=false;clearRoadDraft();
+  resetFinalOrder();assignmentEdit=null;draftBase='';draft.clear();draftPriority='all';sourcePriority='all';$('assignForm').reset();$('assignRoadProfile').value='';$('assignTractorSpeed').value='42';$('assignTractorEstimate').hidden=true;$('assignTractorSpeed').required=false;clearRoadDraft();
   $('assignReturn').checked=true;$('assignStartPlace').replaceChildren();$('optimizeNotice').textContent='';
   syncAssignmentMode();
 }
@@ -2417,7 +2459,7 @@ function changeBase(){
   if(assigning||assignmentEdit){$('assignRoute').value=draftBase;return;}
   if(wanted===draftBase)return;
   if(draftBase&&draft.size&&!confirm('Skift fast rute? Det nuværende pladsudvalg bliver nulstillet.')){$('assignRoute').value=draftBase;return;}
-  draftBase=wanted;draft.clear();draftPriority='all';sourcePriority='all';$('assignStartPlace').replaceChildren();$('optimizeNotice').textContent='';
+  resetFinalOrder();draftBase=wanted;draft.clear();draftPriority='all';sourcePriority='all';$('assignStartPlace').replaceChildren();$('optimizeNotice').textContent='';
   for(const p of placesForRoute(draftBase).filter(p=>eligiblePlaces().some(x=>x.id===p.id)))draft.set(p.id,true);
   options('sourceRoute',cache.routes.filter(r=>r.aktiv&&r.id!==draftBase),'Vælg en anden rute');
   assignMessage('');renderDraft();
@@ -2443,12 +2485,122 @@ function draftCount(){
   if(stale&&!assigning)assignMessage('Turen er ændret eller afsluttet. Luk redigering og åbn turen igen.');
   $('selectAllPlaces').textContent=draftPriority==='all'?'Vælg alle':'Vælg viste';
   $('deselectAllPlaces').textContent=draftPriority==='all'?'Fravælg alle':'Fravælg viste';
+  renderFinalOrder();
+}
+// V35: one true order (draft Map) feeds the full review list, map and save RPC.
+function sameFinalOrder(a,b){return !!a&&!!b&&a.length===b.length&&a.every((id,i)=>id===b[i]);}
+function sameFinalMembership(a,b){return !!a&&!!b&&a.length===b.length&&new Set(a).size===a.length&&a.every(id=>b.includes(id));}
+function resetFinalOrder(){
+  finalOrderSuggestion=null;finalOrderUndoState=null;finalOrderDragId='';finalOrderExpanded=false;
+  $('finalOrderMessage').textContent='';$('finalOrderList').scrollTop=0;$('finalOrderList').replaceChildren();$('finalOrderPanel').hidden=true;
+}
+function finalMoveBounds(order,id,locked){
+  const i=order.indexOf(id);
+  if(i<0||locked.has(id))return null;
+  let min=i,max=i;
+  while(min>0&&!locked.has(order[min-1]))min--;
+  while(max<order.length-1&&!locked.has(order[max+1]))max++;
+  return {i,min,max};
+}
+function allowedFinalOrder(order,next,locked){
+  return sameFinalMembership(order,next)&&order.every((id,i)=>!locked.has(id)||next[i]===id);
+}
+function applyFinalOrder(next,msg,remember=true){
+  if(!admin()||assigning||roadBusy)return false;
+  const before=selectedDraftIds(),locked=lockedDraftIds();
+  if(sameFinalOrder(before,next)||!allowedFinalOrder(before,next,locked))return false;
+  finalOrderUndoState=remember?{before:before.slice(),after:next.slice()}:null;
+  setDraftOrder(next);$('optimizeNotice').textContent='';
+  $('finalOrderMessage').textContent=msg;renderDraft();
+  return true;
+}
+function moveDraftTo(id,index,reveal=true){
+  if(!admin()||assigning||roadBusy||!Number.isInteger(index))return false;
+  const order=selectedDraftIds(),bounds=finalMoveBounds(order,id,lockedDraftIds());
+  if(!bounds||index<bounds.min||index>bounds.max||index===bounds.i)return false;
+  const next=order.slice();next.splice(bounds.i,1);next.splice(index,0,id);
+  const name=draftById().get(id)?.navn||'Pladsen';
+  const moved=applyFinalOrder(next,name+' flyttet til nr. '+(index+1)+'.');
+  if(moved&&reveal){const row=Array.from($('finalOrderList').children).find(el=>el.dataset?.siteId===id);row?.scrollIntoView?.({block:'nearest'});}
+  return moved;
 }
 function moveDraft(id,delta){
-  if(assigning)return;const order=selectedDraftIds(),i=order.indexOf(id),j=i+delta,locked=lockedDraftIds();
-  if(j<0||j>=order.length||locked.has(id)||locked.has(order[j]))return;
-  [order[i],order[j]]=[order[j],order[i]];setDraftOrder(order);$('optimizeNotice').textContent='';renderDraft();
+  const i=selectedDraftIds().indexOf(id);if(i<0)return false;return moveDraftTo(id,i+delta,false);
 }
+function finalOrderClearDrag(){
+  finalOrderDragId='';
+  for(const row of $('finalOrderList').children)row.classList.remove('dragging','drop-before','drop-after');
+}
+function finalOrderAction(label,title,disabled,fn){
+  const b=create('button',label,'secondary');b.type='button';b.title=title;b.setAttribute('aria-label',title);b.disabled=disabled;b.onclick=fn;return b;
+}
+function renderFinalOrder(){
+  if(!admin())return;
+  const order=selectedDraftIds(),by=draftById(),locked=lockedDraftIds(),list=$('finalOrderList'),panel=$('finalOrderPanel');
+  const disabled=assigning||roadBusy;
+  panel.hidden=!order.length;
+  if(finalOrderUndoState&&!sameFinalOrder(order,finalOrderUndoState.after)){finalOrderUndoState=null;$('finalOrderMessage').textContent='';}
+  if(finalOrderSuggestion&&!sameFinalMembership(order,finalOrderSuggestion)){finalOrderSuggestion=null;$('finalOrderMessage').textContent='';}
+  const suggestion=finalOrderSuggestion&&sameFinalOrder(order,finalOrderSuggestion),adjusted=!!finalOrderSuggestion&&!suggestion;
+  $('finalOrderCount').textContent='('+order.length+' pladser)';
+  const first=by.get(order[0])?.navn||'',last=by.get(order.at(-1))?.navn||'';
+  $('finalOrderEnds').textContent=order.length?'Start: '+first+' · Slut: '+last+($('assignReturn').checked?' · Retur til start':''):'';
+  const badge=$('finalOrderBadge');badge.textContent=suggestion?'Foreslået rækkefølge':adjusted?'Tilpasset forslag':'Nuværende rækkefølge';badge.className='final-order-badge'+(suggestion?' suggested':'');
+  $('finalOrderUndo').disabled=disabled||!finalOrderUndoState||!allowedFinalOrder(order,finalOrderUndoState.before,locked);
+  $('finalOrderRestore').hidden=!finalOrderSuggestion;$('finalOrderRestore').disabled=disabled||!adjusted||!allowedFinalOrder(order,finalOrderSuggestion,locked);
+  const expand=$('finalOrderExpand');expand.hidden=order.length<9;expand.textContent=finalOrderExpanded?'Vis kompakt liste':'Vis hele listen';expand.setAttribute('aria-expanded',String(finalOrderExpanded));
+  list.classList.toggle('expanded',finalOrderExpanded);
+  const scroll=list.scrollTop;list.replaceChildren();finalOrderDragId='';
+  for(const [i,id] of order.entries()){
+    const p=by.get(id);if(!p)continue;
+    const bounds=finalMoveBounds(order,id,locked),row=create('li',undefined,'final-order-row');
+    row.dataset.siteId=id;row.style.borderLeftColor=typeof colorFor==='function'?colorFor(p):(/^#[0-9a-f]{6}$/i.test(p.farve||'')?p.farve:'#205da8');
+    const handle=create('span','⠿','final-order-handle');handle.setAttribute('aria-hidden','true');handle.title='Træk for at flytte '+p.navn;handle.draggable=!disabled&&!!bounds&&bounds.min<bounds.max;
+    if(!handle.draggable){handle.style.visibility='hidden';handle.style.cursor='default';}
+    handle.ondragstart=e=>{
+      if(!handle.draggable||assigning||roadBusy){e.preventDefault();return;}
+      finalOrderDragId=id;row.classList.add('dragging');e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('application/x-ds-order',id);
+    };
+    handle.ondragend=finalOrderClearDrag;
+    row.ondragover=e=>{
+      if(!finalOrderDragId||finalOrderDragId===id||assigning||roadBusy)return;
+      const from=finalMoveBounds(selectedDraftIds(),finalOrderDragId,lockedDraftIds());
+      if(!from||i<from.min||i>from.max)return;
+      e.preventDefault();e.dataTransfer.dropEffect='move';row.classList.add(from.i<i?'drop-after':'drop-before');
+    };
+    row.ondragleave=e=>{if(!row.contains(e.relatedTarget))row.classList.remove('drop-after','drop-before');};
+    row.ondrop=e=>{
+      if(!finalOrderDragId)return;
+      e.preventDefault();e.stopPropagation();const moving=finalOrderDragId;finalOrderClearDrag();moveDraftTo(moving,i);
+    };
+    const number=create('span',String(i+1),'final-order-number');number.setAttribute('aria-label','Plads '+(i+1));
+    const name=create('div',undefined,'final-order-name');name.append(create('strong',p.navn||'Plads uden navn'));
+    const subtitle=[i===0?'Første plads':i===order.length-1?'Sidste plads':'',!tourPin(p)?'Mangler GPS':''].filter(Boolean).join(' · ');
+    if(subtitle)name.append(create('small',subtitle));
+    const moves=create('div',undefined,'final-order-moves');
+    if(!bounds){moves.append(create('span','🔒 Låst','final-order-locked'));}
+    else{
+      const noUp=disabled||i===bounds.min,noDown=disabled||i===bounds.max;
+      const up=finalOrderAction('↑','Flyt '+p.navn+' op',noUp,()=>moveDraftTo(id,i-1));
+      const down=finalOrderAction('↓','Flyt '+p.navn+' ned',noDown,()=>moveDraftTo(id,i+1));
+      const wrap=create('label',undefined,'final-order-position');wrap.append(create('span','Til nr.','position-label'));
+      const position=create(order.length>100?'input':'select');
+      position.setAttribute('aria-label','Flyt '+p.navn+' til nummer');position.disabled=disabled||bounds.min===bounds.max;
+      if(order.length>100){position.type='number';position.min=String(bounds.min+1);position.max=String(bounds.max+1);position.step='1';position.value=String(i+1);position.onchange=()=>{if(!moveDraftTo(id,Number(position.value)-1))position.value=String(i+1);};position.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();position.blur();}};}
+      else{position.replaceChildren(...Array.from({length:bounds.max-bounds.min+1},(_,j)=>new Option(String(bounds.min+j+1),String(bounds.min+j))));position.value=String(i);position.onchange=()=>{if(!moveDraftTo(id,Number(position.value)))position.value=String(i);};}
+      wrap.append(position);moves.append(up,down,wrap);
+    }
+    row.append(handle,number,name,moves);list.append(row);
+  }
+  list.scrollTop=scroll;
+  $('finalOrderRecalculate').disabled=$('calculateRoad').disabled;
+  const valid=order.length>1&&validRoadResult(roadDraft,roadInput());
+  $('finalOrderRoadStatus').textContent=roadBusy?'Beregner vejkort…':valid?'Vejafstand og køretid er beregnet for denne rækkefølge.':order.length<2?'Én plads – ingen vejafstand mellem pladser.':$('calculateRoad').disabled?'Vejkort mangler. Kontrollér køretøjstype og GPS-punkter ovenfor.':'Rækkefølgen er klar. Beregn vejkortet igen, hvis du vil opdatere afstand og køretid.';
+}
+$('finalOrderExpand').onclick=()=>{finalOrderExpanded=!finalOrderExpanded;renderFinalOrder();};
+$('finalOrderUndo').onclick=()=>{if(finalOrderUndoState&&sameFinalOrder(selectedDraftIds(),finalOrderUndoState.after))applyFinalOrder(finalOrderUndoState.before,'Seneste flytning er fortrudt.',false);};
+$('finalOrderRestore').onclick=()=>{if(finalOrderSuggestion)applyFinalOrder(finalOrderSuggestion,'Den foreslåede rækkefølge er gendannet.');};
+$('finalOrderRecalculate').onclick=()=>calculateRoad(false);
 function renderDraft(){
   if(!admin())return;
   const left=$('draftList'),right=$('sourceList');left.replaceChildren();right.replaceChildren();
@@ -2470,7 +2622,7 @@ function renderDraft(){
     if(isLocked)actions.append(create('span','🔒 Registrering bevaret','draft-lock'));
     else if(on)for(const [delta,label,title] of [[-1,'↑','Flyt op'],[1,'↓','Flyt ned']]){
       const b=create('button',label,'secondary');b.type='button';b.title=title;b.setAttribute('aria-label',title+' '+p.navn);
-      b.disabled=assigning||idx+delta<0||idx+delta>=selected.length||locked.has(selected[idx+delta]);b.onclick=()=>moveDraft(id,delta);actions.append(b);
+      b.disabled=assigning||roadBusy||idx+delta<0||idx+delta>=selected.length||locked.has(selected[idx+delta]);b.onclick=()=>moveDraft(id,delta);actions.append(b);
     }
     if(!isLocked&&p.rute_id!==draftBase){const remove=create('button','Fjern','secondary');remove.type='button';remove.disabled=assigning;remove.onclick=()=>{draft.delete(id);$('optimizeNotice').textContent='';renderDraft();};actions.append(remove);}
     card.append(actions);
