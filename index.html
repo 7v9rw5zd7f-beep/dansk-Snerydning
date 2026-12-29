@@ -629,6 +629,23 @@ button{font-weight:650;transition:box-shadow .15s,filter .15s;background-image:l
 #workerList .driver-contact-shortcut{min-height:44px;display:block;width:100%;margin:8px 0 0}
 .driver-account #workerNav:not([hidden]){grid-template-columns:repeat(3,minmax(0,1fr))}
 .driver-account #workerNav button{font-size:clamp(11px,3.2vw,14px)}
+/* V57 – flere tildelte ture, samme medarbejder. */
+.v57-assign-queue{margin:8px 0 0;padding:10px 12px;border:1px solid #d5e0eb;border-radius:12px;background:#f3f7fc;color:#24435e}
+.v57-assign-queue strong{display:block;font-size:.95rem;margin-bottom:3px}
+.v57-assign-queue ul{margin:6px 0 0;padding-left:17px;font-size:.86rem}
+.v57-assign-queue li{margin:3px 0}
+.v57-driver-queue{display:grid;gap:7px;background:white;border:1px solid #d5e0eb;border-radius:15px;padding:12px;margin:2px 0;color:#163650}
+.v57-driver-queue h3{margin:0 0 2px;font-size:1.04rem}
+.v57-queue-row{display:flex;align-items:center;text-align:left;gap:9px;width:100%;margin:0!important;padding:10px 12px;min-height:53px;background:#f0f5fa;color:#153a5c;border:1px solid #d5e0eb;border-left:4px solid var(--v57-route,#376797);border-radius:11px}
+.v57-queue-row[aria-pressed=true]{background:#e2eefc;box-shadow:0 0 0 2px #4c87b9 inset}
+.v57-queue-row .v57-queue-name{display:grid;gap:3px;flex:1;min-width:0;white-space:normal;overflow-wrap:anywhere}
+.v57-queue-row .v57-queue-name small{font-weight:500;color:#3e607b;font-size:.79rem}
+.v57-queue-row .v57-queue-state{flex:none;padding:5px 7px;border-radius:20px;font-size:.73rem;font-weight:750;background:#dae8f7}
+.v57-queue-row .v57-queue-state.startet{background:#d2f3df;color:#1c603b}
+.v57-queue-row .v57-queue-arrow{font-size:1.2rem}
+.v57-next-protected{border:1px solid #bfdaef;border-radius:13px;background:#eef6ff;padding:13px}
+.v57-next-protected h3{margin:0 0 6px}
+.v57-next-protected button{margin:4px 0 0}
 </style><header><b>❄ Dansk-Snerydning ApS</b><div>Vintertjeneste · Driftsplatform</div></header><main>
 <section id="login" class="login"><div class="v47-login-photo" role="img" aria-label="Traktor i vintertjeneste om natten"></div><div class="v47-login-content"><div class="v47-login-kicker">Vintertjeneste · Driftsplatform</div><h1>Velkommen tilbage</h1><p class="v47-login-intro">Log ind for at se dine ruter og dagens opgaver.</p><form id="loginForm" method="post" onsubmit="return false"><fieldset id="loginFields" disabled style="border:0;padding:0;margin:0;min-width:0"><label>Brugernavn<input id="loginUsername" autocomplete="username" required></label><label>Adgangskode<input id="loginPassword" type="password" autocomplete="current-password" required></label><button type="submit">Log ind</button></fieldset></form><p id="loginMsg" class="error" role="alert">Indlæser login…</p></div></section>
 <section id="recovery" class="login" hidden><h1>Vælg ny adgangskode</h1><form id="recoveryForm" method="post" onsubmit="return false"><label>Ny adgangskode<input id="newPassword" type="password" autocomplete="new-password" minlength="12" required></label><label>Gentag adgangskode<input id="repeatPassword" type="password" autocomplete="new-password" minlength="12" required></label><button type="submit">Gem adgangskode</button><button type="button" class="secondary" id="cancelRecovery">Annuller</button></form><p id="recoveryMsg" class="error" role="alert"></p></section>
@@ -638,7 +655,7 @@ button{font-weight:650;transition:box-shadow .15s,filter .15s;background-image:l
 <h2 id="assignHeading">Tildel ruter</h2>
 <div class="assign-edit-banner" id="assignEditBanner" hidden><strong id="assignEditText"></strong><button id="cancelAssignEdit" type="button" class="secondary">Luk uden at gemme</button></div>
 <form id="assignForm" method="post" onsubmit="return false">
-<div class="assign-top"><label>Medarbejder<select id="assignEmployee" required></select></label><p class="v56-assign-status" id="v56AssignPushStatus" role="status"></p></div>
+<div class="assign-top"><label>Medarbejder<select id="assignEmployee" required></select></label><p class="v56-assign-status" id="v56AssignPushStatus" role="status"></p><div id="v57AssignQueue" class="v57-assign-queue" hidden></div></div>
 <div class="route-columns">
 <div id="draftPanel" class="route-panel">
 <h3>Medarbejderens rute</h3>
@@ -710,7 +727,7 @@ button{font-weight:650;transition:box-shadow .15s,filter .15s;background-image:l
   <div class="v50-fields"><label>Indsatsens navn<input id="v50Name" maxlength="120" placeholder="Fx Nattens saltning"></label><label>Dato<input id="v50Date" type="date"></label><label>Starttid<input id="v50Time" type="time"></label><label>Turtype<select id="v50Type"><option value="salt">Salttur</option><option value="sne">Skrabetur</option><option value="kombi">Kombi-tur</option></select></label></div>
   <div><strong>Prioriteter (vælg flere)</strong><div id="v50Priorities" class="v50-pills"></div></div>
   <div class="v50-actions"><button type="button" class="secondary" id="v50Reuse">Genbrug seneste kørselsdag</button><button type="button" class="secondary" id="v50Add">+ Tilføj medarbejdertur</button></div>
-  <div id="v50PlanRows" class="v50-list"></div><p class="v50-muted">Tidligere pladsrækkefølge genbruges. Pladser uden prioritet tilføjes via Tildel ruter. Vejkort beregnes ikke her; du kan fortsat optimere under Tildel ruter. En foreslået maskine vælges først endeligt af medarbejderen ved start.</p>
+  <div id="v50PlanRows" class="v50-list"></div><p class="v50-muted">Tilføj samme medarbejder på flere linjer for at give ham flere forskellige ruter. Han starter dem én ad gangen. Tidligere pladsrækkefølge genbruges. Pladser uden prioritet tilføjes via Tildel ruter. Vejkort beregnes ikke her; du kan fortsat optimere under Tildel ruter. En foreslået maskine vælges først endeligt af medarbejderen ved start.</p>
   <div class="v50-actions"><button type="button" id="v50Send">Kontrollér og tildel alle valgte ture</button><button type="button" class="secondary" id="v50Clear">Ryd kladde</button></div><p id="v50PlanMsg" role="status"></p>
  </div></details>
  <details id="v50Weather" class="v50-panel"><summary>Vejrudsigt · Hedensted og omegn</summary><div><div id="v50WeatherBody">Tryk Hent vejrudsigt for prognose.</div><div class="v50-actions"><button type="button" class="secondary" id="v50WeatherReload">Hent vejrudsigt</button><a href="https://www.dmi.dk/" target="_blank" rel="noopener noreferrer">Se DMI og varsler ↗</a></div><p class="v50-muted">Lufttemperatur er ikke vejtemperatur. Prognosen er vejledende; vurder altid glatføre og lokale forhold.</p></div></details>
@@ -941,7 +958,7 @@ button{font-weight:650;transition:box-shadow .15s,filter .15s;background-image:l
 <section class="page" id="places" hidden><div class="split"><h2>Steder</h2><button type="button" class="secondary" data-page="driveHub">← Kørsel</button></div><details class="group-manager"><summary>Administrér faktureringsgrupper</summary>
  <form id="placeGroupForm" method="post" onsubmit="return false"><label>Opret eller redigér<select id="placeGroupEdit"></select></label><label>Navn<input id="placeGroupName" maxlength="100" placeholder="F.eks. nyt firma" required></label><button type="submit" id="placeGroupSave">Gem gruppe</button></form>
  <p class="muted" id="placeGroupNote"></p></details><form id="placeForm" method="post" onsubmit="return false"><label>Navn<input name="navn" required></label><label>Adresse<input name="adresse"></label><label>Fast rute<select name="rute_id" id="routeSelect" required></select></label><label>Prioritet<select name="prioritet"><option>Lav</option><option>Høj</option><option>VIP</option><option>Spare</option><option>Kun sne</option></select></label><label>Noter<input name="noter"></label><label>Faktureringsgruppe<select name="ds_faktureringsgruppe_id" id="newPlaceGroup"></select></label><button>Opret sted</button></form><div class="place-search"><label>Søg efter pladser<input id="placeSearch" type="search" placeholder="Navn, adresse, rute eller prioritet" autocomplete="off"></label><label>Vis pladser fra<select id="placeGroupFilter"></select></label><p class="muted" id="placeSearchCount" role="status"></p></div>
- <div class="group-panel" id="placeGroupBulk"><h3>Tildel gruppe til eksisterende pladser</h3><div class="group-selected-tools"><button type="button" class="secondary" id="placeGroupSelectAll">Vælg viste pladser</button><button type="button" class="secondary" id="placeGroupClear">Fjern valg</button><strong id="placeGroupCount"></strong></div><div class="group-controls"><label>Faktureringsgruppe<select id="placeGroupBulkChoice"></select></label><button type="button" id="placeGroupBulkSave">Gem for valgte</button></div><p id="placeGroupStatus" role="status" aria-live="polite"></p></div><div id="placeList"></div></section></div><footer>Dansk-Snerydning ApS · Ruter, pladsgennemgang og GPS, driftsoverblik og fakturering · V56</footer></main><script>
+ <div class="group-panel" id="placeGroupBulk"><h3>Tildel gruppe til eksisterende pladser</h3><div class="group-selected-tools"><button type="button" class="secondary" id="placeGroupSelectAll">Vælg viste pladser</button><button type="button" class="secondary" id="placeGroupClear">Fjern valg</button><strong id="placeGroupCount"></strong></div><div class="group-controls"><label>Faktureringsgruppe<select id="placeGroupBulkChoice"></select></label><button type="button" id="placeGroupBulkSave">Gem for valgte</button></div><p id="placeGroupStatus" role="status" aria-live="polite"></p></div><div id="placeList"></div></section></div><footer>Dansk-Snerydning ApS · Ruter, pladsgennemgang og GPS, driftsoverblik og fakturering · V57</footer></main><script>
 "use strict";
 const SUPABASE_URL = "https://nqssabmjjseuheqxnwnx.supabase.co";
 const KEY = "sb_publishable_99N9ap4zf13_b55Y7tAHBQ_C0TIQwrm";
@@ -1801,7 +1818,27 @@ function driverGPSPanel(t){
   const stop=driverButton('Stop GPS',()=>stopGPS(t.id),'secondary');stop.dataset.gpsStop='1';c.append(info,start,stop);
   const msg=create('p','Din GPS-position kan ses af kolleger på live-kortet, mens du kører med aktiv GPS. Administratoren kan se de GPS-punkter, der gemmes under din aktive tur. Hold appen åben. Hvis GPS eller internet forsvinder, registrér manuelt. Betjen telefonen, når du holder stille.','driver-gps-help');c.append(msg,ownTracksDriverPanel(t));return c;
 }
+function v57ActiveOther(t){
+  return cache.assignments.find(a=>a.id!==t.id&&a.medarbejder_id===t.medarbejder_id&&a.status==='startet'&&!a.ds_slettet_tid);
+}
+function v57DriverQueue(tours,t){
+  const box=create('section',undefined,'v57-driver-queue');
+  box.append(create('h3','Dine ture ('+tours.length+')'));
+  for(const a of tours){
+    const b=driverButton('',()=>driverChooseTour(a.id),'v57-queue-row');
+    b.style.setProperty('--v57-route',colorFor({rute_id:a.rute_id}));
+    b.setAttribute('aria-pressed',String(a.id===t.id));
+    const name=create('span',undefined,'v57-queue-name'),sub=[a.planlagt_start?'Start '+formatTime(a.planlagt_start):'Ingen fast starttid',modeLabel[a.ds_v40_opgave]||''].filter(Boolean).join(' · ');
+    name.append(create('strong',routeName(a.rute_id)),create('small',sub));
+    b.append(name,create('span',a.status==='startet'?'I gang':'Klar','v57-queue-state '+a.status),create('span','›','v57-queue-arrow'));box.append(b);
+  }
+  return box;
+}
 function driverSetupForm(t,route,previous={}){
+  const other=v57ActiveOther(t);
+  if(other){
+    const panel=create('div',undefined,'v57-next-protected');panel.append(create('h3','Næste tur er klar'),create('p','Afslut først '+routeName(other.rute_id)+'. Din næste tur er gemt og kan startes bagefter. GPS og registreringer forbliver på den igangværende tur.'),driverButton('Åbn igangværende tur',()=>driverChooseTour(other.id),'driver-primary'));return panel;
+  }
   const form=create('div',undefined,'driver-setup');form.append(create('h3','Gør klar til start'));
   const label=create('label','Køretøj'),select=create('select');select.id='vehicle-'+t.id;select.dataset.assignment=t.id;label.htmlFor=select.id;select.append(new Option('Vælg køretøj',''));
   for(const v of cache.vehicles.filter(v=>v.aktiv&&(!t.ds_plan_koeretoejstype||v.ruteprofil===t.ds_plan_koeretoejstype))){
@@ -1834,7 +1871,7 @@ function renderWorker(){
   if(!t){driverResetRemote();driverResetSelection();driverTourId='';driverMapView=null;const empty=create('div',undefined,'driver-empty');empty.append(create('span','❄','driver-empty-icon'),create('h3','Ingen tildelte ture'),create('p',admin()&&driverScope==='all'?'Når en medarbejder får en rute, vises den her.':'Når du får en rute, vises den her.','muted'));box.append(empty);}
   else{
     if(t.id!==driverTourId){driverResetRemote();driverResetSelection();driverTourId=t.id;driverFilter='all';driverQuery='';driverFocus='';driverFollow=true;driverMapView=null;}
-    if(own.length>1){const label=create('label','Vælg tur','driver-tour-picker'),select=create('select');select.append(...own.map(a=>new Option((admin()?employeeName(a.medarbejder_id)+' · ':'')+routeName(a.rute_id)+' · '+statusLabel[a.status]+(a.planlagt_start?' · '+formatTime(a.planlagt_start):''),a.id)));select.value=t.id;select.onchange=()=>{driverChooseTour(select.value);select.value=driverTourId;};label.append(select);box.append(label);}
+    if(own.length>1){if(typeof v57DriverQueue==='function'&&(!admin()||driverScope==='mine'))box.append(v57DriverQueue(own,t));else{const label=create('label','Vælg tur','driver-tour-picker'),select=create('select');select.append(...own.map(a=>new Option((admin()?employeeName(a.medarbejder_id)+' · ':'')+routeName(a.rute_id)+' · '+statusLabel[a.status]+(a.planlagt_start?' · '+formatTime(a.planlagt_start):''),a.id)));select.value=t.id;select.onchange=()=>{driverChooseTour(select.value);select.value=driverTourId;};label.append(select);box.append(label);}}
     const route=cache.routes.find(r=>r.id===t.rute_id),ps=driverRows(t),started=t.status==='startet',ownTour=t.medarbejder_id===profile.id;
     const hero=create('div',undefined,'driver-hero');hero.style.setProperty('--tour-color',colorFor({rute_id:t.rute_id}));const heroTop=create('div',undefined,'driver-hero-top');
     heroTop.append(create('span',started?'● I GANG':'KLAR TIL START','driver-hero-status'),create('span',started?modeLabel[t.arbejdstype]||'Arbejdsopgave mangler':t.planlagt_start?'Planlagt tur':'Tildelt tur','driver-hero-sub'));
@@ -1926,7 +1963,7 @@ async function routeAction(button,rpc,args,success){
     const {error}=await db.rpc(rpc,args);if(error)throw error;ok=true;
     $('workerMsg').textContent=success;$('workerMsg').className='success';
     await refresh();
-  }catch(e){$('workerMsg').textContent=e?.code==='23505'?'Køretøjet er allerede optaget. Vælg et andet.':fail(e);$('workerMsg').className='error';await refresh();}
+  }catch(e){$('workerMsg').textContent=e?.code==='23505'?(String(e.message||'').includes('ds_v57_en_igangvaerende_tur_uq')?'Afslut din igangværende tur, før du starter en ny.':'Køretøjet er allerede optaget. Vælg et andet.'):fail(e);$('workerMsg').className='error';await refresh();}
   finally{if(!ok&&button.isConnected)button.disabled=false;}
   return ok;
 }
@@ -3151,6 +3188,7 @@ function addToDraft(id){
   draft.set(id,true);$('optimizeNotice').textContent='';renderDraft();
 }
 function draftCount(){
+  if(typeof v57AssignQueuePaint==='function')v57AssignQueuePaint();
   const byId=draftById(),ids=selectedDraftIds(),ps=ids.map(id=>byId.get(id)).filter(Boolean);
   $('selectedCount').textContent=ids.length+' af '+draft.size+' pladser valgt';
   $('assignArea').textContent=totalArea(ps);
@@ -3362,6 +3400,11 @@ $('assignForm').onsubmit=async e=>{
   const date=$('assignDate').value,time=$('assignTime').value,keepStart=edit?.status==='startet';
   if(!keepStart&&!!date!==!!time){assignMessage('Vælg både dato og klokkeslæt, eller lad begge felter stå tomme.');return;}
   const planned=!keepStart&&date&&time?date+'T'+time:null,retur=$('assignReturn').checked,uid=profile.id;
+  if(!edit&&typeof v57SameStart==='function'){
+    const existing=cache.assignments.filter(t=>t.medarbejder_id===medarbejder_id&&t.rute_id===rute_id&&['tildelt','startet'].includes(t.status)&&!t.ds_slettet_tid);
+    if(existing.some(t=>v57SameStart(t,planned))){assignMessage('Denne medarbejder har allerede ruten med samme starttid. Vælg et andet tidspunkt for en ekstra afgang.');return;}
+    if(existing.length&&!confirm('Medarbejderen har allerede denne faste rute. Opret en ekstra, separat tur med den nye starttid?'))return;
+  }
   const routeInput=roadInput(),road=validRoadResult(roadDraft,routeInput)?roadDraft:null;
   if(!road&&sted_ids.length>1&&!confirm('Der er ikke beregnet et vejkort. Vil du gemme pladsrækkefølgen uden vejafstand og uden vejlinje?'))return;
   if(isTractorEstimate(road)&&!confirm('Vejkortet er kun et bilbaseret tids- og afstandsskøn, ikke en traktorrute. Chaufføren skal vælge lovlige veje. Vil du gemme turen?'))return;
@@ -3376,10 +3419,10 @@ $('assignForm').onsubmit=async e=>{
     if(error){if(['PGRST202','42883'].includes(error.code))throw Error('Kør V40 SQL i Supabase først.');throw error;}
     if(profile?.id!==uid)return;
     const keepTeam=!edit&&!!p_team;
-    if(!keepTeam)resetAssignmentDraft();else $('assignEmployee').value='';
+    if(!keepTeam){resetAssignmentDraft();if(!edit)$('assignEmployee').value=medarbejder_id;}else $('assignEmployee').value='';
     if(await refresh()){
       if(keepTeam){const group=cache.assignments.find(t=>t.id===data)?.ds_v40_team|| (p_team!=='new'?p_team:null);syncTeamForm();if(group&&[...$('assignTeam').options].some(o=>o.value===group))$('assignTeam').value=group;else $('assignTeam').value='';syncTeamForm();assignMessage('Medarbejderen er tildelt. Vælg næste medarbejder og opgave. Pladser og rækkefølge er bevaret.',true);}
-      else assignMessage(edit?'Tur opdateret med '+sted_ids.length+' pladser. Medarbejderens åbne app opdaterer automatisk.':'Ruten er tildelt med '+sted_ids.length+' pladser.'+(planned?' Starttid gemt og besked lagt i kø.':''),true);
+      else assignMessage(edit?'Tur opdateret med '+sted_ids.length+' pladser. Medarbejderens åbne app opdaterer automatisk.':'Ruten er tildelt med '+sted_ids.length+' pladser.'+(planned?' Starttid gemt og besked lagt i kø.':'')+' Du kan tildele medarbejderen endnu en rute. Tidligere ture er bevaret.',true);
     }else{if(keepTeam){$('assignTeam').value='';$('assignEmployee').value='';}assignMessage('Turen er gemt. Opdater listen før du tildeler en ny medarbejder.',true);}
   }catch(err){if(profile?.id===uid)assignMessage(fail(err));}
   finally{assigning=false;if(profile?.id===uid){syncAssignmentMode();renderDraft();}}
@@ -5125,6 +5168,20 @@ $('driverSettingsToggle').onclick=()=>{const p=document.querySelector('.push-set
 $('refreshWorker').onclick=()=>{if(driverBusy()){$('workerMsg').textContent='Gem eller fortryd din registrering først.';return;}refresh();};
 $('refreshAssignments').onclick=()=>refresh();
 $('refresh').onclick=async()=>{if(await refresh())refreshFleet(true);};
+/* V57 – oversigt over alle ture tildelt den valgte medarbejder. */
+function v57SameStart(t,planned){
+  if(!t.planlagt_start||!planned)return !t.planlagt_start&&!planned;
+  const parts=planTimeParts(t.planlagt_start);
+  return parts.date+'T'+parts.time===planned;
+}
+function v57AssignQueuePaint(){
+  const box=$('v57AssignQueue'),id=$('assignEmployee').value;
+  box.replaceChildren();box.hidden=!id||!profile||!admin();if(box.hidden)return;
+  const rows=cache.assignments.filter(t=>t.medarbejder_id===id&&!t.ds_slettet_tid&&['tildelt','startet'].includes(t.status)).sort((a,b)=>(a.status==='startet'?0:1)-(b.status==='startet'?0:1)||String(a.planlagt_start||'9999').localeCompare(String(b.planlagt_start||'9999')));
+  const waiting=rows.filter(t=>t.status==='tildelt').length,active=rows.length-waiting;
+  box.append(create('strong',waiting+' tildelt · '+active+' i gang'),create('small',rows.length?'Du kan tildele flere ture til samme medarbejder.':'Ingen åbne ture.'));
+  if(rows.length){const list=create('ul');for(const t of rows)list.append(create('li',routeName(t.rute_id)+' · '+(t.status==='startet'?'I gang':t.planlagt_start?formatTime(t.planlagt_start):'Afventer start')));box.append(list);}
+}
 /* V56: kontaktkartotek og telefonbeskeder. Ingen ændring af eksisterende rutelogik. */
 let v56Contacts=[],v56ContactEpoch=0,v56ContactsError='',v56ContactReady=false,v56PushInfo=[],v56ContactEditId='',v56ContactSaving=false;
 function v56NormalizePhone(value){
@@ -5135,7 +5192,7 @@ function v56NormalizePhone(value){
 function v56Phone(id){return v56Contacts.find(x=>x.id===id)?.telefon||'';}
 function v56PhoneLabel(id){const p=v56Phone(id);return p?'☎ '+p:'';}
 function v56ResetContacts(){
-  v56ContactEpoch++;v56Contacts=[];v56PushInfo=[];v56ContactsError='';v56ContactReady=false;v56ContactEditId='';v56ContactSaving=false;
+  $('v57AssignQueue').replaceChildren();$('v57AssignQueue').hidden=true;v56ContactEpoch++;v56Contacts=[];v56PushInfo=[];v56ContactsError='';v56ContactReady=false;v56ContactEditId='';v56ContactSaving=false;
   $('v56ContactList').replaceChildren();$('v56ContactSearch').value='';$('v56ContactStatus').textContent='';$('v56AssignPushStatus').textContent='';
   document.body.classList.remove('v56-admin');$('nav').classList.remove('v56-expanded');$('v56MoreNav').setAttribute('aria-expanded','false');
 }
@@ -5281,14 +5338,14 @@ function v50PlanPaint(){
  if(!v50.rows.length)box.append(create('p','Tilføj medarbejdere eller genbrug en tidligere kørselsdag.','v50-muted'));
  for(const row of v50.rows){
   const card=create('article',undefined,'v50-row'),head=create('div',undefined,'v50-actions'),check=create('input'),label=create('label');check.type='checkbox';check.checked=row.on;check.onchange=()=>{row.on=check.checked;v50.request=null;};label.append(check,document.createTextNode(' Medtag denne tur'));head.append(label,v50Button('Fjern fra kladde',()=>{v50.rows=v50.rows.filter(r=>r.key!==row.key);v50.request=null;v50PlanPaint();}));card.append(head);
-  const fields=create('div',undefined,'v50-fields'),driver=v50Select(employees.map(e=>({id:e.id,label:e.navn})),row.driver,'Vælg medarbejder'),route=v50Select(routes.map(r=>({id:r.id,label:r.navn})),row.route,'Vælg rute');
+  const fields=create('div',undefined,'v50-fields'),driver=v50Select(employees.map(e=>({id:e.id,label:e.navn+(cache.assignments.filter(t=>t.medarbejder_id===e.id&&['tildelt','startet'].includes(t.status)&&!t.ds_slettet_tid).length?' · har åbne ture':'')})),row.driver,'Vælg medarbejder'),route=v50Select(routes.map(r=>({id:r.id,label:r.navn})),row.route,'Vælg rute');
   const template=v50Select(history.filter(t=>t.rute_id===row.route&&v50HistorySites(t).length).slice(0,40).map(t=>({id:t.id,label:formatTime(t.afsluttet)+' · '+employeeName(t.medarbejder_id)})),row.template,'Brug fast rute');
   const profil=v50Select([{id:'bil',label:'Bil'},{id:'traktor',label:'Traktor'}],row.profil,'Vælg type');
-  const vehicle=v50Select(cache.vehicles.filter(v=>v.aktiv&&v.ruteprofil===row.profil&&!cache.busy.includes(v.id)).map(v=>({id:v.id,label:v.navn+' · '+v.type})),row.vehicle,'Medarbejderen vælger');
+  const vehicle=v50Select(cache.vehicles.filter(v=>v.aktiv&&v.ruteprofil===row.profil&&(!cache.busy.includes(v.id)||cache.assignments.some(t=>t.status==='startet'&&!t.ds_slettet_tid&&t.medarbejder_id===row.driver&&t['køretøj_id']===v.id))).map(v=>({id:v.id,label:v.navn+' · '+v.type})),row.vehicle,'Medarbejderen vælger');
   if(!vehicle.value)row.vehicle='';
   const tasks=type==='kombi'?['sne','salt','begge']:type==='salt'?['salt']:['sne'];if(!tasks.includes(row.task))row.task=tasks[0];
   const task=v50Select(tasks.map(k=>({id:k,label:modeLabel[k]})),row.task,'Vælg opgave');
-  driver.onchange=()=>{row.driver=driver.value;v50.request=null;};route.onchange=()=>{row.route=route.value;row.template='';v50.request=null;v50PlanPaint();};
+  driver.onchange=()=>{row.driver=driver.value;v50.request=null;v50PlanPaint();};route.onchange=()=>{row.route=route.value;row.template='';v50.request=null;v50PlanPaint();};
   template.onchange=()=>{row.template=template.value;const t=history.find(t=>t.id===row.template);if(t){Object.assign(row,{driver:t.medarbejder_id,vehicle:t['køretøj_id']||'',profil:t.ds_plan_koeretoejstype||cache.vehicles.find(v=>v.id===t['køretøj_id'])?.ruteprofil||'bil',task:t.ds_v40_opgave||t.arbejdstype||row.task});}v50.request=null;v50PlanPaint();};
   profil.onchange=()=>{row.profil=profil.value;row.vehicle='';v50.request=null;v50PlanPaint();};vehicle.onchange=()=>{row.vehicle=vehicle.value;v50.request=null;};task.onchange=()=>{row.task=task.value;v50.request=null;};
   fields.append(v50Field('Medarbejder',driver),v50Field('Fast rute',route),v50Field('Genbrug rækkefølge',template),v50Field('Rutetype',profil),v50Field('Foreslået maskine',vehicle),v50Field('Arbejdsopgave',task));card.append(fields);
@@ -5298,23 +5355,23 @@ function v50PlanPaint(){
 function v50Reuse(){
  const ts=v50Tours();if(!ts.length){v50Text('v50PlanMsg','Ingen tidligere afsluttede ture. Tilføj manuelt.');return;}
  if(v50.rows.length&&!confirm('Erstat kun den nuværende kladde med seneste afsluttede kørselsdag?'))return;
- const day=historyDay(ts[0].afsluttet),drivers=new Set();v50.rows=[];
+ const day=historyDay(ts[0].afsluttet),driverRoutes=new Set();v50.rows=[];
  for(const t of ts.filter(x=>historyDay(x.afsluttet)===day)){
-  if(drivers.has(t.medarbejder_id)||!cache.employees.some(e=>e.id===t.medarbejder_id&&e.aktiv)||!cache.routes.some(r=>r.id===t.rute_id&&r.aktiv)||!v50HistorySites(t).length)continue;
-  drivers.add(t.medarbejder_id);v50.rows.push(v50FromTour(t));
+  if(driverRoutes.has(t.medarbejder_id+':'+t.rute_id)||!cache.employees.some(e=>e.id===t.medarbejder_id&&e.aktiv)||!cache.routes.some(r=>r.id===t.rute_id&&r.aktiv)||!v50HistorySites(t).length)continue;
+  driverRoutes.add(t.medarbejder_id+':'+t.rute_id);v50.rows.push(v50FromTour(t));
  }
  if(v50.rows.some(r=>r.task==='begge')||(v50.rows.some(r=>r.task==='salt')&&v50.rows.some(r=>r.task==='sne')))$('v50Type').value='kombi';else if(v50.rows.some(r=>r.task==='sne'))$('v50Type').value='sne';else $('v50Type').value='salt';
- v50.request=null;v50PlanPaint();v50Text('v50PlanMsg','Genbruger seneste afsluttede tur pr. medarbejder fra '+day+'. Kontrollér alle ture inden tildeling.');
+ v50.request=null;v50PlanPaint();v50Text('v50PlanMsg','Genbruger seneste afsluttede tur pr. medarbejder og fast rute fra '+day+'. Kontrollér alle ture inden tildeling.');
 }
 async function v50Send(){
  if(!admin()||v50.busy)return;
  const name=$('v50Name').value.trim(),date=$('v50Date').value,time=$('v50Time').value,type=$('v50Type').value,selected=v50.rows.filter(r=>r.on);
  const rows=selected.map(r=>({driver:r.driver,route:r.route,vehicle:r.vehicle,profil:r.profil,task:r.task,sites:v50Sites(r).map(p=>p.id)}));
  if(!name||!date||!time||!rows.length||rows.some(r=>!r.driver||!r.route||!r.profil||!r.task||!r.sites.length)){v50Text('v50PlanMsg','Udfyld navn, dato, starttid og alle valgte ture med mindst én plads.');return;}
- if(new Set(rows.map(r=>r.driver)).size!==rows.length){v50Text('v50PlanMsg','Den samme medarbejder er med flere gange.');return;}
- const vehicles=rows.map(r=>r.vehicle).filter(Boolean);if(new Set(vehicles).size!==vehicles.length){v50Text('v50PlanMsg','Den samme maskine er foreslået flere gange.');return;}
- if(rows.some(r=>cache.assignments.some(t=>t.medarbejder_id===r.driver&&['tildelt','startet'].includes(t.status)))){v50Text('v50PlanMsg','En medarbejder har allerede en åben tur. Fjern vedkommende fra kladden eller håndtér turen separat.');return;}
- if(!confirm('Tildel '+rows.length+' nye ture ('+rows.reduce((n,r)=>n+r.sites.length,0)+' pladser i alt) med start '+date+' kl. '+time+'?\nEksisterende ture ændres ikke.'))return;
+ if(new Set(rows.map(r=>r.driver+':'+r.route)).size!==rows.length){v50Text('v50PlanMsg','Samme medarbejder og faste rute kan ikke gentages med samme starttid. Opret ekstra afgang separat.');return;}
+ const vehicles=new Map();for(const r of rows){if(!r.vehicle)continue;if(vehicles.has(r.vehicle)&&vehicles.get(r.vehicle)!==r.driver){v50Text('v50PlanMsg','Den samme maskine er foreslået til flere medarbejdere.');return;}vehicles.set(r.vehicle,r.driver);}
+ if(typeof v57SameStart==='function'&&rows.some(r=>cache.assignments.some(t=>t.medarbejder_id===r.driver&&t.rute_id===r.route&&!t.ds_slettet_tid&&['tildelt','startet'].includes(t.status)&&v57SameStart(t,date+'T'+time)))){v50Text('v50PlanMsg','En af ruterne findes allerede for medarbejderen med samme starttid. Vælg en anden starttid eller fjern dubletten.');return;}
+ if(!confirm('Tildel '+rows.length+' nye ture ('+rows.reduce((n,r)=>n+r.sites.length,0)+' pladser i alt) med start '+date+' kl. '+time+'?\nEn medarbejder kan få flere ture, som køres én ad gangen. Eksisterende ture ændres ikke.'))return;
  const uid=profile.id,epoch=v50.epoch;v50.busy=true;$('v50Send').disabled=true;
  const fingerprint=JSON.stringify([name,date,time,type,rows]);if(v50.request?.fingerprint!==fingerprint)v50.request={fingerprint,id:crypto.randomUUID()};
  v50Text('v50PlanMsg','Opretter samlet indsats…');
