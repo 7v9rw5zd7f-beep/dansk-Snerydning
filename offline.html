@@ -1,9 +1,9 @@
-<!doctype html><html lang="da"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#10243d"><title>Dansk-Snerydning – Nøddrift</title><!-- DS-V65-EMERGENCY-1 --><style>
+<!doctype html><html lang="da"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#10243d"><title>Dansk-Snerydning – Nøddrift</title><!-- DS-V66-EMERGENCY-1 --><style>
 *{box-sizing:border-box}body{margin:0;background:#eaf0f6;color:#10243d;font:16px system-ui,sans-serif}header{background:#10243d;color:white;padding:18px 16px}header b{font-size:21px}header p{margin:6px 0 0;color:#d4e4f2}main{max-width:760px;margin:auto;padding:12px}.card,.place{background:white;border:1px solid #d5e0eb;border-radius:12px;margin:10px 0;padding:14px}h1,h2,h3{margin:8px 0}h1{font-size:23px}h3{font-size:18px}p{line-height:1.45;margin:7px 0}.notice,.pending{background:#fff1bd;color:#684500;border:1px solid #e8ca76;border-radius:9px;padding:10px}.confirmed{color:#235e43}.muted{color:#54687d;font-size:14px}.address{font-size:16px;font-weight:600}.error{color:#a12727}button,.back{display:inline-block;border:0;border-radius:9px;padding:12px 14px;font:inherit;font-weight:700;background:#e1eaf3;color:#19354f;text-decoration:none;cursor:pointer;min-height:44px}button.primary{background:#1b5794;color:white;width:100%;margin-top:7px}button:disabled{opacity:.55}input{width:100%;border:1px solid #aebed0;border-radius:8px;padding:12px;font:inherit;margin:7px 0}label{font-weight:600}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}#saveMsg{font-weight:650}[hidden]{display:none!important}
-</style></head><body><header><b>❄ Dansk-Snerydning ApS</b><p>Nøddrift · arbejde uden forbindelse</p></header><main><p id="network" class="notice" role="status"></p><p class="muted">Her vises kun din tidligere hentede, aktive rute. Livekort, GPS-bekræftelse, nye ture, rettelser og afslutning kræver den normale app og internet.</p><a class="back" href="./">Åbn normal app igen</a>
+</style></head><body><header><b>❄ Dansk-Snerydning ApS</b><p>Nøddrift · arbejde uden forbindelse · V66</p></header><main><p id="network" class="notice" role="status"></p><p class="muted">Her vises kun din tidligere hentede, aktive rute. Livekort, GPS-bekræftelse, nye ture, rettelser og afslutning kræver den normale app og internet.</p><a class="back" href="./">Åbn normal app igen</a>
 <section id="unlockBox" class="card"><h1>Åbn nødrute</h1><p>Indtast din personlige firesifrede nødkode og godkend med telefonens adgangsnøgle.</p><form id="unlockForm"><label for="code">Nødkode</label><input id="code" type="password" autocomplete="off" required inputmode="numeric" pattern="[0-9]{4}" maxlength="4"><button id="unlock" class="primary" type="submit">Åbn ruten</button></form><p id="unlockMsg" role="status" class="error"></p></section>
 <section id="route" hidden><div class="card"><h1 id="routeTitle"></h1><p id="preparedTime" class="muted"></p><p id="queueCount" class="pending"></p><div class="row"><button id="lock" type="button">Lås nødrute</button><button id="copy" type="button">Hent nødkopi</button></div><p id="saveMsg" role="status"></p></div><label for="query">Find plads</label><input id="query" type="search" placeholder="Navn eller adresse"><div id="places"></div></section></main><script>
-/* V65: per-user passkey credential plus four-digit PIN. No password, PIN or PRF secret is persisted. */
+/* V66: backwards-compatible hybrid route encryption; per-user passkey credential plus four-digit PIN. No password, PIN or PRF secret is persisted. */
 const v64VaultName='ds-v65-emergency-vault',v64VaultSlot='active',v64MaxAge=12*60*60*1000,v64Rounds=250000;
 let v64VaultPromise=null;
 function v64Vault(){
@@ -79,16 +79,59 @@ async function v65MakeVerifier(c,key){
 async function v65CheckPIN(c,key){
  try{const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:c.verifyIv,additionalData:v65VerifyAAD(c)},key,c.verifyCipher);return v64Decoder.decode(plain)==='ds-v65-confirmed-pin';}catch{return false;}
 }
+// The public key can encrypt a route after online login, without asking for the PIN.
+// Only the private key is wrapped under the existing PIN + passkey PRF-derived key.
+function v66Ready(c){
+ return v65ConfigValid(c,c?.uid)&&c.sealVersion===1&&c.sealPublic instanceof ArrayBuffer&&c.sealPublic.byteLength>=250&&c.sealPublic.byteLength<=1024&&v65Bytes(c.sealIv,12)&&c.sealPrivate instanceof ArrayBuffer&&c.sealPrivate.byteLength>=1000&&c.sealPrivate.byteLength<=8192;
+}
+async function v66KeyAAD(c){
+ const fingerprint=await crypto.subtle.digest('SHA-256',c.sealPublic);
+ return v64Encoder.encode(JSON.stringify(['ds-v66-private-key',c.uid,c.tag,v65B64(fingerprint)]));
+}
+async function v66Enroll(c,key){
+ if(!v65ConfigValid(c,c?.uid)||!await v65CheckPIN(c,key))throw Error('Nødkoden kunne ikke bekræftes.');
+ const pair=await crypto.subtle.generateKey({name:'RSA-OAEP',modulusLength:2048,publicExponent:new Uint8Array([1,0,1]),hash:'SHA-256'},true,['encrypt','decrypt']);
+ const sealPublic=await crypto.subtle.exportKey('spki',pair.publicKey),sealIv=v65Random(12);
+ const config={...c,sealVersion:1,sealPublic,sealIv};
+ const clear=await crypto.subtle.exportKey('pkcs8',pair.privateKey);
+ try{
+  const sealPrivate=await crypto.subtle.encrypt({name:'AES-GCM',iv:sealIv,additionalData:await v66KeyAAD(config)},key,clear);
+  const result={...config,sealPrivate};if(!v66Ready(result))throw Error('Krypteringsnøglen kunne ikke valideres.');
+  return result;
+ }finally{new Uint8Array(clear).fill(0);}
+}
+async function v66Seal(snapshot,config){
+ if(!v66Ready(config)||snapshot.userId!==config.uid)throw Error('Klargør din personlige nødkode én gang først.');
+ const meta={version:3,userId:snapshot.userId,tourId:snapshot.tour.id,tag:config.tag,createdAt:snapshot.createdAt,expiresAt:snapshot.expiresAt},iv=v65Random(12);
+ const publicKey=await crypto.subtle.importKey('spki',config.sealPublic,{name:'RSA-OAEP',hash:'SHA-256'},false,['encrypt']);
+ const raw=v65Random(32);
+ try{
+  const key=await crypto.subtle.importKey('raw',raw,{name:'AES-GCM'},false,['encrypt']);
+  const wrapped=await crypto.subtle.encrypt({name:'RSA-OAEP',label:v64Aad(meta)},publicKey,raw);
+  const ciphertext=await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:v64Aad(meta)},key,v64Encoder.encode(JSON.stringify(snapshot)));
+  return {...meta,iv,wrapped,ciphertext};
+ }finally{raw.fill(0);}
+}
+async function v66OpenSnapshotKey(v,config,key){
+ if(!v66Ready(config)||!await v65CheckPIN(config,key))throw Error('Nødkoden eller adgangsnøglen kunne ikke bekræftes.');
+ const clear=await crypto.subtle.decrypt({name:'AES-GCM',iv:config.sealIv,additionalData:await v66KeyAAD(config)},key,config.sealPrivate);
+ let privateKey;
+ try{privateKey=await crypto.subtle.importKey('pkcs8',clear,{name:'RSA-OAEP',hash:'SHA-256'},false,['decrypt']);}
+ finally{new Uint8Array(clear).fill(0);}
+ const raw=await crypto.subtle.decrypt({name:'RSA-OAEP',label:v64Aad(v)},privateKey,v.wrapped);
+ try{return await crypto.subtle.importKey('raw',raw,{name:'AES-GCM'},false,['decrypt']);}finally{new Uint8Array(raw).fill(0);}
+}
 const v64Aad=meta=>v64Encoder.encode(JSON.stringify([meta.version,meta.userId,meta.tourId,meta.tag,meta.createdAt,meta.expiresAt]));
 async function v64Seal(snapshot,key,config){
  const meta={version:2,userId:snapshot.userId,tourId:snapshot.tour.id,tag:config.tag,createdAt:snapshot.createdAt,expiresAt:snapshot.expiresAt},iv=v65Random(12);
  const ciphertext=await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:v64Aad(meta)},key,v64Encoder.encode(JSON.stringify(snapshot)));
  return {...meta,iv,ciphertext};
 }
-function v64ValidMeta(v){return v?.version===2&&typeof v.userId==='string'&&typeof v.tourId==='string'&&typeof v.tag==='string'&&Number.isFinite(v.createdAt)&&Number.isFinite(v.expiresAt)&&v.createdAt<=Date.now()+120000&&v.expiresAt>Date.now()&&v.expiresAt>v.createdAt&&v.expiresAt-v.createdAt<=v64MaxAge&&v65Bytes(v.iv,12)&&v.ciphertext instanceof ArrayBuffer&&v.ciphertext.byteLength<=4000000;}
+function v64ValidMeta(v){return (v?.version===2||(v?.version===3&&v.wrapped instanceof ArrayBuffer&&v.wrapped.byteLength===256))&&typeof v.userId==='string'&&typeof v.tourId==='string'&&typeof v.tag==='string'&&Number.isFinite(v.createdAt)&&Number.isFinite(v.expiresAt)&&v.createdAt<=Date.now()+120000&&v.expiresAt>Date.now()&&v.expiresAt>v.createdAt&&v.expiresAt-v.createdAt<=v64MaxAge&&v65Bytes(v.iv,12)&&v.ciphertext instanceof ArrayBuffer&&v.ciphertext.byteLength<=4000000;}
 async function v64Unseal(v,key,config){
  if(!v64ValidMeta(v)||!v65ConfigValid(config,v.userId)||v.tag!==config.tag)throw Error('Nødruten er udløbet eller ikke klargjort. Tilslut internet.');
- const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:v.iv,additionalData:v64Aad(v)},key,v.ciphertext),s=JSON.parse(v64Decoder.decode(plain));
+ const routeKey=v.version===3?await v66OpenSnapshotKey(v,config,key):key;
+ const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:v.iv,additionalData:v64Aad(v)},routeKey,v.ciphertext),s=JSON.parse(v64Decoder.decode(plain));
  if(s.version!==2||s.userId!==v.userId||s.tour?.id!==v.tourId||s.createdAt!==v.createdAt||s.expiresAt!==v.expiresAt||!Array.isArray(s.places)||s.places.length>5000||!['salt','sne','begge'].includes(s.tour.workType)||!Number.isSafeInteger(s.tour.revision))throw Error('Nødruten kunne ikke valideres.');
  return s;
 }
