@@ -709,7 +709,7 @@ input, select, textarea { min-width:0; max-width:100%; }
 #v62Connection{background:#fff3cd;color:#654600;border:1px solid #e6c45f;border-radius:10px;padding:10px 12px;margin:10px 0;font-size:13px;font-weight:650;line-height:1.45}
 #v62RetryLogin{width:100%;margin-top:8px}
 
-/* V64: local emergency preparation, visible only to approved test workers. */
+/* V65: local emergency preparation, visible only to approved test workers. */
 #v64Panel{background:#fff;border:1px solid #d5e0eb;border-left:5px solid #205da8;border-radius:12px;padding:14px;margin:12px 0}
 #v64Panel p{margin:8px 0}#v64Panel label{display:block;margin:10px 0}#v64Panel input{display:block;width:100%;margin-top:5px}
 #v64Panel a,#v64LoginLink{display:inline-block;background:#e1eaf3;padding:11px 14px;border-radius:9px;color:#18324a;font-weight:650;text-decoration:none}
@@ -725,7 +725,7 @@ input, select, textarea { min-width:0; max-width:100%; }
 <section id="login" class="login"><div class="v47-login-photo" role="img" aria-label="Traktor i vintertjeneste om natten"></div><div class="v47-login-content"><div class="v47-login-kicker">Vintertjeneste · Driftsplatform</div><h1>Velkommen tilbage</h1><p class="v47-login-intro">Log ind for at se dine ruter og dagens opgaver.</p><form id="loginForm" method="post" onsubmit="return false"><fieldset id="loginFields" disabled style="border:0;padding:0;margin:0;min-width:0"><label>Brugernavn<input id="loginUsername" autocomplete="username" required></label><label>Adgangskode<input id="loginPassword" type="password" autocomplete="current-password" required></label><button type="submit">Log ind</button></fieldset></form><p id="loginMsg" class="error" role="alert">Indlæser login…</p><button id="v62RetryLogin" type="button" class="secondary" hidden>Prøv forbindelsen igen</button> <a id="v64LoginLink" href="./offline.html" hidden>Åbn klargjort nødrute</a></div></section>
 <section id="recovery" class="login" hidden><h1>Vælg ny adgangskode</h1><form id="recoveryForm" method="post" onsubmit="return false"><label>Ny adgangskode<input id="newPassword" type="password" autocomplete="new-password" minlength="12" required></label><label>Gentag adgangskode<input id="repeatPassword" type="password" autocomplete="new-password" minlength="12" required></label><button type="submit">Gem adgangskode</button><button type="button" class="secondary" id="cancelRecovery">Annuller</button></form><p id="recoveryMsg" class="error" role="alert"></p></section>
 <div id="app" hidden><section id="v63OfflinePanel" aria-label="Offline-registreringer" hidden></section>
-<section id="v64Panel" hidden aria-label="Nødrute uden internet"><strong>Nødrute uden internet · test</strong><p id="v64Ready" role="status" class="muted"></p><details id="v64Prepare"><summary>Klargør nøddrift</summary><p>Krypter en kopi af din aktive rutes pladser, så de kan åbnes uden internet. Brug kun din egen arbejdstelefon. Vælg en unik nødkode på mindst 10 tegn, ikke din normale adgangskode. Kopien er tidsbegrænset.</p><label>Nødkode<input id="v64Code" type="password" maxlength="128" autocomplete="new-password"></label><label>Gentag nødkode<input id="v64Repeat" type="password" maxlength="128" autocomplete="new-password"></label><button id="v64Arm" type="button">Klargør nødrute</button></details><div><a id="v64OfflineLink" href="./offline.html" hidden>Åbn nøddrift</a> <button id="v64Erase" class="secondary" type="button" hidden>Fjern nødrute</button></div></section><dialog id="v60PushPrompt" class="v60-permission" aria-labelledby="v60PushTitle" aria-describedby="v60PushText"><h2 id="v60PushTitle">Få besked om dine ruter</h2><p id="v60PushText">Slå beskeder til, så du får en telefonbesked, når en tur er klar.</p><div class="v60-permission-actions"><button type="button" id="v60PushAllow">Aktivér beskeder</button><button type="button" id="v60PushLater" class="secondary">Ikke nu</button></div></dialog><section id="driverAccountPanel"><b id="who"></b><button id="logout">Log ud</button><button type="button" id="driverSettingsToggle" hidden aria-expanded="false">Beskeder</button><div class="push-settings"><button type="button" class="secondary" id="pushEnable">Aktivér beskeder</button><button type="button" class="secondary" id="pushTest" hidden>Test telefonbesked</button><button type="button" class="secondary" id="pushDisable" hidden>Slå beskeder fra</button><p class="muted" id="pushStatus" role="status"></p><div class="v59-sound-settings" hidden><strong>Sjov rutebesked</strong><div><button type="button" class="secondary" id="v59SoundPreview">▶ Test sjov lyd</button><button type="button" class="secondary" id="v59SoundToggle" aria-pressed="true">Slå sjov lyd fra</button></div><p class="muted" id="v59SoundStatus" role="status">Tryk Test sjov lyd for at gøre stemmen klar.</p><small>Ved låst skærm beholdes telefonens normale beskedlyd, hvis appen ikke kan afspille stemmen.</small></div></div><nav id="nav" hidden><button data-page="overview">Overblik</button><button data-page="adminHub">Administration</button><button data-page="driveHub">Kørsel</button><button data-page="assignments">Tildel ruter</button><button data-page="worker">Mine ruter</button><button data-page="livePage">Live-kort</button><button data-page="historyPage">Kørte ruter</button><button data-page="billingPage">Fakturering</button><button data-page="quotePage">Prisberegner</button><button data-page="statsPage">Statistik</button><button data-page="contactsPage">Kontakter</button><button type="button" id="v56MoreNav" aria-expanded="false">Mere</button></nav><nav id="workerNav" hidden><button data-page="worker">Mine ruter</button><button data-page="livePage">Live-kort</button><button data-page="contactsPage">Medarbejdere</button></nav><p id="msg" class="error" role="alert"></p></section>
+<section id="v64Panel" hidden aria-label="Nødrute uden internet"><strong>Nødrute uden internet · test</strong><p id="v64Ready" role="status" class="muted"></p><details id="v64Prepare"><summary>Klargør nøddrift</summary><p>Klargør din aktive rute med fire cifre og telefonens sikre adgangsnøgle. Brug kun din egen arbejdstelefon. Kopien er tidsbegrænset.</p><p id="v65PinInfo"></p><label>Nødkode (4 cifre)<input id="v64Code" type="password" maxlength="4" inputmode="numeric" pattern="[0-9]{4}" autocomplete="off"></label><label id="v65RepeatLabel">Gentag nødkode<input id="v64Repeat" type="password" maxlength="4" inputmode="numeric" pattern="[0-9]{4}" autocomplete="off"></label><button id="v64Arm" type="button">Opret nødkode og adgangsnøgle</button> <button id="v65ResetCode" type="button" class="secondary" hidden>Nulstil nødkode</button><p id="v65ActionStatus" role="status" class="muted"></p></details><div><a id="v64OfflineLink" href="./offline.html" hidden>Åbn nøddrift</a> <button id="v64Erase" class="secondary" type="button" hidden>Fjern nødrute</button></div></section><dialog id="v60PushPrompt" class="v60-permission" aria-labelledby="v60PushTitle" aria-describedby="v60PushText"><h2 id="v60PushTitle">Få besked om dine ruter</h2><p id="v60PushText">Slå beskeder til, så du får en telefonbesked, når en tur er klar.</p><div class="v60-permission-actions"><button type="button" id="v60PushAllow">Aktivér beskeder</button><button type="button" id="v60PushLater" class="secondary">Ikke nu</button></div></dialog><section id="driverAccountPanel"><b id="who"></b><button id="logout">Log ud</button><button type="button" id="driverSettingsToggle" hidden aria-expanded="false">Beskeder</button><div class="push-settings"><button type="button" class="secondary" id="pushEnable">Aktivér beskeder</button><button type="button" class="secondary" id="pushTest" hidden>Test telefonbesked</button><button type="button" class="secondary" id="pushDisable" hidden>Slå beskeder fra</button><p class="muted" id="pushStatus" role="status"></p><div class="v59-sound-settings" hidden><strong>Sjov rutebesked</strong><div><button type="button" class="secondary" id="v59SoundPreview">▶ Test sjov lyd</button><button type="button" class="secondary" id="v59SoundToggle" aria-pressed="true">Slå sjov lyd fra</button></div><p class="muted" id="v59SoundStatus" role="status">Tryk Test sjov lyd for at gøre stemmen klar.</p><small>Ved låst skærm beholdes telefonens normale beskedlyd, hvis appen ikke kan afspille stemmen.</small></div></div><nav id="nav" hidden><button data-page="overview">Overblik</button><button data-page="adminHub">Administration</button><button data-page="driveHub">Kørsel</button><button data-page="assignments">Tildel ruter</button><button data-page="worker">Mine ruter</button><button data-page="livePage">Live-kort</button><button data-page="historyPage">Kørte ruter</button><button data-page="billingPage">Fakturering</button><button data-page="quotePage">Prisberegner</button><button data-page="statsPage">Statistik</button><button data-page="contactsPage">Kontakter</button><button type="button" id="v56MoreNav" aria-expanded="false">Mere</button></nav><nav id="workerNav" hidden><button data-page="worker">Mine ruter</button><button data-page="livePage">Live-kort</button><button data-page="contactsPage">Medarbejdere</button></nav><p id="msg" class="error" role="alert"></p></section>
 <section class="page" id="worker" hidden><div class="split driver-page-head"><h2>Mine ruter</h2><button id="refreshWorker" type="button" class="secondary">Opdater</button></div><p id="workerMsg" role="status"></p><div id="workerList"></div></section>
 <section class="page" id="assignments" hidden>
 <h2 id="assignHeading">Tildel ruter</h2>
@@ -1129,8 +1129,8 @@ function resetPrivate(){
   document.querySelectorAll('.page').forEach(el=>el.hidden=true);
   show('app',false);show('nav',false);show('workerNav',false);message('');
 }
-/* V64: encrypted emergency-route snapshot, separate from the durable V63 operation queue. */
-const v64VaultName='ds-v64-emergency-vault',v64VaultSlot='active',v64MaxAge=12*60*60*1000,v64Rounds=250000;
+/* V65: per-user passkey credential plus four-digit PIN. No password, PIN or PRF secret is persisted. */
+const v64VaultName='ds-v65-emergency-vault',v64VaultSlot='active',v64MaxAge=12*60*60*1000,v64Rounds=250000;
 let v64VaultPromise=null;
 function v64Vault(){
  if(v64VaultPromise)return v64VaultPromise;
@@ -1138,38 +1138,97 @@ function v64Vault(){
   if(!globalThis.indexedDB||!globalThis.crypto?.subtle){reject(Error('Sikker offline-lagring understøttes ikke.'));return;}
   const r=indexedDB.open(v64VaultName,1);
   r.onupgradeneeded=()=>r.result.createObjectStore('vault');
-  r.onerror=()=>reject(r.error||Error('Nødlager kunne ikke åbnes.'));r.onblocked=()=>reject(Error('Nødlager er låst i en anden fane.'));
+  r.onerror=()=>reject(r.error||Error('Nødlager kunne ikke åbnes.'));
+  r.onblocked=()=>reject(Error('Nødlager er låst i en anden fane.'));
   r.onsuccess=()=>{const d=r.result;d.onversionchange=()=>{d.close();v64VaultPromise=null;};resolve(d);};
  }).catch(e=>{v64VaultPromise=null;throw e;});return v64VaultPromise;
 }
-async function v64VaultRead(){const d=await v64Vault();return new Promise((ok,no)=>{const t=d.transaction('vault','readonly'),r=t.objectStore('vault').get(v64VaultSlot);let value=null;r.onsuccess=()=>value=r.result||null;t.oncomplete=()=>ok(value);t.onerror=t.onabort=()=>no(t.error||Error('Nødlager kunne ikke læses.'));});}
-async function v64VaultWrite(value){const d=await v64Vault();return new Promise((ok,no)=>{const t=d.transaction('vault','readwrite');if(value===null)t.objectStore('vault').delete(v64VaultSlot);else t.objectStore('vault').put(value,v64VaultSlot);t.oncomplete=()=>ok();t.onerror=t.onabort=()=>no(t.error||Error('Nødlager kunne ikke gemmes.'));});}
+const v65ConfigSlot=uid=>'credential:'+uid;
+async function v65Read(slot){const d=await v64Vault();return new Promise((ok,no)=>{const t=d.transaction('vault','readonly'),r=t.objectStore('vault').get(slot);let value=null;r.onsuccess=()=>value=r.result||null;t.oncomplete=()=>ok(value);t.onerror=t.onabort=()=>no(t.error||Error('Nødlager kunne ikke læses.'));});}
+async function v65Write(entries){const d=await v64Vault();return new Promise((ok,no)=>{const t=d.transaction('vault','readwrite'),st=t.objectStore('vault');for(const [slot,value] of entries){if(value===null)st.delete(slot);else st.put(value,slot);}t.oncomplete=()=>ok();t.onerror=t.onabort=()=>no(t.error||Error('Nødlager kunne ikke gemmes.'));});}
+const v64VaultRead=()=>v65Read(v64VaultSlot);
+const v64VaultWrite=value=>v65Write([[v64VaultSlot,value]]);
+const v65ConfigRead=uid=>v65Read(v65ConfigSlot(uid));
 const v64Encoder=new TextEncoder(),v64Decoder=new TextDecoder();
-function v64Key(code,salt){return crypto.subtle.importKey('raw',v64Encoder.encode(code),'PBKDF2',false,['deriveKey']).then(k=>crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:v64Rounds,hash:'SHA-256'},k,{name:'AES-GCM',length:256},false,['encrypt','decrypt']));}
-function v64Aad(meta){return v64Encoder.encode(JSON.stringify([meta.version,meta.userId,meta.tourId,meta.createdAt,meta.expiresAt]));}
-async function v64Seal(snapshot,key,salt){
- const meta={version:1,userId:snapshot.userId,tourId:snapshot.tour.id,createdAt:snapshot.createdAt,expiresAt:snapshot.expiresAt},iv=crypto.getRandomValues(new Uint8Array(12));
- const ciphertext=await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:v64Aad(meta)},key,v64Encoder.encode(JSON.stringify(snapshot)));
- return {...meta,salt,iv,ciphertext};
+const v65PIN=code=>typeof code==='string'&&/^\d{4}$/.test(code);
+const v65Random=n=>crypto.getRandomValues(new Uint8Array(n));
+const v65Bytes=(value,n)=>value instanceof Uint8Array&&value.byteLength===n;
+const v65B64=value=>btoa(String.fromCharCode(...new Uint8Array(value))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/g,'');
+const v65Equal=(a,b)=>a.byteLength===b.byteLength&&new Uint8Array(a).every((x,i)=>x===new Uint8Array(b)[i]);
+function v65BaseConfig(c,uid){return c?.version===2&&c.uid===uid&&typeof c.tag==='string'&&c.tag.length<=64&&c.credentialId instanceof ArrayBuffer&&c.credentialId.byteLength>0&&c.credentialId.byteLength<=1024&&v65Bytes(c.prfSalt,32)&&v65Bytes(c.kdfSalt,16);}
+function v65ConfigValid(c,uid){return v65BaseConfig(c,uid)&&v65Bytes(c.verifyIv,12)&&c.verifyCipher instanceof ArrayBuffer&&c.verifyCipher.byteLength<512;}
+function v65RequirePasskey(){
+ if(!globalThis.isSecureContext||!globalThis.PublicKeyCredential||!navigator.credentials?.create||!navigator.credentials?.get)throw Error('Telefonens sikre adgangsnøgle er ikke tilgængelig. Brug en opdateret browser. Nødrute kan ikke klargøres uden denne beskyttelse.');
 }
-function v64ValidMeta(v){return v?.version===1&&typeof v.userId==='string'&&typeof v.tourId==='string'&&Number.isFinite(v.createdAt)&&Number.isFinite(v.expiresAt)&&v.createdAt<=Date.now()+120000&&v.expiresAt> Date.now()&&v.expiresAt>v.createdAt&&v.expiresAt-v.createdAt<=v64MaxAge&&v.salt instanceof Uint8Array&&v.salt.length===16&&v.iv instanceof Uint8Array&&v.iv.length===12&&v.ciphertext instanceof ArrayBuffer&&v.ciphertext.byteLength<=4000000;}
-async function v64Unseal(v,code){
- if(!v64ValidMeta(v))throw Error('Nødruten er udløbet eller ikke klargjort. Tilslut internet.');
- const key=await v64Key(code,v.salt),plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:v.iv,additionalData:v64Aad(v)},key,v.ciphertext),s=JSON.parse(v64Decoder.decode(plain));
- if(s.version!==1||s.userId!==v.userId||s.tour?.id!==v.tourId||s.createdAt!==v.createdAt||s.expiresAt!==v.expiresAt||!Array.isArray(s.places)||s.places.length>5000||!['salt','sne','begge'].includes(s.tour.workType)||!Number.isSafeInteger(s.tour.revision))throw Error('Nødruten kunne ikke valideres.');
+function v65ClientData(credential,challenge,type){
+ const data=JSON.parse(v64Decoder.decode(credential.response.clientDataJSON));
+ if(data.type!==type||data.origin!==location.origin||data.challenge!==v65B64(challenge)||data.crossOrigin===true)throw Error('Telefonens godkendelse kunne ikke bekræftes.');
+}
+async function v65CreateConfig(uid,name){
+ v65RequirePasskey();
+ const challenge=v65Random(32),prfSalt=v65Random(32),kdfSalt=v65Random(16),tag=crypto.randomUUID();
+ const credential=await navigator.credentials.create({publicKey:{challenge,rp:{id:location.hostname,name:'Dansk-Snerydning Nødrute'},user:{id:v64Encoder.encode(uid),name:'noedrute-'+uid,displayName:String(name||'Medarbejder').slice(0,80)},pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],authenticatorSelection:{authenticatorAttachment:'platform',residentKey:'required',userVerification:'required'},attestation:'none',timeout:60000,extensions:{prf:{eval:{first:prfSalt}}}}});
+ if(!credential)throw Error('Oprettelse blev annulleret.');
+ v65ClientData(credential,challenge,'webauthn.create');
+ const output=credential.getClientExtensionResults()?.prf;
+ if(output?.enabled!==true&&!output?.results?.first)throw Error('Telefonens adgangsnøgle understøtter ikke offline-kryptering (PRF). Brug V63 i stedet.');
+ const config={version:2,uid,tag,credentialId:credential.rawId,prfSalt,kdfSalt};
+ if(!v65BaseConfig(config,uid))throw Error('Adgangsnøglen kunne ikke valideres.');
+ // Never persist a PRF output, even if returned during registration.
+ if(output?.results?.first)new Uint8Array(output.results.first).fill(0);
+ return config;
+}
+async function v65Derive(pin,secret,salt){
+ if(!v65PIN(pin)||!(secret instanceof ArrayBuffer)||secret.byteLength!==32)throw Error('Nødkode eller sikker nøgle er ugyldig.');
+ const bytes=new Uint8Array(36);bytes.set(new Uint8Array(secret));bytes.set(v64Encoder.encode(pin),32);
+ try{const base=await crypto.subtle.importKey('raw',bytes,'PBKDF2',false,['deriveKey']);return await crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:v64Rounds,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);}
+ finally{bytes.fill(0);new Uint8Array(secret).fill(0);}
+}
+async function v65PhoneKey(c,pin){
+ v65RequirePasskey();if(!v65PIN(pin)||!v65BaseConfig(c,c?.uid))throw Error('Ugyldig nødkode eller adgangsnøgle.');
+ const challenge=v65Random(32);
+ const cred=await navigator.credentials.get({publicKey:{challenge,rpId:location.hostname,allowCredentials:[{type:'public-key',id:c.credentialId,transports:['internal']}],userVerification:'required',timeout:60000,extensions:{prf:{eval:{first:c.prfSalt}}}}});
+ if(!cred||!v65Equal(cred.rawId,c.credentialId))throw Error('Den rigtige adgangsnøgle blev ikke valgt.');
+ v65ClientData(cred,challenge,'webauthn.get');
+ const auth=new Uint8Array(cred.response.authenticatorData);
+ const rpHash=new Uint8Array(await crypto.subtle.digest('SHA-256',v64Encoder.encode(location.hostname)));
+ if(auth.length<37||(auth[32]&5)!==5||!v65Equal(auth.slice(0,32),rpHash))throw Error('Telefonens personlige godkendelse kunne ikke bekræftes.');
+ const secret=cred.getClientExtensionResults()?.prf?.results?.first;
+ if(!(secret instanceof ArrayBuffer)||secret.byteLength!==32)throw Error('Offline-kryptering understøttes ikke af adgangsnøglen. Ingen ubeskyttet nødrute gemmes.');
+ return v65Derive(pin,secret,c.kdfSalt);
+}
+const v65VerifyAAD=c=>v64Encoder.encode(JSON.stringify(['ds-v65-pin',c.uid,c.tag]));
+async function v65MakeVerifier(c,key){
+ const verifyIv=v65Random(12),verifyCipher=await crypto.subtle.encrypt({name:'AES-GCM',iv:verifyIv,additionalData:v65VerifyAAD(c)},key,v64Encoder.encode('ds-v65-confirmed-pin'));
+ return {...c,verifyIv,verifyCipher};
+}
+async function v65CheckPIN(c,key){
+ try{const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:c.verifyIv,additionalData:v65VerifyAAD(c)},key,c.verifyCipher);return v64Decoder.decode(plain)==='ds-v65-confirmed-pin';}catch{return false;}
+}
+const v64Aad=meta=>v64Encoder.encode(JSON.stringify([meta.version,meta.userId,meta.tourId,meta.tag,meta.createdAt,meta.expiresAt]));
+async function v64Seal(snapshot,key,config){
+ const meta={version:2,userId:snapshot.userId,tourId:snapshot.tour.id,tag:config.tag,createdAt:snapshot.createdAt,expiresAt:snapshot.expiresAt},iv=v65Random(12);
+ const ciphertext=await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:v64Aad(meta)},key,v64Encoder.encode(JSON.stringify(snapshot)));
+ return {...meta,iv,ciphertext};
+}
+function v64ValidMeta(v){return v?.version===2&&typeof v.userId==='string'&&typeof v.tourId==='string'&&typeof v.tag==='string'&&Number.isFinite(v.createdAt)&&Number.isFinite(v.expiresAt)&&v.createdAt<=Date.now()+120000&&v.expiresAt>Date.now()&&v.expiresAt>v.createdAt&&v.expiresAt-v.createdAt<=v64MaxAge&&v65Bytes(v.iv,12)&&v.ciphertext instanceof ArrayBuffer&&v.ciphertext.byteLength<=4000000;}
+async function v64Unseal(v,key,config){
+ if(!v64ValidMeta(v)||!v65ConfigValid(config,v.userId)||v.tag!==config.tag)throw Error('Nødruten er udløbet eller ikke klargjort. Tilslut internet.');
+ const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:v.iv,additionalData:v64Aad(v)},key,v.ciphertext),s=JSON.parse(v64Decoder.decode(plain));
+ if(s.version!==2||s.userId!==v.userId||s.tour?.id!==v.tourId||s.createdAt!==v.createdAt||s.expiresAt!==v.expiresAt||!Array.isArray(s.places)||s.places.length>5000||!['salt','sne','begge'].includes(s.tour.workType)||!Number.isSafeInteger(s.tour.revision))throw Error('Nødruten kunne ikke valideres.');
  return s;
 }
 
-/* V64 preview only: independent service-worker cache; no database responses cached. */
-let v64State={userId:null,key:null,salt:null,saved:null,cacheReady:false,busy:false,notice:'',serial:0};
+/* V65 preview only: independent service-worker cache; no database responses cached. */
+let v64State={userId:null,key:null,config:null,pendingConfig:null,loaded:false,saved:null,cacheReady:false,busy:false,notice:'',serial:0};
 let v64SWPromise=null;
 const v64OfflineURL=()=>new URL('./offline.html',location.href).href;
-const v64SwCache='ds-v64-emergency-shell-1';
-function v64MemoryReset(){v64State={userId:null,key:null,salt:null,saved:null,cacheReady:false,busy:false,notice:'',serial:0};const panel=$('v64Panel');if(panel)panel.hidden=true;}
+const v64SwCache='ds-v65-emergency-shell-1';
+function v64MemoryReset(){v64State={userId:null,key:null,config:null,pendingConfig:null,loaded:false,saved:null,cacheReady:false,busy:false,notice:'',serial:0};const panel=$('v64Panel');if(panel)panel.hidden=true;}
 async function v64Forget(){
  v64MemoryReset();try{await v64VaultWrite(null);$('v64LoginLink').hidden=true;return true;}catch{return false;}
 }
-async function v64CheckLink(){try{const v=await v64VaultRead();$('v64LoginLink').hidden=!v64ValidMeta(v);}catch{$('v64LoginLink').hidden=true;}}
+async function v64CheckLink(){try{const v=await v64VaultRead(),c=v?await v65ConfigRead(v.userId):null;$('v64LoginLink').hidden=!v64ValidMeta(v)||!v65ConfigValid(c,v.userId)||c.tag!==v.tag;}catch{$('v64LoginLink').hidden=true;}}
 async function v64RegisterSW(){
  if(v64SWPromise)return v64SWPromise;
  v64SWPromise=(async()=>{
@@ -1182,9 +1241,9 @@ async function v64RegisterSW(){
    const controller=navigator.serviceWorker.controller,active=reg.active;
    if(controller&&active&&active.state==='activated'&&await caches.has(v64SwCache)){
     const cache=await caches.open(v64SwCache),response=await cache.match(v64OfflineURL());
-    if(response?.ok&&response.headers.get('X-DS-NOEDDRIFT')==='64'){
-     const version=await new Promise(resolve=>{const channel=new MessageChannel(),timer=setTimeout(()=>{channel.port1.close();resolve(null);},500);channel.port1.onmessage=e=>{clearTimeout(timer);channel.port1.close();resolve(e.data?.version);};try{controller.postMessage({type:'ds-v64-offline-version'},[channel.port2]);}catch{clearTimeout(timer);channel.port1.close();resolve(null);}});
-     if(version===64)return true;
+    if(response?.ok&&response.headers.get('X-DS-NOEDDRIFT')==='65'){
+     const version=await new Promise(resolve=>{const channel=new MessageChannel(),timer=setTimeout(()=>{channel.port1.close();resolve(null);},500);channel.port1.onmessage=e=>{clearTimeout(timer);channel.port1.close();resolve(e.data?.version);};try{controller.postMessage({type:'ds-v65-offline-version'},[channel.port2]);}catch{clearTimeout(timer);channel.port1.close();resolve(null);}});
+     if(version===65)return true;
     }
    }
    await new Promise(r=>setTimeout(r,350));
@@ -1194,25 +1253,49 @@ async function v64RegisterSW(){
 }
 function v64Mine(){return !!profile&&profile.id===v64State.userId&&!admin();}
 function v64ActiveTour(){const active=profile&&!admin()?driverOpenTours().filter(t=>t.status==='startet'&&t.medarbejder_id===profile.id&&!t.ds_slettet_tid):[];return active.length===1?active[0]:null;}
+function v65Block(){
+ const s=v64State;
+ if(!v64Mine()||!v63Mine()||v63State.enabled!==true)return 'Testadgang er ikke bekræftet. Log ind som testbruger.';
+ if(s.loadError)return s.loadError;
+ if(!s.loaded||!v63State.loaded)return 'Kontrollerer telefonens lokale lager. Vent et øjeblik.';
+ if(v63State.storeError)return 'Telefonens lokale registreringskø kan ikke læses.';
+ if(navigator.onLine===false)return 'Forbind telefonen til internet først.';
+ if(v62ProfileUnverified)return 'Login kunne ikke bekræftes. Tryk Opdater på ruten.';
+ if(!v64ActiveTour())return 'Start præcis én egen testrute først.';
+ if(v63State.records.length)return 'Synkronisér eller afklar ventende registreringer først.';
+ if(driverBusy())return 'Der er en uafsluttet redigering på ruten. Gem eller fortryd den først.';
+ return '';
+}
 function v64Paint(){
  const panel=$('v64Panel');if(!panel)return;
  const s=v64State,visible=v64Mine()&&v63Mine()&&v63State.enabled===true;panel.hidden=!visible;
- if(v64Mine()&&v63Mine()&&v63State.enabled===false&&s.saved){++s.serial;s.saved=null;s.key=null;s.salt=null;void v64VaultWrite(null).then(()=>$('v64LoginLink').hidden=true).catch(()=>{});}
+ if(v64Mine()&&v63Mine()&&v63State.enabled===false&&s.saved){++s.serial;s.saved=null;s.key=null;void v64VaultWrite(null).then(()=>$('v64LoginLink').hidden=true).catch(()=>{});}
  if(!visible)return;
- const t=v64ActiveTour(),valid=s.saved&&v64ValidMeta(s.saved)&&s.saved.tourId===t?.id&&s.saved.userId===profile.id;
- $('v64Ready').textContent=s.notice||(!t?'Klargøring kræver præcis én startet tur og internet.':valid&&s.cacheReady?'Nødruten er klargjort til '+formatTime(new Date(s.saved.expiresAt).toISOString())+'. Du kan åbne den med din nødkode.':valid?'Nødruten er gemt. Offline-start kontrolleres.':'Klargør nødruten, så du kan åbne dine pladser, hvis appen lukkes uden internet.');
- $('v64Ready').className=valid&&s.cacheReady?'success':'muted';
- $('v64Arm').disabled=!t||s.busy||v62ProfileUnverified||navigator.onLine===false||v63State.busy||!!v63State.records.length||!v63State.loaded;
+ const t=v64ActiveTour(),valid=s.saved&&v64ValidMeta(s.saved)&&s.saved.tourId===t?.id&&s.saved.userId===profile.id&&s.config?.tag===s.saved.tag;
+ const blocker=v65Block();
+ $('v64Ready').textContent=s.busy?s.notice:(blocker||s.notice||(valid&&s.cacheReady?'Nødruten er klargjort til '+formatTime(new Date(s.saved.expiresAt).toISOString())+'.':valid?'Nødruten er gemt. Offline-start kontrolleres.':'Klargør nødruten, så du kan åbne dine pladser, hvis appen lukkes uden internet.'));
+ $('v64Ready').className=valid&&s.cacheReady&&!blocker&&!s.busy&&!s.notice?'success':'muted';
+ $('v65ActionStatus').textContent=s.busy?s.notice:(blocker||s.notice||'');
+ $('v65PinInfo').textContent=s.config?'Indtast din egen firesifrede kode, som du valgte sidst.':s.pendingConfig?'Adgangsnøglen er oprettet. Tryk på Gem og godkend igen for at færdiggøre klargøringen.':'Vælg en personlig kode på fire cifre. Telefonen godkender desuden med sin adgangsnøgle. Du beholder koden på denne telefon til næste tur.';
+ $('v65RepeatLabel').hidden=!!s.config;
+ $('v64Arm').textContent=s.busy?'Arbejder…':s.config||s.pendingConfig?'Gem og godkend':'Opret nødkode og adgangsnøgle';
+ // Always provide feedback on clicks; only disable while an actual save is running.
+ $('v64Arm').disabled=s.busy;
+ $('v64Code').disabled=s.busy;$('v64Repeat').disabled=s.busy;
+ $('v65ResetCode').hidden=!s.config&&!s.pendingConfig;$('v65ResetCode').disabled=s.busy;
  $('v64OfflineLink').hidden=!(valid&&s.cacheReady);$('v64Erase').hidden=!valid;
 }
 async function v64InitUser(){
  const uid=profile?.id;if(!uid)return;
  v64MemoryReset();const s=v64State;s.userId=uid;
  try{
-  const old=await v64VaultRead();if(v64State!==s||profile?.id!==uid)return;
-  if(old&&(old.userId!==uid||admin()||!v64ValidMeta(old))){await v64VaultWrite(null);$('v64LoginLink').hidden=true;}else if(old)s.saved=old;
-  if(!admin()&&old?.userId===uid&&v64ValidMeta(old)){void v64RegisterSW().then(()=>{if(v64State===s){s.cacheReady=true;v64Paint();}}).catch(e=>{if(v64State===s){s.notice=fail(e);v64Paint();}});}
- }catch(e){if(v64State===s)s.notice=fail(e);}
+  const [old,config]=await Promise.all([v64VaultRead(),admin()?Promise.resolve(null):v65ConfigRead(uid)]);
+  if(v64State!==s||profile?.id!==uid)return;
+  s.config=v65ConfigValid(config,uid)?config:null;
+  if(old&&(old.userId!==uid||admin()||!v64ValidMeta(old)||old.tag!==s.config?.tag)){await v64VaultWrite(null);$('v64LoginLink').hidden=true;}else if(old)s.saved=old;
+  if(s.saved){void v64RegisterSW().then(()=>{if(v64State===s){s.cacheReady=true;v64Paint();}}).catch(e=>{if(v64State===s){s.notice=fail(e);v64Paint();}});}
+  s.loaded=true;
+ }catch(e){if(v64State===s)s.loadError='Lokal lagring kunne ikke åbnes: '+fail(e);}
  if(v64State===s&&profile?.id===uid)v64Paint();
 }
 function v64Snapshot(t){
@@ -1221,40 +1304,72 @@ function v64Snapshot(t){
  if(t.ds_v40_turtype&&cache.teamError)throw Error('Holdets status kunne ikke bekræftes.');
  const places=driverRows(t).map(p=>{const allowed=driverQuickValues(p,t);return {id:p.sted_id,name:String(p.navn||'Plads').slice(0,200),address:String(p.adresse||'').slice(0,350),priority:String(p.prioritet||'').slice(0,80),basisSalt:!!p.saltet,basisSnow:!!p.skrabet,basisTime:p.sidst_aendret??null,addSalt:!!allowed.salt&&!p.saltet,addSnow:!!allowed.snow&&!p.skrabet};});
  if(!places.length||places.length>5000)throw Error('Ingen gyldige pladser er hentet.');
- return {version:1,userId:profile.id,tour:{id:t.id,name:String(routeName(t.rute_id)||'Min rute').slice(0,200),workType:t.arbejdstype,revision:t.ds_plan_revision,started:t.startet},places,createdAt:now,expiresAt};
+ return {version:2,userId:profile.id,tour:{id:t.id,name:String(routeName(t.rute_id)||'Min rute').slice(0,200),workType:t.arbejdstype,revision:t.ds_plan_revision,started:t.startet},places,createdAt:now,expiresAt};
 }
 async function v64SaveFresh(fullRefresh=true){
- const s=v64State,uid=s.userId;if(!v64Mine()||navigator.onLine===false)return;
+ const s=v64State,uid=s.userId;if(!v64Mine()||navigator.onLine===false||s.busy)return;
  const t=v64ActiveTour();
- // A successful online refresh proves the previous route is no longer active.
- if(fullRefresh&&s.saved&&(!t||s.saved.tourId!==t.id)){++s.serial;s.key=null;s.salt=null;s.saved=null;try{await v64VaultWrite(null);$('v64LoginLink').hidden=true;}catch(e){s.notice='Nødruten kunne ikke ryddes. '+fail(e);}if(v64State===s)v64Paint();return;}
- if(!v63Mine()||v63State.enabled!==true||v62ProfileUnverified||!s.key||!s.salt||!t||(!fullRefresh&&(!s.saved||s.saved.tourId!==t.id||!v64ValidMeta(s.saved))))return;
- try{const snapshot=v64Snapshot(t);if(!fullRefresh)snapshot.expiresAt=Math.min(snapshot.expiresAt,s.saved.expiresAt);const fingerprint=JSON.stringify([snapshot.tour,snapshot.places]);if(s.saved&&s.fingerprint===fingerprint&&Date.now()-s.saved.createdAt<300000)return;const serial=++s.serial;const encrypted=await v64Seal(snapshot,s.key,s.salt);if(v64State!==s||profile?.id!==uid||serial!==s.serial)return;await v64VaultWrite(encrypted);if(v64State===s&&serial===s.serial){s.saved=encrypted;s.fingerprint=fingerprint;s.notice='';$('v64LoginLink').hidden=false;v64Paint();}}
+ if(fullRefresh&&s.saved&&(!t||s.saved.tourId!==t.id)){++s.serial;s.key=null;s.saved=null;try{await v64VaultWrite(null);$('v64LoginLink').hidden=true;}catch(e){s.notice='Nødruten kunne ikke ryddes. '+fail(e);}if(v64State===s)v64Paint();return;}
+ if(!v63Mine()||v63State.enabled!==true||v62ProfileUnverified||!s.key||!s.config||!t||!s.saved||s.saved.tourId!==t.id||!v64ValidMeta(s.saved))return;
+ try{const snapshot=v64Snapshot(t);
+ // Do not renew offline authorization in the background: next shift requires explicit confirmation.
+ snapshot.expiresAt=Math.min(snapshot.expiresAt,s.saved.expiresAt);
+ const fingerprint=JSON.stringify([snapshot.tour,snapshot.places]);if(s.fingerprint===fingerprint)return;
+ const serial=++s.serial,encrypted=await v64Seal(snapshot,s.key,s.config);if(v64State!==s||profile?.id!==uid||serial!==s.serial)return;
+ await v64VaultWrite(encrypted);if(v64State===s&&serial===s.serial){s.saved=encrypted;s.fingerprint=fingerprint;s.notice='';$('v64LoginLink').hidden=false;v64Paint();}}
  catch(e){if(v64State===s){s.notice='Nødruten kunne ikke opdateres. '+fail(e);v64Paint();}}
+}
+async function v65VerifyOnline(uid,s){
+ const {data:{user},error}=await db.auth.getUser();if(error||user?.id!==uid||v64State!==s)throw Error('Login kunne ikke bekræftes.');
+ const {data:enabled,error:capError}=await v63Rpc('ds_v63_offline_enabled',{});if(capError||enabled!==true||v64State!==s)throw Error('Testadgangen kunne ikke bekræftes.');
 }
 async function v64Arm(){
  const s=v64State,uid=profile?.id,code=$('v64Code').value,repeat=$('v64Repeat').value;
- if(!v64Mine()||s.busy||!v63Mine()||v63State.enabled!==true||!v63State.loaded||v63State.storeError||navigator.onLine===false||driverBusy()||v63State.records.length)return;
- if(code.length<10||code.length>128||code!==repeat){s.notice='Vælg en særskilt nødkode på 10–128 tegn, og gentag den.';v64Paint();return;}
- $('v64Code').value=$('v64Repeat').value='';s.busy=true;s.notice='Kontrollerer adgang, rute og nødvisning…';v64Paint();
+ if(s.busy)return;
+ const blocker=v65Block();
+ if(blocker){s.notice=blocker;v64Paint();return;}
+ if(!v65PIN(code)||(!s.config&&code!==repeat)){s.notice=s.config?'Indtast din kode på præcis fire cifre.':'Indtast fire cifre, og gentag dem.';v64Paint();return;}
+ ++s.serial;s.key=null;s.busy=true;s.notice='Venter på telefonens godkendelse…';v64Paint();
  try{
-  const {data:{user},error}=await db.auth.getUser();if(error||user?.id!==uid)throw Error('Login kunne ikke bekræftes.');
-  const {data:enabled,error:capError}=await v63Rpc('ds_v63_offline_enabled',{});if(capError||enabled!==true)throw Error('Testadgangen kunne ikke bekræftes.');
-  if(!await refresh()||v64State!==s||profile?.id!==uid)throw Error('Ruten kunne ikke opdateres.');
-  if(!v64ActiveTour()||v63State.records.length)throw Error('Start egen tur og synkronisér eventuelle ventende registreringer først.');
+  // Call WebAuthn directly from the click, before waiting for a network request.
+  if(!s.config&&!s.pendingConfig){
+   const config=await v65CreateConfig(uid,profile.navn);
+   if(v64State!==s||profile?.id!==uid)return;
+   s.pendingConfig=config;s.notice='Adgangsnøgle oprettet. Tryk Gem og godkend for at afslutte.';
+   return;
+  }
+  const config=s.config||s.pendingConfig,key=await v65PhoneKey(config,code);
+  if(v64State!==s||profile?.id!==uid)return;
+  $('v64Code').value=$('v64Repeat').value='';
+  if(s.config&&!await v65CheckPIN(config,key))throw Error('Nødkoden er forkert. Prøv igen, eller nulstil koden, mens du er logget ind.');
+  s.notice='Kontrollerer login og rute…';v64Paint();
+  await v65VerifyOnline(uid,s);
+  if(!await refresh()||v64State!==s||profile?.id!==uid)throw Error('Ruten kunne ikke opdateres. Prøv igen.');
+  if(!await v63Reload()||v64State!==s||!v64ActiveTour()||v63State.records.length)throw Error('Start egen tur og synkronisér eventuelle ventende registreringer først.');
+  s.notice='Kontrollerer offline-start…';v64Paint();
   s.cacheReady=await v64RegisterSW();if(v64State!==s||profile?.id!==uid)return;
-  const previous=s.saved;s.salt=crypto.getRandomValues(new Uint8Array(16));s.key=await v64Key(code,s.salt);s.fingerprint=null;if(v64State!==s||profile?.id!==uid)return;
-  await v64SaveFresh();if(v64State!==s||profile?.id!==uid)return;
-  if(!s.saved||s.saved===previous)throw Error('Den nye nødrute kunne ikke gemmes. Prøv igen.');
-  $('v64Prepare').open=false;s.notice='';
-  // Best effort only; browsers/OS can still clear storage. No claim of guaranteed retention.
+  const finalConfig=s.config||await v65MakeVerifier(config,key);
+  const t=v64ActiveTour();if(!t||v62ProfileUnverified||navigator.onLine===false||driverBusy()||v63State.records.length)throw Error('Ruten eller forbindelsen er ændret. Prøv igen.');
+  s.notice='Gemmer krypteret nødrute…';v64Paint();
+  const snapshot=v64Snapshot(t),encrypted=await v64Seal(snapshot,key,finalConfig);
+  if(v64State!==s||profile?.id!==uid||!v64Mine())return;
+  ++s.serial;
+  await v65Write([[v65ConfigSlot(uid),finalConfig],[v64VaultSlot,encrypted]]);
+  if(v64State!==s||profile?.id!==uid)return;
+  s.saved=encrypted;s.config=finalConfig;s.pendingConfig=null;s.key=key;s.fingerprint=JSON.stringify([snapshot.tour,snapshot.places]);s.notice='';
+  $('v64LoginLink').hidden=false;$('v64Prepare').open=false;
   try{void navigator.storage?.persist?.().catch(()=>{});}catch{}
- }catch(e){if(v64State===s){s.notice=fail(e);s.key=null;s.salt=null;}}
+ }catch(e){if(v64State===s){s.notice=e?.name==='NotAllowedError'?'Telefonens godkendelse blev annulleret eller udløb. Tryk igen.':fail(e);s.key=null;}}
  finally{if(v64State===s){s.busy=false;v64Paint();}}
 }
 function v64Wire(){
  $('v64Arm').onclick=()=>void v64Arm();
- $('v64Erase').onclick=async()=>{if(!v64Mine()||!confirm('Fjern den krypterede nødrute fra denne telefon? Ventende registreringer bevares.'))return;const s=v64State;++s.serial;s.key=null;s.salt=null;s.saved=null;try{await v64VaultWrite(null);$('v64LoginLink').hidden=true;s.notice='Nødruten er fjernet.';}catch(e){s.notice=fail(e);}v64Paint();};
+ $('v64Erase').onclick=async()=>{if(!v64Mine()||v64State.busy||!confirm('Fjern den krypterede nødrute fra denne telefon? Din nødkode og ventende registreringer bevares.'))return;const s=v64State;++s.serial;s.key=null;s.saved=null;try{await v64VaultWrite(null);$('v64LoginLink').hidden=true;s.notice='Nødruten er fjernet. Din nødkode er beholdt.';}catch(e){s.notice=fail(e);}v64Paint();};
+ $('v65ResetCode').onclick=async()=>{const s=v64State,uid=profile?.id;if(!v64Mine()||s.busy||!confirm('Nulstil din nødkode på denne telefon? Du skal vælge en ny. Den lokale nødrute fjernes, men ventende registreringer bevares.'))return;
+  s.busy=true;s.notice='Kontrollerer login før nulstilling…';v64Paint();
+  try{await v65VerifyOnline(uid,s);if(v64State!==s||profile?.id!==uid)return;++s.serial;s.key=null;await v65Write([[v65ConfigSlot(uid),null],[v64VaultSlot,null]]);if(v64State!==s)return;s.config=null;s.pendingConfig=null;s.saved=null;s.fingerprint=null;$('v64LoginLink').hidden=true;$('v64Code').value=$('v64Repeat').value='';s.notice='Nødkoden er nulstillet. Vælg en ny.';}
+  catch(e){if(v64State===s)s.notice=fail(e);}
+  finally{if(v64State===s){s.busy=false;v64Paint();}}};
  void v64CheckLink();
 }
 
@@ -6564,8 +6679,8 @@ try{
   db=supabase.createClient(SUPABASE_URL,KEY);
   window.setInterval(()=>{if(profile&&!document.hidden)checkEmployeeProfile();},30000);
   $('v62RetryLogin').onclick=()=>{if(!$('loginUsername').value&&!$('loginPassword').value)v62RetryExistingSession();else $('loginMsg').textContent='Brug Log ind for en ny konto, eller ryd felterne og prøv forbindelsen igen.';};
-  window.addEventListener('offline',()=>{v62PaintConnection();v63Paint();});
-  window.addEventListener('online',()=>{v62PaintConnection();v63Paint();if(profile&&!document.hidden){void checkEmployeeProfile();void v63Tick(true);}else if(!document.hidden)v62RetryExistingSession();});
+  window.addEventListener('offline',()=>{v62PaintConnection();v63Paint();v64Paint();});
+  window.addEventListener('online',()=>{v62PaintConnection();v63Paint();v64Paint();if(profile&&!document.hidden){void checkEmployeeProfile();void v63Tick(true);}else if(!document.hidden)v62RetryExistingSession();});
   window.setInterval(()=>{if(profile&&!document.hidden)void v63Tick();},15000);
   document.addEventListener('visibilitychange',()=>{if(profile&&!document.hidden)void v63Tick(true);});
   window.setInterval(()=>{if(v62RetryPending&&!document.hidden)v62RetryExistingSession();},20000);
