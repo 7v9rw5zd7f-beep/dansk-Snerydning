@@ -576,16 +576,69 @@ button{font-weight:650;transition:box-shadow .15s,filter .15s;background-image:l
 
 .v53-transfer-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}.v53-transfer-card{padding:12px;border:1px solid #dce5ed;border-top:4px solid #2563b8;border-radius:10px;min-width:0;background:#f8fafc}.v53-transfer-card h4{margin:0 0 6px}.v53-transfer-card label{margin-top:8px}.v53-transfer-status{font-size:13px;font-weight:650;color:#38546b;margin:8px 0;overflow-wrap:anywhere;line-height:1.45}.v53-transfer-status.done{color:#13734c}.v53-transfer-status.pending{color:#9a640b}@media(max-width:680px){.v53-transfer-grid{grid-template-columns:1fr}}
 .v54-tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}.v54-tools>div{border:1px solid #d5dfeb;border-radius:12px;padding:8px;display:grid;gap:6px;align-content:start}.v54-tools button{width:100%;margin:0}.v54-tools label{font-size:.84rem;margin:0}.v54-tools small{color:#627085}.v54-tools input{margin:0}.v54-tools button[aria-pressed=true]{outline:3px solid #182a44;outline-offset:2px}.v54-transfer-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.v54-manual{padding:10px;border:1px solid #d5dfeb;border-radius:10px;margin:10px 0}.v54-manual summary{font-weight:700;cursor:pointer}.v54-saved-item{display:flex;align-items:center;gap:6px;margin:8px 0}.v54-saved-item>button:first-child{flex:1;min-width:0;text-align:left;overflow-wrap:anywhere}.v54-trash-btn{background:#a83339!important;color:white!important}.v54-trash-btn:disabled{opacity:.55}.v54-trash-row{display:flex;gap:8px;align-items:center;justify-content:space-between;margin:9px 0}.v54-trash-row small{display:block;color:#637087}.v54-shape-widths label{display:grid;grid-template-columns:1fr 100px;align-items:center;gap:8px;margin:5px 0}.v54-shape-widths input{margin:0}@media(max-width:600px){.v54-tools{gap:4px}.v54-tools>div{padding:5px}.v54-tools button{font-size:.87rem;padding:10px 4px}.v54-transfer-grid{grid-template-columns:1fr}}
+/* V56 – fælles navigation og kontaktkartotek */
+:root{--v56-ink:#102941;--v56-brand:#1764a5;--v56-sidebar:228px}
+#v56MoreNav{display:none}
+.v56-contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:12px;margin:12px 0}
+.v56-contact-card{padding:16px;border:1px solid #d5e0eb;border-radius:16px;background:white;box-shadow:0 3px 12px #1637550b;min-width:0}
+.v56-contact-card h3{margin:0;overflow-wrap:anywhere;font-size:1.04rem}
+.v56-contact-card .split{align-items:center;gap:8px;flex-wrap:wrap}
+.v56-contact-avatar{width:44px;height:44px;display:grid;place-items:center;flex:none;border-radius:14px;background:#e4edf7;color:#19568c;font-weight:800}
+.v56-contact-title{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.v56-contact-phone{display:flex;align-items:center;justify-content:center;min-height:44px;background:#e8f1fa;color:#12518b;border:1px solid #d0e0ef;border-radius:10px;font-weight:750;text-decoration:none;padding:9px 10px;margin:8px 0}
+.v56-contact-phone:hover{background:#dcebf9}
+.v56-contact-card button{min-height:40px;margin:3px 0}
+.v56-contact-card form{margin-top:8px}
+.v56-contact-card .v56-contact-status{font-size:.84rem;color:#526b80;margin:8px 0}
+.v56-contact-tools{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap}
+.v56-contact-tools label{flex:1;min-width:180px;margin:0}
+.v56-contact-tools input{margin-bottom:0}
+.v56-contact-tools button{margin:0}
+.v56-assign-status{margin:5px 0 12px;font-size:.88rem;color:#526b80}
+.v56-phone-label{font-size:.85rem;color:#365b79;overflow-wrap:anywhere}
+.v56-admin #driverAccountPanel{border-radius:16px;border:1px solid #dce5ee;background:white}
+.v56-admin .page{border-radius:17px;border-color:#dbe4ed;box-shadow:0 4px 18px #13355509}
+.v56-admin .page h2{letter-spacing:-.025em}
+.v56-admin .page h3{letter-spacing:-.015em}
+.v56-admin .assign-top,.v56-admin .route-columns>div{border-radius:13px}
+.v56-admin #assignments .route-columns{gap:15px}
+.v56-admin #assignments .assign-top label{font-weight:750}
+.v56-admin #assignments #assignHeading{margin-bottom:18px}
+.v56-admin #billingPage table th{background:#eff4f9;color:#28445d}
+.v56-admin #billingPage table td{vertical-align:middle}
+@media(min-width:1000px){
+ body.v56-admin>header{margin-left:var(--v56-sidebar);padding:22px 30px}
+ body.v56-admin>main{width:calc(100% - var(--v56-sidebar));max-width:1800px;margin:0 0 0 var(--v56-sidebar);padding:22px 28px}
+ body.v56-admin #nav:not([hidden]){position:fixed;top:0;left:0;bottom:0;width:var(--v56-sidebar);z-index:900;background:linear-gradient(180deg,#0e2943,#132e49);display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:4px;padding:22px 13px;overflow:auto;box-shadow:4px 0 18px #0e294318}
+ body.v56-admin #nav:before{content:'❄ Dansk-Snerydning';display:block;color:white;font-size:17px;font-weight:800;padding:12px 8px 26px;white-space:nowrap;letter-spacing:-.03em}
+ body.v56-admin #nav button[data-page]{width:100%;margin:0;min-height:44px;border:0;text-align:left;background:transparent;color:#e3edf8;box-shadow:none;padding:12px 14px;border-radius:10px;font-weight:600;white-space:normal}
+ body.v56-admin #nav button[data-page]:hover{background:#ffffff18}
+ body.v56-admin #nav button[data-page][aria-current=page]{background:#2469a5;color:white;box-shadow:inset 3px 0 #9ed5ff}
+}
+@media(max-width:999px){
+ body.v56-admin #nav:not([hidden]){position:fixed;bottom:0;left:0;right:0;z-index:900;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;padding:6px 6px calc(7px + env(safe-area-inset-bottom,0px));border-top:1px solid #cbd9e8;background:#fff;box-shadow:0 -4px 18px #16375517}
+ body.v56-admin #nav button{display:none;min-width:0;font-size:clamp(10px,2.1vw,14px);line-height:1.15;min-height:47px;margin:0;padding:7px 3px;border-radius:9px;color:#18354f;background:#edf3f9;border:0}
+ body.v56-admin #nav button:is([data-page=overview],[data-page=assignments],[data-page=worker],[data-page=livePage],#v56MoreNav){display:block}
+ body.v56-admin #nav.v56-expanded{grid-template-columns:repeat(3,minmax(0,1fr));max-height:70vh;overflow:auto}
+ body.v56-admin #nav.v56-expanded button{display:block;font-size:13px}
+ body.v56-admin #nav button[aria-current=page]{background:#175c9a;color:#fff}
+ body.v56-admin main{padding-bottom:calc(86px + env(safe-area-inset-bottom,0px))}
+ body.v56-admin.driver-workspace-open.driver-has-tour main{padding-bottom:calc(160px + env(safe-area-inset-bottom,0px))}
+ body.v56-admin.driver-workspace-open.driver-has-tour #worker .driver-bottom-nav{bottom:calc(66px + env(safe-area-inset-bottom,0px));position:fixed;left:0;right:0;z-index:850}
+}
+#workerList .driver-contact-shortcut{min-height:44px;display:block;width:100%;margin:8px 0 0}
+.driver-account #workerNav:not([hidden]){grid-template-columns:repeat(3,minmax(0,1fr))}
+.driver-account #workerNav button{font-size:clamp(11px,3.2vw,14px)}
 </style><header><b>❄ Dansk-Snerydning ApS</b><div>Vintertjeneste · Driftsplatform</div></header><main>
 <section id="login" class="login"><div class="v47-login-photo" role="img" aria-label="Traktor i vintertjeneste om natten"></div><div class="v47-login-content"><div class="v47-login-kicker">Vintertjeneste · Driftsplatform</div><h1>Velkommen tilbage</h1><p class="v47-login-intro">Log ind for at se dine ruter og dagens opgaver.</p><form id="loginForm" method="post" onsubmit="return false"><fieldset id="loginFields" disabled style="border:0;padding:0;margin:0;min-width:0"><label>Brugernavn<input id="loginUsername" autocomplete="username" required></label><label>Adgangskode<input id="loginPassword" type="password" autocomplete="current-password" required></label><button type="submit">Log ind</button></fieldset></form><p id="loginMsg" class="error" role="alert">Indlæser login…</p></div></section>
 <section id="recovery" class="login" hidden><h1>Vælg ny adgangskode</h1><form id="recoveryForm" method="post" onsubmit="return false"><label>Ny adgangskode<input id="newPassword" type="password" autocomplete="new-password" minlength="12" required></label><label>Gentag adgangskode<input id="repeatPassword" type="password" autocomplete="new-password" minlength="12" required></label><button type="submit">Gem adgangskode</button><button type="button" class="secondary" id="cancelRecovery">Annuller</button></form><p id="recoveryMsg" class="error" role="alert"></p></section>
-<div id="app" hidden><section id="driverAccountPanel"><b id="who"></b><button id="logout">Log ud</button><button type="button" id="driverSettingsToggle" hidden aria-expanded="false">Beskeder</button><div class="push-settings"><button type="button" class="secondary" id="pushEnable">Aktivér telefonbeskeder</button><button type="button" class="secondary" id="pushDisable" hidden>Slå beskeder fra</button><p class="muted" id="pushStatus" role="status"></p></div><nav id="nav" hidden><button data-page="overview">Overblik</button><button data-page="adminHub">Administration</button><button data-page="driveHub">Kørsel</button><button data-page="assignments">Tildel ruter</button><button data-page="worker">Mine ruter</button><button data-page="livePage">Live-kort</button><button data-page="historyPage">Kørte ruter</button><button data-page="billingPage">Fakturering</button><button data-page="quotePage">Prisberegner</button><button data-page="statsPage">Statistik</button></nav><nav id="workerNav" hidden><button data-page="worker">Mine ruter</button><button data-page="livePage">Live-kort</button></nav><p id="msg" class="error" role="alert"></p></section>
+<div id="app" hidden><section id="driverAccountPanel"><b id="who"></b><button id="logout">Log ud</button><button type="button" id="driverSettingsToggle" hidden aria-expanded="false">Beskeder</button><div class="push-settings"><button type="button" class="secondary" id="pushEnable">Aktivér telefonbeskeder</button><button type="button" class="secondary" id="pushTest" hidden>Test telefonbesked</button><button type="button" class="secondary" id="pushDisable" hidden>Slå beskeder fra</button><p class="muted" id="pushStatus" role="status"></p></div><nav id="nav" hidden><button data-page="overview">Overblik</button><button data-page="adminHub">Administration</button><button data-page="driveHub">Kørsel</button><button data-page="assignments">Tildel ruter</button><button data-page="worker">Mine ruter</button><button data-page="livePage">Live-kort</button><button data-page="historyPage">Kørte ruter</button><button data-page="billingPage">Fakturering</button><button data-page="quotePage">Prisberegner</button><button data-page="statsPage">Statistik</button><button data-page="contactsPage">Kontakter</button><button type="button" id="v56MoreNav" aria-expanded="false">Mere</button></nav><nav id="workerNav" hidden><button data-page="worker">Mine ruter</button><button data-page="livePage">Live-kort</button><button data-page="contactsPage">Medarbejdere</button></nav><p id="msg" class="error" role="alert"></p></section>
 <section class="page" id="worker" hidden><div class="split driver-page-head"><h2>Mine ruter</h2><button id="refreshWorker" type="button" class="secondary">Opdater</button></div><p id="workerMsg" role="status"></p><div id="workerList"></div></section>
 <section class="page" id="assignments" hidden>
 <h2 id="assignHeading">Tildel ruter</h2>
 <div class="assign-edit-banner" id="assignEditBanner" hidden><strong id="assignEditText"></strong><button id="cancelAssignEdit" type="button" class="secondary">Luk uden at gemme</button></div>
 <form id="assignForm" method="post" onsubmit="return false">
-<div class="assign-top"><label>Medarbejder<select id="assignEmployee" required></select></label></div>
+<div class="assign-top"><label>Medarbejder<select id="assignEmployee" required></select></label><p class="v56-assign-status" id="v56AssignPushStatus" role="status"></p></div>
 <div class="route-columns">
 <div id="draftPanel" class="route-panel">
 <h3>Medarbejderens rute</h3>
@@ -675,13 +728,15 @@ button{font-weight:650;transition:box-shadow .15s,filter .15s;background-image:l
 <button type="button" data-page="employees" class="admin-folder"><span class="admin-folder-icon" aria-hidden="true">👷</span><strong>Medarbejdere</strong><span id="adminEmployeeCount" class="muted"></span><span class="admin-folder-action">Opret og administrér →</span></button>
 <button type="button" data-page="vehicles" class="admin-folder"><span class="admin-folder-icon" aria-hidden="true">🚜</span><strong>Køretøjer</strong><span id="adminVehicleCount" class="muted"></span><span class="admin-folder-action">Opret og administrér →</span></button>
 </div></section>
-<section class="page" id="employees" hidden><div class="split"><h2>Medarbejdere</h2><button type="button" class="secondary" data-page="adminHub">← Administration</button></div><form id="employeeForm" method="post" onsubmit="return false"><label>Navn<input name="navn" required></label><label>Brugernavn<input name="brugernavn" pattern="[a-zA-Z0-9._\-]{3,40}" required></label><label>Midlertidig adgangskode<input id="employeePassword" type="password" minlength="12" autocomplete="new-password" required></label><label>Rolle<select name="rolle"><option value="medarbejder">Medarbejder</option><option value="admin">Administrator</option></select></label><button>Opret konto</button></form><p id="employeeMsg" role="status" aria-live="polite"></p>
+<section class="page" id="contactsPage" hidden><div class="split"><h2>Medarbejdere</h2><button type="button" class="secondary" id="v56ContactRefresh">Opdatér</button></div><div class="v56-contact-tools"><label>Søg medarbejder<input id="v56ContactSearch" type="search" placeholder="Navn eller telefonnummer" autocomplete="off"></label></div><p id="v56ContactStatus" class="muted" role="status"></p><div id="v56ContactList" class="v56-contact-grid"></div></section>
+<section class="page" id="employees" hidden><div class="split"><h2>Medarbejdere</h2><button type="button" class="secondary" data-page="adminHub">← Administration</button></div><form id="employeeForm" method="post" onsubmit="return false"><label>Navn<input name="navn" required></label><label>Telefonnummer (valgfrit)<input name="telefon" type="tel" autocomplete="tel" maxlength="30" placeholder="+45 …"></label><label>Brugernavn<input name="brugernavn" pattern="[a-zA-Z0-9._\-]{3,40}" required></label><label>Midlertidig adgangskode<input id="employeePassword" type="password" minlength="12" autocomplete="new-password" required></label><label>Rolle<select name="rolle"><option value="medarbejder">Medarbejder</option><option value="admin">Administrator</option></select></label><button>Opret konto</button></form><p id="employeeMsg" role="status" aria-live="polite"></p>
 <h3>Aktive medarbejdere</h3><div id="employeeList"></div>
 <details id="employeeArchive"><summary id="employeeArchiveTitle">Tidligere medarbejdere</summary><p class="muted">Deaktiverede konti kan ikke få nye ruter. Deres historik er bevaret.</p><div id="employeeArchiveList"></div></details>
 <div id="employeeEditor" class="card" hidden>
 <div class="split"><h3 id="employeeEditTitle">Redigér medarbejder</h3><button type="button" class="secondary" id="employeeEditCancel">Luk</button></div>
 <form id="employeeEditForm" method="post" onsubmit="return false">
 <label>Navn<input name="navn" maxlength="120" required></label>
+<label>Telefonnummer (valgfrit)<input name="telefon" type="tel" autocomplete="tel" maxlength="30" placeholder="+45 …"></label>
 <label>Brugernavn<input name="brugernavn" pattern="[a-zA-Z0-9._\-]{3,40}" required autocomplete="off"></label>
 <label>Rolle<select name="rolle"><option value="medarbejder">Medarbejder</option><option value="admin">Administrator</option></select></label>
 <button type="submit">Gem ændringer</button></form>
@@ -886,7 +941,7 @@ button{font-weight:650;transition:box-shadow .15s,filter .15s;background-image:l
 <section class="page" id="places" hidden><div class="split"><h2>Steder</h2><button type="button" class="secondary" data-page="driveHub">← Kørsel</button></div><details class="group-manager"><summary>Administrér faktureringsgrupper</summary>
  <form id="placeGroupForm" method="post" onsubmit="return false"><label>Opret eller redigér<select id="placeGroupEdit"></select></label><label>Navn<input id="placeGroupName" maxlength="100" placeholder="F.eks. nyt firma" required></label><button type="submit" id="placeGroupSave">Gem gruppe</button></form>
  <p class="muted" id="placeGroupNote"></p></details><form id="placeForm" method="post" onsubmit="return false"><label>Navn<input name="navn" required></label><label>Adresse<input name="adresse"></label><label>Fast rute<select name="rute_id" id="routeSelect" required></select></label><label>Prioritet<select name="prioritet"><option>Lav</option><option>Høj</option><option>VIP</option><option>Spare</option><option>Kun sne</option></select></label><label>Noter<input name="noter"></label><label>Faktureringsgruppe<select name="ds_faktureringsgruppe_id" id="newPlaceGroup"></select></label><button>Opret sted</button></form><div class="place-search"><label>Søg efter pladser<input id="placeSearch" type="search" placeholder="Navn, adresse, rute eller prioritet" autocomplete="off"></label><label>Vis pladser fra<select id="placeGroupFilter"></select></label><p class="muted" id="placeSearchCount" role="status"></p></div>
- <div class="group-panel" id="placeGroupBulk"><h3>Tildel gruppe til eksisterende pladser</h3><div class="group-selected-tools"><button type="button" class="secondary" id="placeGroupSelectAll">Vælg viste pladser</button><button type="button" class="secondary" id="placeGroupClear">Fjern valg</button><strong id="placeGroupCount"></strong></div><div class="group-controls"><label>Faktureringsgruppe<select id="placeGroupBulkChoice"></select></label><button type="button" id="placeGroupBulkSave">Gem for valgte</button></div><p id="placeGroupStatus" role="status" aria-live="polite"></p></div><div id="placeList"></div></section></div><footer>Dansk-Snerydning ApS · Ruter, pladsgennemgang og GPS, driftsoverblik og fakturering · V55</footer></main><script>
+ <div class="group-panel" id="placeGroupBulk"><h3>Tildel gruppe til eksisterende pladser</h3><div class="group-selected-tools"><button type="button" class="secondary" id="placeGroupSelectAll">Vælg viste pladser</button><button type="button" class="secondary" id="placeGroupClear">Fjern valg</button><strong id="placeGroupCount"></strong></div><div class="group-controls"><label>Faktureringsgruppe<select id="placeGroupBulkChoice"></select></label><button type="button" id="placeGroupBulkSave">Gem for valgte</button></div><p id="placeGroupStatus" role="status" aria-live="polite"></p></div><div id="placeList"></div></section></div><footer>Dansk-Snerydning ApS · Ruter, pladsgennemgang og GPS, driftsoverblik og fakturering · V56</footer></main><script>
 "use strict";
 const SUPABASE_URL = "https://nqssabmjjseuheqxnwnx.supabase.co";
 const KEY = "sb_publishable_99N9ap4zf13_b55Y7tAHBQ_C0TIQwrm";
@@ -921,10 +976,12 @@ const vehicleName=id=>cache.vehicles.find(v=>v.id===id)?.navn||(id?'Køretøj (n
 const employeeName=id=>cache.employees.find(e=>e.id===id)?.navn||(profile?.id===id?profile.navn:'Medarbejder');
 function page(id){
   if(!profile||recovering)return;
-  if(!admin()&&!['worker','livePage'].includes(id))return;
-  currentPage=id;document.body.classList.toggle('driver-workspace-open',id==='worker');
+  if(!admin()&&!['worker','livePage','contactsPage'].includes(id))return;
+  currentPage=id;document.body.classList.toggle('driver-workspace-open',id==='worker');$('nav').classList.remove('v56-expanded');$('v56MoreNav').setAttribute('aria-expanded','false');$('v56MoreNav').textContent='Mere';
   document.querySelectorAll('.page').forEach(e=>e.hidden=e.id!==id);
   document.querySelectorAll('[data-page]').forEach(b=>b.setAttribute('aria-current',(b.dataset.page===id||(b.closest('nav')&&(b.dataset.page==='adminHub'&&['employees','vehicles'].includes(id)||b.dataset.page==='driveHub'&&['routes','places','mapPage'].includes(id))))?'page':'false'));
+  if(id==='contactsPage'){v56RenderContacts();void v56LoadContacts();}
+  if(id==='assignments')v56AssignPushPaint();
   if(id==='mapPage')renderOverviewMap(true);
   if(id==='worker'){driverPaintMap(false);checkOwnTourChanges();if(admin())driverReadRemote();ownTracksReadStatus();driverReadShared();}else {driverResetRemote();driverClearShared();}
   if(id==='overview'&&admin()){void v50Load();void v50StatusRefresh();}
@@ -958,6 +1015,7 @@ async function call(name,body,token){
   return data;
 }
 function resetPrivate(){
+  v56ResetContacts();
   v51Reset();
   v50Reset();
   resetStatsPrivate();resetOwnTracks();resetDriverPrivate();$('workerMsg').textContent='';$('driverSettingsToggle').setAttribute('aria-expanded','false');document.querySelector('.push-settings').classList.remove('driver-settings-open');
@@ -986,7 +1044,7 @@ async function enter(){
   const {data,error}=await db.from('medarbejderprofiler').select('id,navn,rolle,aktiv').eq('id',user.id).single();
   if(recovering)return;
   if(error||!data?.aktiv){await db.auth.signOut({scope:'local'});lockScreen('Profil mangler eller er deaktiveret.');return;}
-  profile=data;document.body.classList.toggle('driver-account',!admin());show('login',false);show('app',true);show('nav',admin());show('workerNav',!admin());show('driverSettingsToggle',!admin());
+  v56ResetContacts();profile=data;document.body.classList.toggle('v56-admin',admin());document.body.classList.toggle('driver-account',!admin());show('login',false);show('app',true);show('nav',admin());show('workerNav',!admin());show('driverSettingsToggle',!admin());
   $('who').textContent=data.navn+' · '+(admin()?'Administrator':'Medarbejder');
   page(admin()?'overview':'worker');checkPush();if(!admin())$('workerMsg').textContent='Henter dine ruter…';const loaded=await refresh();if(!admin()&&$('workerMsg').textContent==='Henter dine ruter…')$('workerMsg').textContent=loaded?'':'Kunne ikke hente ruter. Tryk Opdater.';
 }
@@ -995,11 +1053,11 @@ function closeEmployeeEditor(){editingEmployeeId='';$('employeeEditForm').reset(
 function openEmployeeEditor(e){
   if(!admin()||e.id===profile.id||employeeBusy)return;
   editingEmployeeId=e.id;
-  const f=$('employeeEditForm');f.elements.navn.value=e.navn||'';f.elements.brugernavn.value=e.brugernavn||'';f.elements.rolle.value=e.rolle;
+  const f=$('employeeEditForm');f.elements.navn.value=e.navn||'';f.elements.brugernavn.value=e.brugernavn||'';f.elements.rolle.value=e.rolle;f.elements.telefon.value=v56Phone(e.id);f.elements.telefon.disabled=!v56ContactReady;
   $('employeeEditTitle').textContent='Redigér '+e.navn;$('employeeResetPasswordForm').reset();show('employeeResetPasswordForm',e.aktiv===true);
   employeeMessage('');show('employeeEditor',true);$('employeeEditor').scrollIntoView({behavior:'smooth',block:'start'});
 }
-async function employeeAction(body,success){
+async function employeeAction(body,success,phone=undefined){
   mustAdmin();if(employeeBusy)return;
   employeeBusy=true;employeeMessage('');
   try{
@@ -1007,10 +1065,12 @@ async function employeeAction(body,success){
     const {data:{session}}=await db.auth.getSession();if(!session)throw Error('Log ind igen.');
     const result=await call('medarbejder-admin',body,session.access_token);
     if(profile?.id!==uid)return;
+    let phoneWarning='';if(phone!==undefined){try{await v56SavePhone(body.id,null,phone);}catch(e){phoneWarning='Konto ændret, men telefonnummeret blev ikke gemt. Prøv igen under Kontakter.';}}
+    if(profile?.id!==uid)return;
     const loaded=await refresh();
     if(profile?.id!==uid)return;
-    if(!loaded){employeeMessage((result.warning||success)+' Opdater listen for at se ændringen.',false);return;}
-    employeeMessage(result.warning||success,!result.warning);
+    if(!loaded){employeeMessage((phoneWarning||result.warning||success)+' Opdater listen for at se ændringen.',false);return;}
+    employeeMessage([result.warning,phoneWarning].filter(Boolean).join(' ')||success,!result.warning&&!phoneWarning);
     if(body.action==='edit'||body.action==='archive'||body.action==='restore'){closeEmployeeEditor();if(currentPage==='employees')$('employeeMsg').scrollIntoView({behavior:'smooth',block:'nearest'});}
   }catch(e){employeeMessage(fail(e));}finally{employeeBusy=false;}
 }
@@ -1024,8 +1084,9 @@ function renderEmployees(rows){
       const card=create('article',undefined,'card'),head=create('div',undefined,'split');
       head.append(create('h3',e.navn),create('span',e.aktiv?'Aktiv':'Deaktiveret','status '+(e.aktiv?'startet':'afsluttet')));
       card.append(head,create('p',e.brugernavn+' · '+(e.rolle==='admin'?'Administrator':'Medarbejder')));
+      if(v56Phone(e.id))card.append(create('p',v56PhoneLabel(e.id),'v56-phone-label'));
       if(e.aktiv)card.append(ownTracksEmployeePanel(e));
-      if(e.id===profile.id){card.append(create('p','Din administratorprofil er beskyttet.','muted'));box.append(card);continue;}
+      if(e.id===profile.id){const contact=create('button','Redigér eget telefonnummer','secondary');contact.type='button';contact.onclick=()=>{v56ContactEditId=e.id;page('contactsPage');};card.append(contact,create('p','Din administratorprofil er beskyttet.','muted'));box.append(card);continue;}
       const actions=create('div');const edit=create('button','Redigér','secondary');edit.type='button';edit.onclick=()=>openEmployeeEditor(e);actions.append(edit);
       if(e.aktiv){
         const del=create('button','Slet medarbejder','employee-danger');del.type='button';
@@ -1782,7 +1843,7 @@ function renderWorker(){
     const teamBox=isTeamTour(t)?teamProgressBlock(t):null;
     if(teamBox){bar.hidden=true;countWrap.children[0].textContent='Din egen opgave';}
     hero.append(heroTop,h,sub,metrics,bar);if(teamBox)hero.append(teamBox);
-    hero.append(create('p',totalArea(ps)+' · '+savedRoadText(t,ps),'driver-hero-area'));box.append(hero);
+    hero.append(create('p',totalArea(ps)+' · '+savedRoadText(t,ps),'driver-hero-area'));box.append(hero);if(typeof v56OpenContacts==='function')box.append(driverButton('Medarbejdere og telefonnumre',v56OpenContacts,'secondary driver-contact-shortcut'));
     let remoteStatus=null;
     if(ownTour){if(!started)box.append(driverSetupForm(t,route,old?.t.id===t.id?prev:{}));else box.append(driverGPSPanel(t));}
     else box.append(create('p','Du ser '+employeeName(t.medarbejder_id)+'s rute. Medarbejderen starter, registrerer og afslutter selv sin tur.','driver-admin-view'));
@@ -1926,7 +1987,7 @@ async function refresh(){
     if(isAdmin)applyBillingGroupData(results[8]);
     cache={employees,vehicles,routes,places,assignments:assignments.filter(t=>!t.ds_slettet_tid),archivedTours:isAdmin?assignments.filter(t=>!!t.ds_slettet_tid):[],busy:busy.map(x=>x.koeretoej_id),snapshots,work};
     try{const teamRows=await readTeamStatus();if(id!==loadId||profile?.id!==uid)return false;cache.teamStatus=teamRows;cache.teamError='';}catch(e){if(id!==loadId||profile?.id!==uid)return false;cache.teamStatus=[];cache.teamError=fail(e);}
-    if(isAdmin){renderAdmin();v50Load();}else {await v50Load();if(id!==loadId||profile?.id!==uid)return false;}renderWorker();updateGPSControls();if(gpsTour&&!assignments.some(t=>t.id===gpsTour&&t.status==='startet'))clearLocalGps();message('');return true;
+    if(isAdmin){renderAdmin();v50Load();}else {await v50Load();if(id!==loadId||profile?.id!==uid)return false;}renderWorker();updateGPSControls();if(gpsTour&&!assignments.some(t=>t.id===gpsTour&&t.status==='startet'))clearLocalGps();message('');void v56LoadContacts();return true;
   }catch(e){if(id===loadId){message('Kunne ikke hente oplysninger: '+fail(e));}return false;}
 }
 function formWork(id,action,report){
@@ -1962,7 +2023,8 @@ formWork('vehicleEditForm',async f=>{
 $('employeeEditCancel').onclick=()=>{if(!employeeBusy)closeEmployeeEditor();};
 formWork('employeeEditForm',async f=>{
   if(!editingEmployeeId||employeeBusy)return;
-  await employeeAction({action:'edit',id:editingEmployeeId,...formData(f)},'Medarbejderen er opdateret.');
+  const body=formData(f),phone=f.elements.telefon.disabled?undefined:v56NormalizePhone(f.elements.telefon.value);delete body.telefon;
+  await employeeAction({action:'edit',id:editingEmployeeId,...body},'Medarbejderen er opdateret.',phone);
 },employeeMessage);
 formWork('employeeResetPasswordForm',async f=>{
   if(!editingEmployeeId||employeeBusy)return;
@@ -1971,10 +2033,12 @@ formWork('employeeResetPasswordForm',async f=>{
   try{await employeeAction({action:'password',id:editingEmployeeId,adgangskode:v},'Adgangskoden er ændret.');}finally{f.reset();}
 },employeeMessage);
 formWork('employeeForm',async f=>{
-  mustAdmin();const body={...formData(f),adgangskode:$('employeePassword').value};const {data:{session}}=await db.auth.getSession();
+  mustAdmin();const uid=profile.id,body={...formData(f),adgangskode:$('employeePassword').value},phone=v56NormalizePhone(body.telefon);delete body.telefon;const {data:{session}}=await db.auth.getSession();
   if(!session)throw Error('Log ind igen.');
   try{await call('opret-medarbejder-',body,session.access_token);}finally{$('employeePassword').value='';}
-  f.reset();if(await refresh())employeeMessage('Medarbejderen er oprettet.',true);
+  if(profile?.id!==uid)return;
+  let warning='';if(phone)try{await v56SavePhone(null,body.brugernavn,phone);}catch{warning='Konto oprettet, men telefonnummeret blev ikke gemt. Ret det under Kontakter.';}
+  if(profile?.id!==uid)return;f.reset();const loaded=await refresh();employeeMessage(warning||(loaded?'Medarbejderen er oprettet.':'Medarbejderen er oprettet. Opdatér listen.'),!warning&&loaded);
 },employeeMessage);
 for(const [id,table] of [['routeForm','ruter'],['placeForm','steder']]){
   formWork(id,async f=>{mustAdmin();const data=formData(f);
@@ -4657,6 +4721,7 @@ function overviewTeamProgress(group){
 }
 function overviewWaitingCard(t){
   const item=create('div',undefined,'overview-waiting');item.append(create('strong',employeeName(t.medarbejder_id)),create('span','Afventer start · køretøj vælges ved start'),create('span',t.planlagt_start?'Planlagt: '+formatTime(t.planlagt_start):'Ingen fast starttid','muted'));
+  if(typeof v56PhoneLabel==='function'&&v56PhoneLabel(t.medarbejder_id))item.append(create('span',v56PhoneLabel(t.medarbejder_id),'v56-phone-label'));
   if(t.ds_v40_opgave)item.append(overviewTaskBadge({},t));
   const suggested=v50.links.find(x=>x.tildeling_id===t.id)?.foreslaaet_koeretoej;if(suggested)item.append(create('span','Foreslået: '+vehicleName(suggested),'muted'));
   return item;
@@ -4679,6 +4744,7 @@ function fleetDriverCard(r,sig,compact=false,grouped=false){
   }else b.append(create('div','Fremdrift afventer live-data','live-progress-label'));
   const signal=create('span',undefined,'live-signal '+(sig.quality||(sig.good?'good':sig.valid?'warn':'off')));
   signal.append(create('i'),create('span',sig.label+(sig.valid&&sig.accuracy!==null?' · ±'+sig.accuracy+' m':'')));
+  if(typeof v56PhoneLabel==='function'&&v56PhoneLabel(r.medarbejder_id))b.append(create('span',v56PhoneLabel(r.medarbejder_id),'v56-phone-label'));
   b.append(signal);if(admin())b.append(v50FleetInfo(r,sig));b.onclick=()=>setFleetFilter('tour',r.tildeling_id);return b;
 }
 function renderOverviewRoutes(rows,signals){
@@ -4992,7 +5058,7 @@ function pushReg(){
   if(!pushRegPromise)pushRegPromise=navigator.serviceWorker.register('./service-worker.js').then(()=>navigator.serviceWorker.ready).catch(e=>{pushRegPromise=null;throw e;});
   return pushRegPromise;
 }
-function pushStatus(t,enabled=false){$('pushStatus').textContent=t;show('pushDisable',enabled);$('pushEnable').textContent=enabled?'Opdatér telefonbeskeder':'Aktivér telefonbeskeder';}
+function pushStatus(t,enabled=false){$('pushStatus').textContent=t;show('pushDisable',enabled);show('pushTest',enabled);$('pushEnable').textContent=enabled?'Opdatér telefonbeskeder':'Aktivér telefonbeskeder';}
 async function pushCall(action,extra={}){
   const {data:{session},error}=await db.auth.getSession();
   if(error||!session?.access_token)throw Error('Log ind igen.');
@@ -5035,7 +5101,7 @@ $('pushEnable').onclick=async()=>{
     if(profile?.id!==uid){await sub.unsubscribe();return;}
     pushStep='registrering på notifikationsserveren';
     await pushCall('subscribe',{subscription:sub.toJSON()});
-    if(profile?.id===uid)pushStatus('Telefonbeskeder er aktiveret på denne enhed.',true);
+    if(profile?.id===uid){pushStatus('Telefonbeskeder er aktiveret på denne enhed. Prøv Test telefonbesked.',true);void v56LoadContacts();}
   }catch(e){if(profile?.id===uid)pushStatus('Beskeder ikke aktiveret ('+pushStep+'): '+fail(e));}
   finally{$('pushEnable').disabled=false;$('pushDisable').disabled=false;}
 };
@@ -5059,6 +5125,107 @@ $('driverSettingsToggle').onclick=()=>{const p=document.querySelector('.push-set
 $('refreshWorker').onclick=()=>{if(driverBusy()){$('workerMsg').textContent='Gem eller fortryd din registrering først.';return;}refresh();};
 $('refreshAssignments').onclick=()=>refresh();
 $('refresh').onclick=async()=>{if(await refresh())refreshFleet(true);};
+/* V56: kontaktkartotek og telefonbeskeder. Ingen ændring af eksisterende rutelogik. */
+let v56Contacts=[],v56ContactEpoch=0,v56ContactsError='',v56ContactReady=false,v56PushInfo=[],v56ContactEditId='',v56ContactSaving=false;
+function v56NormalizePhone(value){
+  const n=String(value??'').replace(/[\s()-]/g,'');
+  if(n&&!/^\+?[0-9]{7,15}$/.test(n))throw Error('Skriv et gyldigt telefonnummer med 7–15 cifre, eventuelt +45.');
+  return n;
+}
+function v56Phone(id){return v56Contacts.find(x=>x.id===id)?.telefon||'';}
+function v56PhoneLabel(id){const p=v56Phone(id);return p?'☎ '+p:'';}
+function v56ResetContacts(){
+  v56ContactEpoch++;v56Contacts=[];v56PushInfo=[];v56ContactsError='';v56ContactReady=false;v56ContactEditId='';v56ContactSaving=false;
+  $('v56ContactList').replaceChildren();$('v56ContactSearch').value='';$('v56ContactStatus').textContent='';$('v56AssignPushStatus').textContent='';
+  document.body.classList.remove('v56-admin');$('nav').classList.remove('v56-expanded');$('v56MoreNav').setAttribute('aria-expanded','false');
+}
+function v56PushLabel(id){
+  const p=v56PushInfo.find(x=>x.id===id);
+  if(!p)return 'Beskedstatus ikke hentet';
+  if(!Number(p.devices))return 'Ingen registreret telefon til beskeder';
+  const labels={pending:'Afventer afsendelse',processing:'Sender',sent:'Seneste besked accepteret',failed:'Seneste afsendelse fejlede',no_subscription:'Ingen gyldig telefon ved seneste forsøg',cancelled:'Seneste besked annulleret'};
+  return Number(p.devices)+' registreret enhed'+(Number(p.devices)===1?'':'er')+(labels[p.latest_status]?' · '+labels[p.latest_status]:'');
+}
+function v56AssignPushPaint(){
+  const id=$('assignEmployee').value;
+  $('v56AssignPushStatus').textContent=id&&admin()?'Telefonbeskeder: '+v56PushLabel(id):'';
+}
+async function v56SavePhone(id,username,phone){
+  mustAdmin();
+  const {error}=await db.rpc('ds_v56_save_phone',{p_employee:id||null,p_brugernavn:username||null,p_telefon:v56NormalizePhone(phone)});
+  if(error)throw Error('Telefonnummeret kunne ikke gemmes. Kontrollér V56 SQL og medarbejderens id.');
+}
+async function v56LoadContacts(){
+  if(!profile)return;
+  const uid=profile.id,role=profile.rolle,epoch=++v56ContactEpoch;
+  try{
+    const c=await db.rpc('ds_v56_contacts');
+    if(epoch!==v56ContactEpoch||profile?.id!==uid||profile?.rolle!==role)return;
+    if(c.error||!Array.isArray(c.data))throw Error('Kontaktkartoteket kunne ikke hentes. Kontrollér V56 SQL.');
+    v56Contacts=c.data.filter(x=>x&&typeof x.id==='string'&&typeof x.navn==='string').map(x=>({...x,telefon:typeof x.telefon==='string'&&/^\+?[0-9]{7,15}$/.test(x.telefon)?x.telefon:''}));
+    v56ContactReady=true;v56ContactsError='';
+    if(admin()){
+      try{const p=await db.rpc('ds_v56_push_status');if(epoch!==v56ContactEpoch||profile?.id!==uid||profile?.rolle!==role)return;v56PushInfo=!p.error&&Array.isArray(p.data)?p.data:[];}catch{v56PushInfo=[];}
+    }else v56PushInfo=[];
+  }catch(e){if(epoch!==v56ContactEpoch||profile?.id!==uid||profile?.rolle!==role)return;v56ContactReady=false;v56Contacts=[];v56PushInfo=[];v56ContactsError=fail(e);}
+  if(epoch!==v56ContactEpoch||profile?.id!==uid||profile?.rolle!==role)return;
+  v56AssignPushPaint();v56RenderContacts();
+  if(admin()&&currentPage==='employees')renderEmployees(cache.employees);
+  if(admin()&&['overview','livePage'].includes(currentPage))renderFleetAdmin(false);
+  if(!admin()&&currentPage==='livePage')renderWorkerFleet(false);
+}
+function v56RenderContacts(){
+  const box=$('v56ContactList'),status=$('v56ContactStatus');box.replaceChildren();
+  if(!profile)return;
+  if(v56ContactsError){status.textContent=v56ContactsError;return;}
+  if(!v56ContactReady){status.textContent='Henter medarbejdere…';return;}
+  const search=$('v56ContactSearch').value.toLocaleLowerCase('da').trim();
+  const visible=v56Contacts.filter(x=>x.aktiv===true&&(x.navn.toLocaleLowerCase('da').includes(search)||x.telefon.includes(search.replace(/\s/g,''))));
+  status.textContent=visible.length+' aktive medarbejdere'+(search?' fundet':'');
+  if(!visible.length){box.append(create('p','Ingen medarbejdere fundet.','muted'));return;}
+  for(const x of visible){
+    const card=create('article',undefined,'v56-contact-card'),head=create('div',undefined,'v56-contact-title'),av=create('span',x.navn.trim().split(/\s+/).slice(0,2).map(s=>s[0]||'').join('').toUpperCase(),'v56-contact-avatar');
+    head.append(av,create('h3',x.navn+(x.id===profile.id?' (dig)':'')));card.append(head);
+    if(x.telefon){const a=create('a','Ring '+x.telefon,'v56-contact-phone');a.href='tel:'+x.telefon;card.append(a);}else card.append(create('p','Intet telefonnummer registreret','muted'));
+    if(admin()){
+      card.append(create('p','Telefonbeskeder: '+v56PushLabel(x.id),'v56-contact-status'));
+      if(v56ContactEditId===x.id){
+        const f=create('form'),label=create('label','Telefonnummer'),input=create('input');input.type='tel';input.autocomplete='tel';input.maxLength=30;input.value=x.telefon;label.append(input);
+        const save=create('button','Gem nummer'),cancel=create('button','Annuller','secondary');save.type='submit';cancel.type='button';cancel.onclick=()=>{v56ContactEditId='';v56RenderContacts();};
+        f.append(label,save,cancel);save.disabled=v56ContactSaving;cancel.disabled=v56ContactSaving;
+        f.onsubmit=async e=>{e.preventDefault();if(v56ContactSaving)return;const uid=profile.id;v56ContactSaving=true;save.disabled=true;cancel.disabled=true;
+          try{await v56SavePhone(x.id,null,input.value);if(profile?.id===uid){v56ContactEditId='';await v56LoadContacts();}}
+          catch(err){if(profile?.id===uid)status.textContent=fail(err);}
+          finally{v56ContactSaving=false;save.disabled=false;cancel.disabled=false;}
+        };card.append(f);
+      }else{
+        const b=create('button','Redigér telefon','secondary');b.type='button';b.onclick=()=>{v56ContactEditId=x.id;v56RenderContacts();};card.append(b);
+      }
+    }
+    box.append(card);
+  }
+}
+function v56OpenContacts(){
+  if(currentPage==='worker'&&driverBusy()){$('workerMsg').textContent='Gem eller fortryd din registrering først.';return;}
+  page('contactsPage');window.scrollTo({top:0,behavior:'smooth'});
+}
+$('v56ContactSearch').addEventListener('input',()=>{if(!v56ContactSaving)v56RenderContacts();});
+$('v56ContactRefresh').onclick=()=>v56LoadContacts();
+$('assignEmployee').addEventListener('change',v56AssignPushPaint);
+$('v56MoreNav').onclick=()=>{const open=$('nav').classList.toggle('v56-expanded');$('v56MoreNav').setAttribute('aria-expanded',String(open));$('v56MoreNav').textContent=open?'Luk':'Mere';};
+$('pushTest').onclick=async()=>{
+  if(!profile||!pushSupported())return;
+  const uid=profile.id;$('pushTest').disabled=true;
+  try{
+    const r=await pushReg(),s=await r.pushManager.getSubscription();
+    if(!s)throw Error('Aktivér telefonbeskeder først.');
+    const result=await pushCall('test',{endpoint:s.endpoint});
+    if(!result.accepted)throw Error('Testbeskeden blev ikke accepteret.');
+    if(profile?.id===uid)pushStatus('Test sendt til telefontjenesten. Kontrollér, om beskeden vises på telefonen.',true);
+  }catch(e){if(profile?.id===uid)pushStatus('Test fejlede: '+fail(e),true);}
+  finally{$('pushTest').disabled=false;}
+};
+
 document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>{if(currentPage==='worker'&&driverBusy()){$('workerMsg').textContent='Gem eller fortryd din registrering først.';return;}page(b.dataset.page);if(['assignments','worker','historyPage','statsPage'].includes(b.dataset.page))refresh();});
 async function openRecovery(){
   recovering=true;resetPrivate();show('login',false);show('recovery',true);$('recoveryMsg').textContent='';
