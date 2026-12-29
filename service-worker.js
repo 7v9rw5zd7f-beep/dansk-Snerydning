@@ -1,22 +1,22 @@
 /* Dansk-Snerydning V59 — almindelig Web Push med valgfri lokal rutestemme. Ingen privat data/sessioner caches. */
-/* V64: cache only the static emergency document, never online app/API/auth responses. */
-const DS_EMERGENCY_CACHE='ds-v64-emergency-shell-1';
+/* V65: cache only the static emergency document, never online app/API/auth responses. */
+const DS_EMERGENCY_CACHE='ds-v65-emergency-shell-1';
 const dsOfflineURL=()=>new URL('offline.html',self.registration.scope).href;
 self.addEventListener('install',event=>event.waitUntil((async()=>{
   const res=await fetch(dsOfflineURL(),{cache:'reload',credentials:'same-origin',redirect:'error'});
   if(!res.ok||!(res.headers.get('content-type')||'').includes('text/html'))throw Error('Nødvisning mangler.');
   const page=await res.text();
-  if(!page.includes('DS-V64-EMERGENCY-1')||page.length>250000)throw Error('Forkert nødvisning.');
+  if(!page.includes('DS-V65-EMERGENCY-1')||page.length>250000)throw Error('Forkert nødvisning.');
   const cache=await caches.open(DS_EMERGENCY_CACHE);
-  await cache.put(dsOfflineURL(),new Response(page,{status:200,headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store','X-DS-NOEDDRIFT':'64','X-Content-Type-Options':'nosniff'}}));
+  await cache.put(dsOfflineURL(),new Response(page,{status:200,headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store','X-DS-NOEDDRIFT':'65','X-Content-Type-Options':'nosniff'}}));
   await self.skipWaiting();
 })()));
 self.addEventListener('activate',event=>event.waitUntil((async()=>{
-  for(const name of await caches.keys())if(name.startsWith('ds-v64-emergency-shell-')&&name!==DS_EMERGENCY_CACHE)await caches.delete(name);
+  for(const name of await caches.keys())if((name.startsWith('ds-v64-emergency-shell-')||name.startsWith('ds-v65-emergency-shell-'))&&name!==DS_EMERGENCY_CACHE)await caches.delete(name);
   await self.clients.claim();
 })()));
 self.addEventListener('message',event=>{
-  if(event.data?.type==='ds-v64-offline-version'&&event.ports?.[0])event.ports[0].postMessage({version:64});
+  if(event.data?.type==='ds-v65-offline-version'&&event.ports?.[0])event.ports[0].postMessage({version:65});
 });
 async function dsEmergencyResponse(){
   const cache=await caches.open(DS_EMERGENCY_CACHE),res=await cache.match(dsOfflineURL());
@@ -48,13 +48,7 @@ async function tryRouteSound(tag){
     const channel=new MessageChannel(),deadline=Date.now()+650;
     return await new Promise(resolve=>{
       let settled=false;let timer;
-      const finish=ok=>{
-        if(settled)return;
-        settled=true;
-        clearTimeout(timer);
-        channel.port1.close();
-        resolve(ok);
-      };
+      const finish=ok=>{if(settled)return;settled=true;clearTimeout(timer);channel.port1.close();resolve(ok);};
       timer=setTimeout(()=>finish(false),750);
       channel.port1.onmessage=e=>finish(initiallyVisible&&e.data?.played===true&&e.data?.visible===true);
       try{client.postMessage({type:'ds-v59-route-sound',tag,deadline},[channel.port2]);}catch{finish(false);}
