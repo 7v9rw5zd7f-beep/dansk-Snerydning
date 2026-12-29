@@ -575,6 +575,7 @@ button{font-weight:650;transition:box-shadow .15s,filter .15s;background-image:l
 
 
 .v53-transfer-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}.v53-transfer-card{padding:12px;border:1px solid #dce5ed;border-top:4px solid #2563b8;border-radius:10px;min-width:0;background:#f8fafc}.v53-transfer-card h4{margin:0 0 6px}.v53-transfer-card label{margin-top:8px}.v53-transfer-status{font-size:13px;font-weight:650;color:#38546b;margin:8px 0;overflow-wrap:anywhere;line-height:1.45}.v53-transfer-status.done{color:#13734c}.v53-transfer-status.pending{color:#9a640b}@media(max-width:680px){.v53-transfer-grid{grid-template-columns:1fr}}
+.v54-tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}.v54-tools>div{border:1px solid #d5dfeb;border-radius:12px;padding:8px;display:grid;gap:6px;align-content:start}.v54-tools button{width:100%;margin:0}.v54-tools label{font-size:.84rem;margin:0}.v54-tools small{color:#627085}.v54-tools input{margin:0}.v54-tools button[aria-pressed=true]{outline:3px solid #182a44;outline-offset:2px}.v54-transfer-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.v54-manual{padding:10px;border:1px solid #d5dfeb;border-radius:10px;margin:10px 0}.v54-manual summary{font-weight:700;cursor:pointer}.v54-saved-item{display:flex;align-items:center;gap:6px;margin:8px 0}.v54-saved-item>button:first-child{flex:1;min-width:0;text-align:left;overflow-wrap:anywhere}.v54-trash-btn{background:#a83339!important;color:white!important}.v54-trash-btn:disabled{opacity:.55}.v54-trash-row{display:flex;gap:8px;align-items:center;justify-content:space-between;margin:9px 0}.v54-trash-row small{display:block;color:#637087}.v54-shape-widths label{display:grid;grid-template-columns:1fr 100px;align-items:center;gap:8px;margin:5px 0}.v54-shape-widths input{margin:0}@media(max-width:600px){.v54-tools{gap:4px}.v54-tools>div{padding:5px}.v54-tools button{font-size:.87rem;padding:10px 4px}.v54-transfer-grid{grid-template-columns:1fr}}
 </style><header><b>❄ Dansk-Snerydning ApS</b><div>Vintertjeneste · Driftsplatform</div></header><main>
 <section id="login" class="login"><div class="v47-login-photo" role="img" aria-label="Traktor i vintertjeneste om natten"></div><div class="v47-login-content"><div class="v47-login-kicker">Vintertjeneste · Driftsplatform</div><h1>Velkommen tilbage</h1><p class="v47-login-intro">Log ind for at se dine ruter og dagens opgaver.</p><form id="loginForm" method="post" onsubmit="return false"><fieldset id="loginFields" disabled style="border:0;padding:0;margin:0;min-width:0"><label>Brugernavn<input id="loginUsername" autocomplete="username" required></label><label>Adgangskode<input id="loginPassword" type="password" autocomplete="current-password" required></label><button type="submit">Log ind</button></fieldset></form><p id="loginMsg" class="error" role="alert">Indlæser login…</p></div></section>
 <section id="recovery" class="login" hidden><h1>Vælg ny adgangskode</h1><form id="recoveryForm" method="post" onsubmit="return false"><label>Ny adgangskode<input id="newPassword" type="password" autocomplete="new-password" minlength="12" required></label><label>Gentag adgangskode<input id="repeatPassword" type="password" autocomplete="new-password" minlength="12" required></label><button type="submit">Gem adgangskode</button><button type="button" class="secondary" id="cancelRecovery">Annuller</button></form><p id="recoveryMsg" class="error" role="alert"></p></section>
@@ -779,7 +780,7 @@ button{font-weight:650;transition:box-shadow .15s,filter .15s;background-image:l
             </div>
           </div>
           <p id="shapeCount" class="muted"></p>
-          <div class="area-info"><strong id="reviewArea">Areal mangler</strong><label for="reviewWidth">Arbejdsbredde for tegnede veje (meter)</label><input type="number" id="reviewWidth" min="0.1" max="100" step="0.1" placeholder="F.eks. 3,5"><p class="muted">Områder måles automatisk. Ved tegnede veje angives den samlede bredde, der skal ryddes. Areal opdateres, når du gemmer.</p></div>
+          <div class="area-info"><strong id="reviewArea">Areal mangler</strong><label for="reviewWidth">Standardbredde for linjer uden individuel bredde (meter)</label><input type="number" id="reviewWidth" min="0.1" max="100" step="0.1" placeholder="F.eks. 3,5"><div id="v54ReviewWidths" class="v54-shape-widths"></div><p class="muted">Områder måles automatisk. Individuelle bredder fra tilbud beholdes. Areal opdateres, når du gemmer.</p></div>
           <label class="checkline"><input id="mapApprove" type="checkbox"> Kortplacering kontrolleret</label>
           <p id="mapMessage" role="status"></p>
         </div>
@@ -803,7 +804,7 @@ button{font-weight:650;transition:box-shadow .15s,filter .15s;background-image:l
 <section class="page" id="historyPage" hidden><div class="split"><h2>Kørte ruter</h2><button type="button" class="secondary" id="refreshHistory">Opdater</button></div><div class="history-filter"><label>Filtrér efter dato (afsluttet)<input type="date" id="historyDate"></label><label>Medarbejder<select id="historyEmployee"></select></label></div><div class="history-export"><div class="split"><h3>PDF og fakturabilag</h3><strong id="historySelectedCount">0 valgt</strong></div><div class="history-buttons"><button id="historySelectAll" type="button" class="secondary">Vælg alle viste</button><button id="historyClear" type="button" class="secondary">Fjern alle valg</button></div><div class="history-buttons"><button id="historyOpenPdf" type="button" disabled>Åbn individuelle turrapporter (PDF)</button><button id="historyOpenBilag" type="button" disabled>Åbn samlet fakturabilag</button><button id="historyGetBilag" type="button" disabled>Hent samlet bilag</button><button id="historyGetZip" type="button" class="secondary" disabled>Hent bilag pr. dato (ZIP)</button></div><p class="muted">Turrapporter viser hver medarbejders egne registreringer. Fakturabilag samler valgte ture pr. plads og behandlingsdato: én skrabning pr. dag, saltninger tælles særskilt. Ingen klokkeslæt eller adgangskoder.</p><p id="historyExportStatus" class="muted" role="status"></p></div><p class="muted">Du kan også rette registreringerne på den enkelte tur.</p><p id="historyDeleteStatus" class="tour-action-status" role="status"></p><div id="historyList"></div>
 <details id="historyTrash" class="tour-trash"><summary id="historyTrashTitle">Papirkurv – afsluttede ture (0)</summary><p class="muted">Slettede ture er skjult fra Kørte ruter og turrapporter. Fakturagrundlag, Apacta-bilag og registreringer bevares. Gendan turen for at se eller rette registreringerne igen.</p><div id="historyTrashList"></div></details></section>
 <section class="page v51-page" id="quotePage" hidden>
- <div class="v51-header"><div><h2>Prisberegner & tilbud</h2><p>Fra opmåling til færdigt tilbud – uden at ændre dine driftsdata.</p></div><div class="v51-actions"><button type="button" class="secondary" id="v51New">+ Nyt tilbud</button><button type="button" class="secondary" id="v51Copy">Kopiér tilbud</button><button type="button" id="v51Save">Gem tilbud</button></div></div>
+ <div class="v51-header"><div><h2>Prisberegner & tilbud</h2><p>Fra opmåling til færdigt tilbud – uden at ændre dine driftsdata.</p></div><div class="v51-actions"><button type="button" class="secondary" id="v51New">+ Nyt tilbud</button><button type="button" class="secondary" id="v51Copy">Kopiér tilbud</button><button type="button" id="v51Save">Gem tilbud</button><button type="button" class="danger v54-trash-btn" id="v54Delete" disabled>Slet tilbud</button></div></div>
  <div id="v51Msg" role="status" aria-live="polite"></div>
  <div class="v51-layout">
  <div class="v51-content">
@@ -811,11 +812,15 @@ button{font-weight:650;transition:box-shadow .15s,filter .15s;background-image:l
  <div class="v51-panel"><h3>Kunde og område</h3><div class="v51-grid"><label>Kunde<input id="v51Customer" maxlength="160" placeholder="Kundens navn"></label><label>Tilbuddets navn<input id="v51Name" maxlength="160" placeholder="Fx vintertjeneste, Hedensted"></label><label>Adresse<input id="v51Address" maxlength="300" placeholder="Vej, nr., postnr. og by"></label><label>Tilbudsdato<input type="date" id="v51Date"></label><label>Gyldigt til (valgfrit)<input type="date" id="v51Valid"></label><label>Status<select id="v51Status"><option value="kladde">Kladde</option><option value="sendt">Sendt</option><option value="accepteret">Accepteret</option><option value="afvist">Afvist</option></select></label></div></div>
  <div class="v51-panel"><h3>Opmåling af arbejdsområder</h3><div id="v51Areas" class="v51-kpis"></div>
  <div class="v51-mapbar"><button type="button" id="v51Street">Almindeligt kort</button><button type="button" class="secondary" id="v51Photo">Luftfoto</button><button type="button" class="secondary" id="v51Find">Find adresse på kort</button><button type="button" class="secondary" id="v51Fit">Vis alle områder</button></div>
- <div id="v51MapStatus" class="basemap-status muted"></div><div id="v51Map" class="v51-map" aria-label="Kort til opmåling"></div><div id="v51Matches"></div>
- <div class="v51-grid"><label>Områdenavn<input id="v51RowName" maxlength="200" placeholder="Fx parkeringsplads nord"></label><label>Type<select id="v51Kind"><option value="plads">Plads</option><option value="vej">Vej</option><option value="sti">Sti</option></select></label><label>Areal (m²) – manuelt<input id="v51Area" type="number" min="0.1" max="100000000" step="any"></label><label>Arbejdsbredde (m) ved vej/streg<input id="v51Width" type="number" min="0.1" max="100" step="any" placeholder="Fx 3"></label></div>
- <div class="v51-actions"><button type="button" id="v51DrawArea" style="background:#2563b8;color:white">Tegn plads</button><button type="button" id="v51DrawLine" style="background:#d97706;color:white">Tegn vej</button><button type="button" id="v51DrawPath" style="background:#16866a;color:white">Tegn sti</button><button type="button" class="secondary" id="v51DrawPolygon">Tegn valgt type som område</button><button type="button" class="secondary" id="v51Manual">Tilføj manuelt areal</button></div>
- <div class="v51-grid"><label>Manuel længde (m) × bredde ovenfor<input id="v51Length" type="number" min="0.1" max="1000000" step="any" placeholder="Kun hvis du vil regne længde × bredde"></label><div><label>Genbrug en eksisterende plads<select id="v51Existing"></select></label><button type="button" class="secondary" id="v51Import">Kopiér til tilbud</button></div></div>
- <p class="v51-note">Alle blå pladser, orange veje og grønne stier vises på samme kort. Afslut hvert område eller vælg næste tegneværktøj for at fortsætte. Indtast arbejdsbredde før vej eller sti.</p><div id="v51DrawingBar" hidden><div id="v51DrawStatus" class="v51-note"></div><div class="v51-actions"><button type="button" id="v51FinishDraw">Afslut tegning</button><button type="button" class="secondary" id="v51UndoDraw">Fortryd punkt</button><button type="button" class="secondary" id="v51CancelDraw">Annuller</button></div></div>
+ <div class="v54-tools">
+ <div><button type="button" id="v51DrawArea" style="background:#2563b8;color:white">Tegn plads</button><small>Tryk langs kanten</small></div>
+ <div><button type="button" id="v51DrawLine" style="background:#d97706;color:white">Tegn vej</button><label>Bredde (m)<input id="v54RoadWidth" type="number" min="0.1" max="100" step="any" placeholder="Fx 5"></label></div>
+ <div><button type="button" id="v51DrawPath" style="background:#16866a;color:white">Tegn sti</button><label>Bredde (m)<input id="v54PathWidth" type="number" min="0.1" max="100" step="any" placeholder="Fx 1,5"></label></div>
+ </div>
+ <div id="v51MapStatus" class="basemap-status muted"></div><div id="v51Map" class="v51-map" aria-label="Kort til opmåling"></div>
+ <div id="v51DrawingBar" hidden><div id="v51DrawStatus" class="v51-note"></div><label id="v54ActiveWidthLabel" hidden>Arbejdsbredde for denne linje (m)<input id="v54ActiveWidth" type="number" min="0.1" max="100" step="any"></label><div class="v51-actions"><button type="button" id="v51FinishDraw">Afslut tegning</button><button type="button" class="secondary" id="v51UndoDraw">Fortryd punkt</button><button type="button" class="secondary" id="v51CancelDraw">Annuller</button></div></div>
+ <div id="v51Matches"></div><p class="v51-note">Tegn alle tre typer på samme kort. Vælg næste værktøj for at afslutte en gyldig tegning og fortsætte. Du kan rette hvert område bagefter.</p>
+ <details class="v54-manual"><summary>Indtast areal manuelt / genbrug eksisterende plads</summary><div class="v51-grid"><label>Områdenavn<input id="v51RowName" maxlength="200" placeholder="Fx parkeringsplads nord"></label><label>Type<select id="v51Kind"><option value="plads">Plads</option><option value="vej">Vej</option><option value="sti">Sti</option></select></label><label>Areal (m²)<input id="v51Area" type="number" min="0.1" max="100000000" step="any"></label><label>Arbejdsbredde (m)<input id="v51Width" type="number" min="0.1" max="100" step="any" placeholder="Fx 3"></label><label>Manuel længde (m) × bredde<input id="v51Length" type="number" min="0.1" max="1000000" step="any"></label><div><label>Eksisterende plads<select id="v51Existing"></select></label><button type="button" class="secondary" id="v51Import">Kopiér til tilbud</button></div></div><button type="button" class="secondary" id="v51Manual">Tilføj manuelt areal</button></details>
  <div id="v51Rows" class="v51-rows"></div><p class="v51-note">Arealer summeres. Overlap og dobbeltmåling skal kontrolleres. Manuel ændring af et areal ændrer ikke kortets geometri.</p></div>
  <div class="v51-panel"><h3>Beregningsmetode</h3><div class="v51-switch"><label><input type="radio" name="v51Mode" value="quick" checked> Hurtig m²-pris</label><label><input type="radio" name="v51Mode" value="machine"> Maskinkalkule</label></div>
  <div id="v51QuickPanel"><p class="v51-note">Dine salgspriser uden moms. Kombi beregnes som salt + skrab, medmindre du indtaster en særskilt kombipris.</p><div id="v51Rates" class="v51-scroll"></div></div>
@@ -824,11 +829,11 @@ button{font-weight:650;transition:box-shadow .15s,filter .15s;background-image:l
  <div class="v51-actions"><button type="button" class="secondary" id="v51SavePrices">Gem som mine standardpriser</button><button type="button" class="secondary" id="v51LoadPrices">Brug gemte standardpriser</button></div><p class="v51-note">I maskinkalkulen regnes transport og tillæg som kostpris før dækningsgrad. I m²-metoden er de salgspriser. Minimumsprisen gælder efter rabat.</p></div>
  <div class="v51-panel"><h3>Tilbudstype</h3><div class="v51-grid"><label>Prisform<select id="v51Plan"><option value="visit">Pris pr. besøg</option><option value="season">Sæsonoverslag</option></select></label><label id="v51ServiceLabel">Behandling<select id="v51Service"><option value="salt">Saltning</option><option value="snow">Snerydning</option><option value="combo">Kombi – salt og skrab</option></select></label></div><div id="v51Season" hidden class="v51-grid"><label>Kun saltture<input id="v51CountSalt" type="number" min="0" max="10000" step="1"></label><label>Kun skrabeture<input id="v51CountSnow" type="number" min="0" max="10000" step="1"></label><label>Kombiture<input id="v51CountCombo" type="number" min="0" max="10000" step="1"></label></div><label>Tilbudstekst og vilkår<textarea id="v51Notes" rows="4" maxlength="3000" placeholder="Fx udkald efter aftale, omfattede områder, forbehold og afregning"></textarea></label><p class="v51-note">Sæsonen er et overslag baseret på dine valgte antal ture, ikke automatisk et fastpristilbud.</p></div>
  </fieldset>
- <div class="v51-panel"><h3>Fordel accepteret tilbud på ruter</h3><p class="v51-note">Vælg fast rute for hver type område. Du kan vælge samme rute til pladser og veje, og en anden til stier. Lad en rute stå tom, hvis du vil overføre den type senere. Kun nye områder oprettes; kopierede driftspladser bliver ikke oprettet igen.</p><div id="v53TransferGroups" class="v53-transfer-grid"><div class="v53-transfer-card" style="border-top-color:#2563b8"><h4>Pladser</h4><div id="v53Count-plads" class="v51-note"></div><div id="v53Status-plads" class="v53-transfer-status" aria-live="polite"></div><div id="v53Fields-plads"><label>Fast rute<select id="v53Route-plads"><option value="">Ikke valgt – overfør senere</option></select></label><label>Prioritet<select id="v53Priority-plads"><option>Lav</option><option>Høj</option><option>VIP</option><option>Spare</option><option>Kun sne</option></select></label></div></div><div class="v53-transfer-card" style="border-top-color:#d97706"><h4>Veje</h4><div id="v53Count-vej" class="v51-note"></div><div id="v53Status-vej" class="v53-transfer-status" aria-live="polite"></div><div id="v53Fields-vej"><label>Fast rute<select id="v53Route-vej"><option value="">Ikke valgt – overfør senere</option></select></label><label>Prioritet<select id="v53Priority-vej"><option>Lav</option><option>Høj</option><option>VIP</option><option>Spare</option><option>Kun sne</option></select></label></div></div><div class="v53-transfer-card" style="border-top-color:#16866a"><h4>Stier</h4><div id="v53Count-sti" class="v51-note"></div><div id="v53Status-sti" class="v53-transfer-status" aria-live="polite"></div><div id="v53Fields-sti"><label>Fast rute<select id="v53Route-sti"><option value="">Ikke valgt – overfør senere</option></select></label><label>Prioritet<select id="v53Priority-sti"><option>Lav</option><option>Høj</option><option>VIP</option><option>Spare</option><option>Kun sne</option></select></label></div></div></div><div class="v51-actions"><button type="button" class="secondary" id="v53AllRoutes">Brug pladsruten til vejene</button><button type="button" id="v51Transfer">Overfør valgte områder</button></div><div id="v51TransferInfo" class="v51-note" role="status"></div><p class="v51-note">Nye pladser skal gennemgås før GPS-registrering. Tilbuddet låses efter første overførsel, men de resterende områdetyper kan stadig overføres senere.</p></div>
+<div class="v51-panel"><h3>Fordel accepteret tilbud på ruter</h3><p class="v51-note">Pladser og veje samles til én driftsplads. Stier samles til én anden driftsplads. Vælg deres faste ruter.</p><div class="v53-transfer-grid v54-transfer-grid"><div id="v54Card-motor" class="v53-transfer-card" style="border-top-color:#d97706"><h4>🚜 Pladser og veje</h4><div id="v54Count-motor" class="v51-note"></div><div id="v54Status-motor" class="v53-transfer-status" aria-live="polite"></div><div id="v54Fields-motor"><label>Fast rute<select id="v54Route-motor"><option value="">Ikke valgt – overfør senere</option></select></label><label>Prioritet<select id="v54Priority-motor"><option>Lav</option><option>Høj</option><option>VIP</option><option>Spare</option><option>Kun sne</option></select></label></div></div><div id="v54Card-sti" class="v53-transfer-card" style="border-top-color:#16866a"><h4>Stier · stimaskine</h4><div id="v54Count-sti" class="v51-note"></div><div id="v54Status-sti" class="v53-transfer-status" aria-live="polite"></div><div id="v54Fields-sti"><label>Fast rute<select id="v54Route-sti"><option value="">Ikke valgt – overfør senere</option></select></label><label>Prioritet<select id="v54Priority-sti"><option>Lav</option><option>Høj</option><option>VIP</option><option>Spare</option><option>Kun sne</option></select></label></div></div></div><div class="v51-actions"><button type="button" id="v51Transfer">Overfør til ruter</button></div><div id="v51TransferInfo" class="v51-note" role="status"></div><p class="v51-note">Eksisterende pladser kopieret til tilbud oprettes ikke igen. Nye driftspladser skal gennemgås. GPS-besøg på én del af en samlet plads beviser ikke, at alle delområder er udført; kontrollér manuelt.</p></div>
  </div>
  <aside class="v51-side">
  <div class="v51-panel v51-total"><h3>Dit prisoverslag</h3><div id="v51Total"></div><div class="v51-actions"><button type="button" id="v51PDF">Hent tilbud som PDF</button></div><details><summary>Intern kalkule og maskintimer</summary><div id="v51Breakdown"></div></details><div id="v51Warnings" aria-live="polite"></div></div>
- <div class="v51-panel"><h3>Gemte tilbud</h3><input id="v51Search" placeholder="Søg kunde, titel eller adresse" aria-label="Søg tilbud"><div class="v51-actions"><button class="secondary" type="button" id="v51Refresh">Opdater liste</button></div><div id="v51Saved"></div></div>
+ <div class="v51-panel"><h3>Gemte tilbud</h3><input id="v51Search" placeholder="Søg kunde, titel eller adresse" aria-label="Søg tilbud"><div class="v51-actions"><button class="secondary" type="button" id="v51Refresh">Opdater liste</button></div><div id="v51Saved"></div><details class="v54-manual" id="v54Trash"><summary id="v54TrashTitle">Papirkurv (0)</summary><p class="v51-note">Slettede tilbud kan gendannes. Driftspladser, ruter og tegninger bevares.</p><div id="v54TrashList"></div></details></div>
  </aside>
  </div>
 </section>
@@ -880,7 +885,7 @@ button{font-weight:650;transition:box-shadow .15s,filter .15s;background-image:l
 <section class="page" id="places" hidden><div class="split"><h2>Steder</h2><button type="button" class="secondary" data-page="driveHub">← Kørsel</button></div><details class="group-manager"><summary>Administrér faktureringsgrupper</summary>
  <form id="placeGroupForm" method="post" onsubmit="return false"><label>Opret eller redigér<select id="placeGroupEdit"></select></label><label>Navn<input id="placeGroupName" maxlength="100" placeholder="F.eks. nyt firma" required></label><button type="submit" id="placeGroupSave">Gem gruppe</button></form>
  <p class="muted" id="placeGroupNote"></p></details><form id="placeForm" method="post" onsubmit="return false"><label>Navn<input name="navn" required></label><label>Adresse<input name="adresse"></label><label>Fast rute<select name="rute_id" id="routeSelect" required></select></label><label>Prioritet<select name="prioritet"><option>Lav</option><option>Høj</option><option>VIP</option><option>Spare</option><option>Kun sne</option></select></label><label>Noter<input name="noter"></label><label>Faktureringsgruppe<select name="ds_faktureringsgruppe_id" id="newPlaceGroup"></select></label><button>Opret sted</button></form><div class="place-search"><label>Søg efter pladser<input id="placeSearch" type="search" placeholder="Navn, adresse, rute eller prioritet" autocomplete="off"></label><label>Vis pladser fra<select id="placeGroupFilter"></select></label><p class="muted" id="placeSearchCount" role="status"></p></div>
- <div class="group-panel" id="placeGroupBulk"><h3>Tildel gruppe til eksisterende pladser</h3><div class="group-selected-tools"><button type="button" class="secondary" id="placeGroupSelectAll">Vælg viste pladser</button><button type="button" class="secondary" id="placeGroupClear">Fjern valg</button><strong id="placeGroupCount"></strong></div><div class="group-controls"><label>Faktureringsgruppe<select id="placeGroupBulkChoice"></select></label><button type="button" id="placeGroupBulkSave">Gem for valgte</button></div><p id="placeGroupStatus" role="status" aria-live="polite"></p></div><div id="placeList"></div></section></div><footer>Dansk-Snerydning ApS · Ruter, pladsgennemgang og GPS, driftsoverblik og fakturering · V53</footer></main><script>
+ <div class="group-panel" id="placeGroupBulk"><h3>Tildel gruppe til eksisterende pladser</h3><div class="group-selected-tools"><button type="button" class="secondary" id="placeGroupSelectAll">Vælg viste pladser</button><button type="button" class="secondary" id="placeGroupClear">Fjern valg</button><strong id="placeGroupCount"></strong></div><div class="group-controls"><label>Faktureringsgruppe<select id="placeGroupBulkChoice"></select></label><button type="button" id="placeGroupBulkSave">Gem for valgte</button></div><p id="placeGroupStatus" role="status" aria-live="polite"></p></div><div id="placeList"></div></section></div><footer>Dansk-Snerydning ApS · Ruter, pladsgennemgang og GPS, driftsoverblik og fakturering · V54</footer></main><script>
 "use strict";
 const SUPABASE_URL = "https://nqssabmjjseuheqxnwnx.supabase.co";
 const KEY = "sb_publishable_99N9ap4zf13_b55Y7tAHBQ_C0TIQwrm";
@@ -2653,7 +2658,16 @@ function drawMapDraft(){
     marker.on('dragend',()=>{if(current()){const q=marker.getLatLng();moveMapVertex(index,q.lat,q.lng);}});
   }
 }
+function v54ReviewWidths(){
+ const host=$('v54ReviewWidths');if(!host)return;host.replaceChildren();
+ if(Number(mapDraft.geo.ds_v54_manual_area_m2)>0){const box=create('div');box.append(create('p','Fra tilbuddet mangler '+Number(mapDraft.geo.ds_v54_manual_area_m2).toLocaleString('da-DK')+' m² manuel opmåling. Tegn disse områder før godkendelse.','muted'));const b=create('button','Markér manuelle delområder som opmålt','secondary');b.type='button';b.disabled=reviewSaving||!mapDraft.geo.features.length;b.onclick=()=>{if(admin()&&!reviewSaving&&confirm('Er alle de manuelt indtastede områder nu tegnet ind? Tilbuddet bevares uændret.')){delete mapDraft.geo.ds_v54_manual_area_m2;markMapDirty();}};box.append(b);host.append(box);}
+ for(const [i,f] of mapDraft.geo.features.entries()){
+  if(f.geometry?.type!=='LineString'||!Object.prototype.hasOwnProperty.call(f.properties||{},'ds_v54_width'))continue;
+  const label=create('label',String(f.properties.ds_v54_name||'Linje '+(i+1))+' (m)'),input=create('input');input.type='number';input.min=.1;input.max=100;input.step='any';input.value=f.properties.ds_v54_width;input.disabled=reviewSaving;input.onchange=()=>{const n=Number(input.value);if(!admin()||reviewSaving||!(n>=.1&&n<=100)){input.value=f.properties.ds_v54_width;return;}f.properties.ds_v54_width=n;markMapDirty();};label.append(input);host.append(label);
+ }
+}
 function updateMapControls(){
+  v54ReviewWidths();
   const p=cache.places.find(x=>x.id===reviewPlaceId),ready=mapAvailable(p);
   $('mapApprove').checked=mapDraft.approved;
   $('mapApprove').disabled=reviewSaving||!ready||!validPoint(mapDraft.lat,mapDraft.lng);
@@ -5276,7 +5290,7 @@ function v51NewData(settings){return {customer:'',name:'',address:'',date:v51Tod
 let v51={epoch:0,loaded:false,busy:false,dirty:false,id:null,revision:0,status:'kladde',record:null,data:null,standard:null,stdRevision:0,saved:[],map:null,layers:null,drawing:null,selected:null,lookup:0};
 function v51Msg(s='',error=false){$('v51Msg').textContent=s;$('v51Msg').className=error?'error':'';}
 function v51Touch(){v51.dirty=true;v51CalcPaint();v51Buttons();}
-function v51Change(){if(!v51.data||v51.busy||v51.record?.transferred_at)return false;return true;}
+function v51Change(){if(!v51.data||v51.busy||(v51.record?.transferred_at||v51.record?.ds_v54_slettet_tid))return false;return true;}
 function v51AreaTotals(rows){return Object.fromEntries(v51Kinds.map(k=>[k,rows.filter(r=>r.kind===k).reduce((s,r)=>s+(v51N(r.area,1e8)||0),0)]));}
 function v51Length(coords){let sum=0;const r=Math.PI/180;for(let i=1;i<coords.length;i++){const [x,y]=coords[i-1],[a,b]=coords[i],h=Math.sin((b-y)*r/2)**2+Math.cos(y*r)*Math.cos(b*r)*Math.sin((a-x)*r/2)**2;sum+=6371008.8*2*Math.asin(Math.sqrt(Math.min(1,h)));}return sum;}
 function v51Polygon(coords){const r=Math.PI/180;let sum=0;for(let i=0;i<coords.length;i++){const [a,b]=coords[i],[c,d]=coords[(i+1)%coords.length];sum+=(c-a)*r*(Math.sin(b*r)+Math.sin(d*r));}return Math.abs(sum)*6371008.8**2/2;}
@@ -5362,7 +5376,7 @@ function v51Options(){
  if(!v51.data||!admin())return;
  options('v51Existing',cache.places.filter(p=>!p.slettet_tid).sort((a,b)=>a.navn.localeCompare(b.navn,'da')),'Vælg eksisterende plads',p=>p.navn+' · '+(p.adresse||''));
  options('v51VehicleSelect',cache.vehicles.filter(v=>v.aktiv),'Vælg maskine eller køretøj',m=>m.navn);
- for(const k of v51Kinds)options('v53Route-'+k,cache.routes.filter(r=>r.aktiv),'Ikke valgt – overfør senere');
+ for(const k of v54Keys)options('v54Route-'+k,cache.routes.filter(r=>r.aktiv),'Ikke valgt – overfør senere');
  v53TransferPaint();
 }
 // V53: separate transfer destinations per area type, persisted server-side.
@@ -5379,48 +5393,51 @@ function v53TransferLabel(rec){
  const groups=v53TransferGroups(rec.data,rec);
  return groups.some(g=>g.remaining)?'Delvist overført':'Overført';
 }
-function v53Ready(){
- return !!v51.data&&!!v51.record&&Object.prototype.hasOwnProperty.call(v51.record,'ds_v53_overfoersler')&&!v51.busy&&!v51.dirty&&!v51.drawing&&v51.status==='accepteret'&&v51.revision>0;
+const v54Keys=['motor','sti'];
+const v54Names={motor:'Pladser og veje',sti:'Stier'};
+function v54Groups(data,rec){
+ const types=v53TransferGroups(data,rec);
+ return v54Keys.map(kind=>{
+  const parts=types.filter(g=>kind==='sti'?g.kind==='sti':g.kind!=='sti'),fresh=parts.filter(g=>g.remaining),sent=parts.filter(g=>g.sent);
+  const routes=[...new Set(sent.map(g=>g.sent.route_id))];
+  return {kind,parts,fresh,sent,lock:kind==='motor'&&fresh.length&&routes.length===1?routes[0]:null,remaining:fresh.length>0,count:fresh.reduce((s,g)=>s+g.count,0),total:parts.reduce((s,g)=>s+g.count,0),copied:parts.reduce((s,g)=>s+g.copied,0),area:fresh.reduce((s,g)=>s+g.area,0)};
+ });
 }
+function v54Installed(){return !!v51.record&&Object.prototype.hasOwnProperty.call(v51.record,'ds_v54_slettet_tid');}
+function v53Ready(){return !!v51.data&&v54Installed()&&!v51.record.ds_v54_slettet_tid&&!v51.busy&&!v51.dirty&&!v51.drawing&&v51.status==='accepteret'&&v51.revision>0;}
 function v53TransferPlan(){
  const plan={};
- for(const g of v53TransferGroups(v51.data,v51.record)){
-  const route=$('v53Route-'+g.kind).value,priority=$('v53Priority-'+g.kind).value;
+ for(const g of v54Groups(v51.data,v51.record)){
+  const route=g.lock||$('v54Route-'+g.kind).value,priority=$('v54Priority-'+g.kind).value;
   if(g.remaining&&route&&cache.routes.some(r=>r.aktiv&&r.id===route))plan[g.kind]={route,priority};
  }
  return plan;
 }
 function v53TransferPaint(){
- const groups=v53TransferGroups(v51.data,v51.record),ready=v53Ready(),allowed=!!v51.data&&!!v51.record&&!v51.dirty&&!v51.drawing&&!v51.busy&&v51.status==='accepteret'&&v51.revision>0;
+ const groups=v54Groups(v51.data,v51.record),ready=v53Ready();
  for(const g of groups){
-  const k=g.kind,route=$('v53Route-'+k),priority=$('v53Priority-'+k),counts=$('v53Count-'+k),status=$('v53Status-'+k),fields=$('v53Fields-'+k);
-  counts.textContent=g.count+' nye områder · '+v51Fmt(g.area)+' m²'+(g.copied?' · '+g.copied+' eksisterende (springes over)':'');
-  fields.hidden=!g.remaining;route.disabled=!g.remaining||!ready;priority.disabled=route.disabled;
-  if(g.sent){status.textContent='Overført til '+(cache.routes.find(r=>r.id===g.sent.route_id)?.navn||g.sent.route_name||'valgt rute')+' · '+g.sent.priority+' · '+(g.sent.ids?.length||0)+' områder';status.className='v53-transfer-status done';}
-  else if(g.legacy){status.textContent='Allerede overført i tidligere version';status.className='v53-transfer-status done';}
-  else if(!g.count){status.textContent=g.copied?'Ingen nye områder – eksisterende pladser bevares':'Ingen områder af denne type';status.className='v53-transfer-status';}
-  else{status.textContent='Afventer overførsel';status.className='v53-transfer-status pending';}
+  const k=g.kind,route=$('v54Route-'+k),priority=$('v54Priority-'+k),counts=$('v54Count-'+k),status=$('v54Status-'+k),fields=$('v54Fields-'+k);
+  $('v54Card-'+k).hidden=!g.total&&!g.copied;
+  counts.textContent=g.remaining?g.count+' nye delområder · '+v51Fmt(g.area)+' m²'+(g.copied?' · '+g.copied+' eksisterende (springes over)':''):g.total+' delområder'+(g.copied?' · '+g.copied+' eksisterende':'');
+  if(g.lock)route.value=g.lock;
+  fields.hidden=!g.remaining;route.disabled=!g.remaining||!ready||!!g.lock;priority.disabled=!g.remaining||!ready;
+  const history=g.sent.map(p=>v51KindNames[p.kind]+': '+(cache.routes.find(r=>r.id===p.sent.route_id)?.navn||p.sent.route_name||'valgt rute')).join(' · ');
+  status.textContent=(history?history+'. ':'')+(g.remaining?(g.lock?'Resten går til den tidligere valgte rute.':'Afventer overførsel som én samlet driftsplads.'):g.sent.length?'Overført':g.parts.some(p=>p.legacy)?'Overført i tidligere version':'Ingen nye områder');
+  status.className='v53-transfer-status '+(g.remaining?'pending':'done');
  }
- const plan=v53TransferPlan(),selected=groups.filter(g=>plan[g.kind]),selectedCount=selected.reduce((sum,g)=>sum+g.count,0),remaining=groups.filter(g=>g.remaining);
- $('v51Transfer').disabled=!ready||!selectedCount;$('v51Transfer').textContent=selectedCount?'Overfør '+selectedCount+' nye områder':'Overfør valgte områder';
- $('v53AllRoutes').disabled=!ready||!remaining.some(g=>g.kind==='plads')||!plan.plads||!remaining.some(g=>g.kind==='vej');
- const info=$('v51TransferInfo');
+ const plan=v53TransferPlan(),selected=groups.filter(g=>plan[g.kind]),selectedCount=selected.length,remaining=groups.filter(g=>g.remaining),info=$('v51TransferInfo');
+ $('v51Transfer').disabled=!ready||!selectedCount;$('v51Transfer').textContent=selectedCount?'Overfør '+selectedCount+' driftsplads'+(selectedCount===1?'':'er'):'Overfør til ruter';
  if(!v51.data){info.textContent='';return;}
- if(!remaining.length){info.textContent=groups.some(g=>g.sent||g.legacy)?'Alle nye områder er overført. Ingen dubletter oprettes.':'Ingen nye områder at overføre.';return;}
+ if(!remaining.length){info.textContent=groups.some(g=>g.sent.length||g.parts.some(p=>p.legacy))?'Alle nye områder er overført. Ingen dubletter oprettes.':'Ingen nye områder at overføre.';return;}
  if(v51.dirty||!v51.revision||v51.drawing){info.textContent='Afslut tegningen og gem tilbuddet før overførsel.';return;}
  if(v51.status!=='accepteret'){info.textContent='Vælg Accepteret og gem tilbuddet først.';return;}
- if(allowed&&!Object.prototype.hasOwnProperty.call(v51.record,'ds_v53_overfoersler')){info.textContent='V53 SQL mangler. Kør 29-tilbudsfordeling-V53.sql og opdater tilbudslisten.';return;}
+ if(!v54Installed()){info.textContent='Kør 30-samlede-tilbud-V54.sql og opdater tilbudslisten.';return;}
  if(v51.busy){info.textContent='Arbejder…';return;}
- info.textContent=selectedCount?selectedCount+' områder klar til overførsel · '+remaining.filter(g=>!plan[g.kind]).reduce((sum,g)=>sum+g.count,0)+' områder kan overføres senere.':'Vælg rute for mindst én resterende type.';
+ info.textContent=selectedCount?selected.reduce((sum,g)=>sum+g.count,0)+' delområder samles til '+selectedCount+' driftsplads'+(selectedCount===1?'':'er')+'.':'Vælg rute til mindst én gruppe.';
 }
-function v53AllRoutes(){
- if(!v53Ready())return;const plan=v53TransferPlan();if(!plan.plads)return;
- if(v53TransferGroups(v51.data,v51.record).some(g=>g.kind==='vej'&&g.remaining))$('v53Route-vej').value=plan.plads.route;
- v53TransferPaint();
-}
-
 function v51Buttons(){
- const has=!!v51.data,locked=!!v51.record?.transferred_at,mutable=has&&!v51.busy&&!locked;
+ const has=!!v51.data,locked=!!(v51.record?.transferred_at||v51.record?.ds_v54_slettet_tid),mutable=has&&!v51.busy&&!locked;
+ $('v54Delete').disabled=!v54Installed()||v51.busy||!!v51.record?.ds_v54_slettet_tid;
  $('v51Fields').disabled=!mutable;$('v51Save').disabled=!mutable||!!v51.drawing;$('v51New').disabled=v51.busy;$('v51Copy').disabled=!has||v51.busy;
  v53TransferPaint();
  $('v51PDF').disabled=!has||v51.busy||!!v51.drawing||!v51Calc(v51.data).ready;
@@ -5518,13 +5535,15 @@ function v51MapPaint(fit=false){
 }
 function v51DrawPaint(){
  $('v51DrawingBar').hidden=!v51.drawing;
+ for(const [id,k] of [['v51DrawArea','plads'],['v51DrawLine','vej'],['v51DrawPath','sti']])$(id).setAttribute('aria-pressed',String(v51.drawing?.kind===k));
+ $('v54ActiveWidthLabel').hidden=v51.drawing?.type!=='LineString';
+ if(v51.drawing?.type==='LineString'&&document.activeElement!==$('v54ActiveWidth'))$('v54ActiveWidth').value=v51.drawing.width??'';
  if(v51.drawing){const d=v51.drawing,valid=v51GeometryValid(d.coords,d.type),n=d.type==='Polygon'?v51Polygon(d.coords):v51Length(d.coords),area=d.type==='Polygon'?n:n*(v51N(d.width)||0);$('v51DrawStatus').textContent=(d.edit?'Træk punkterne for at rette. Tryk på et punkt for at fjerne det. ':'Tryk langs kanten eller linjen på kortet. ')+d.coords.length+' punkter · '+(d.type==='LineString'?v51Fmt(n)+' m · ':'')+v51Fmt(area)+' m²'+(valid?'':' · Ikke afslutningsklar.');}
  v51MapPaint();
 }
 function v51BeginDraw(type){
  if(!v51Change())return;v51MapInit();if(!v51.map){v51Msg('Kort er ikke tilgængeligt.',true);return;}if(v51.drawing){v51FinishDraw();if(v51.drawing)return;}
- const w=v51N($('v51Width').value,100);if(type==='LineString'&&!(w>=.1)){v51Msg('Indtast arbejdsbredden mellem 0,1 og 100 m.',true);return;}
- const kind=$('v51Kind').value,name=$('v51RowName').value.trim()||v51KindNames[kind]+' '+(v51.data.rows.length+1);v51.drawing={type,coords:[],kind,name,width:type==='LineString'?w:null,edit:null};v51.selected=null;v51DrawPaint();v51Buttons();v51Msg('Tegn på kortet og tryk Afslut tegning.');
+ const kind=$('v51Kind').value,w=type==='LineString'?$(kind==='sti'?'v54PathWidth':'v54RoadWidth').value:null,name=v51KindNames[kind]+' '+(v51.data.rows.length+1);v51.drawing={type,coords:[],kind,name,width:type==='LineString'?w:null,edit:null};v51.selected=null;v51DrawPaint();v51Buttons();v51Msg('Tegn på kortet og tryk Afslut tegning.');
 }
 function v51EditDrawing(r){
  if(!v51Change())return;const g=v51Coords(r);if(!g)return;if(v51.drawing&&!confirm('Annullér den igangværende tegning?'))return;v51.drawing={...g,kind:r.kind,name:r.name,width:r.width,edit:r.id};v51.selected=r.id;v51DrawPaint();v51MapPaint(true);v51Buttons();v51Msg('Ret tegningen, og afslut for at gemme ændringen i tilbuddet.');
@@ -5532,10 +5551,10 @@ function v51EditDrawing(r){
 function v51AddRow(r){if(v51.data.rows.length>=250){v51Msg('Maks. 250 områder pr. tilbud.',true);return false;}v51.data.rows.push(r);v51.selected=r.id;v51RowsPaint();v51AssignmentPaint();v51Touch();return true;}
 function v51FinishDraw(){
  if(!v51Change()||!v51.drawing)return;const d=v51.drawing;if(!v51GeometryValid(d.coords,d.type)){v51Msg('Tegningen skal have gyldige, forskellige punkter uden krydsende polygonkanter.',true);return;}
- const w=v51N(d.width,100);if(d.type==='LineString'&&!(w>=.1)){v51Msg('Ret arbejdsbredden i området først.',true);return;}
+ const w=v51N(d.width,100);if(d.type==='LineString'&&!(w>=.1)){v51Msg('Indtast arbejdsbredden under kortet (0,1–100 m).',true);return;}
  const area=d.type==='Polygon'?v51Polygon(d.coords):v51Length(d.coords)*w,geo=v51Geo(d.type,d.coords);
- if(d.edit){const r=v51.data.rows.find(r=>r.id===d.edit);if(!r)return;Object.assign(r,{area:String(area),geo,override:false,partial:false});v51.selected=r.id;v51.drawing=null;v51RowsPaint();v51Touch();}
- else{if(!v51AddRow({id:v51Id(),kind:d.kind,name:d.name,address:'',area:String(area),width:d.width,geo,source:null,partial:false}))return;v51.drawing=null;$('v51RowName').value='';}
+ if(d.edit){const r=v51.data.rows.find(r=>r.id===d.edit);if(!r)return;Object.assign(r,{area:String(area),geo,width:d.type==='LineString'?w:null,override:false,partial:false});v51.selected=r.id;v51.drawing=null;v51RowsPaint();v51Touch();}
+ else{if(!v51AddRow({id:v51Id(),kind:d.kind,name:d.name,address:'',area:String(area),width:d.type==='LineString'?w:null,geo,source:null,partial:false}))return;v51.drawing=null;$('v51RowName').value='';}
  v51DrawPaint();v51Buttons();v51Msg('Opmåling tilføjet tilbuddet. Gem tilbud for at gemme den i databasen.');
 }
 function v51Manual(){
@@ -5554,25 +5573,40 @@ async function v51Find(){
  try{const {data,error}=await db.auth.getSession();if(error||!data.session)throw Error('Log ind igen.');const result=await call('find-adresse',{adresse:address},data.session.access_token);if(epoch!==v51.epoch||serial!==v51.lookup||id!==v51.id)return;const matches=(result.matches||[]).filter(m=>validPoint(Number(m.lat),Number(m.lng)));if(!matches.length){v51Msg('Ingen adresse fundet. Find stedet manuelt på kortet.',true);return;}const host=$('v51Matches');for(const m of matches.slice(0,8))host.append(v51Button(m.label||address,()=>{v51.map.setView([Number(m.lat),Number(m.lng)],19);host.replaceChildren();v51Msg('Adresse fundet. Du kan nu tegne området.');}));if(matches.length===1){v51.map.setView([Number(matches[0].lat),Number(matches[0].lng)],19);}v51Msg('Vælg den rigtige adresse.');}catch(e){if(epoch===v51.epoch&&id===v51.id)v51Msg('Adresseopslag: '+fail(e),true);}
 }
 function v51SavedPaint(){
- const host=$('v51Saved'),q=$('v51Search').value.toLocaleLowerCase('da').trim();host.replaceChildren();
- const list=v51.saved.filter(r=>[r.data.customer,r.data.name,r.data.address,r.status].some(v=>String(v||'').toLocaleLowerCase('da').includes(q)));
- if(!list.length){host.append(create('p','Ingen gemte tilbud fundet.','v51-note'));return;}
+ const host=$('v51Saved'),trash=$('v54TrashList'),q=$('v51Search').value.toLocaleLowerCase('da').trim();host.replaceChildren();trash.replaceChildren();
+ const list=v51.saved.filter(r=>!r.ds_v54_slettet_tid&&[r.data.customer,r.data.name,r.data.address,r.status].some(v=>String(v||'').toLocaleLowerCase('da').includes(q)));
+ const deleted=v51.saved.filter(r=>r.ds_v54_slettet_tid);
+ $('v54TrashTitle').textContent='Papirkurv ('+deleted.length+')';
+ if(!list.length)host.append(create('p','Ingen gemte tilbud fundet.','v51-note'));
  const statuses={kladde:'Kladde',sendt:'Sendt',accepteret:'Accepteret',afvist:'Afvist'};
- for(const r of list){const b=v51Button('',()=>v51Open(r),r.id===v51.id?'active':'');b.append(create('strong',r.data.name||r.data.customer||'Tilbud uden navn'),create('small',(r.data.customer||'Ingen kunde')+' · '+statuses[r.status]+(r.transferred_at?' · '+v53TransferLabel(r):'')+' · '+dayText(r.data.date)));host.append(b);}
+ for(const r of list){const wrap=create('div',undefined,'v54-saved-item'),b=v51Button('',()=>v51Open(r),r.id===v51.id?'active':'');b.append(create('strong',r.data.name||r.data.customer||'Tilbud uden navn'),create('small',(r.data.customer||'Ingen kunde')+' · '+statuses[r.status]+(r.transferred_at?' · '+v53TransferLabel(r):'')+' · '+dayText(r.data.date)));const del=v51Button('Slet',()=>v54Trash(r,false),'v54-trash-btn');del.disabled=!Object.prototype.hasOwnProperty.call(r,'ds_v54_slettet_tid');wrap.append(b,del);host.append(wrap);}
+ if(!deleted.length)trash.append(create('p','Papirkurven er tom.','v51-note'));
+ for(const r of deleted){const row=create('div',undefined,'v54-trash-row'),label=create('div');label.append(create('strong',r.data.name||r.data.customer||'Tilbud uden navn'),create('small','Slettet '+dayText(String(r.ds_v54_slettet_tid).slice(0,10))));row.append(label,v51Button('Gendan',()=>v54Trash(r,true)));trash.append(row);}
+}
+async function v54Trash(rec,restore){
+ if(!admin()||v51.busy||!rec?.id||!Object.prototype.hasOwnProperty.call(rec,'ds_v54_slettet_tid'))return;
+ const current=rec.id===v51.id;
+ if(!confirm(restore?'Gendan tilbuddet?':'Flyt tilbuddet til papirkurven? Driftspladser og ruter slettes ikke.'+(current&&(v51.dirty||v51.drawing)?' Ikke-gemte ændringer går tabt.':'')))return;
+ const epoch=v51.epoch;v51.busy=true;v51Buttons();
+ try{const updated=await v51Rpc('ds_v54_offer_trash',{p_id:rec.id,p_revision:rec.revision,p_restore:restore});if(epoch!==v51.epoch)return;
+ v51.saved=[updated,...v51.saved.filter(r=>r.id!==updated.id)];
+ if(current&&!restore)v51SetRecord(null);else if(current&&restore&&!v51.dirty&&!v51.drawing)v51SetRecord(updated);
+ v51SavedPaint();$('v54Trash').open=!restore||$('v54Trash').open;v51Msg(restore?'Tilbud gendannet.':'Tilbud flyttet til papirkurven. Driftsdata er uændrede.');
+ }catch(e){if(epoch===v51.epoch)v51Msg(v51InstallError(e),true);}finally{if(epoch===v51.epoch){v51.busy=false;v51Buttons();}}
 }
 function v51SetRecord(record,copy=false){
- v51.id=record&&!copy?record.id:v51Id();v51.revision=record&&!copy?record.revision:0;v51.status=record&&!copy?record.status:'kladde';v51.record=record&&!copy?record:null;v51.data=record?v51Clone(record.data):v51NewData(v51.standard);if(copy){v51.data.name=(v51.data.name+' – kopi').slice(0,160);v51.data.date=v51Today();v51.data.valid='';}v51.dirty=copy;v51.drawing=null;v51.selected=null;v51.lookup++;for(const k of v51Kinds){$('v53Route-'+k).value='';$('v53Priority-'+k).value='Lav';}for(const id of ['v51RowName','v51Area','v51Width','v51Length'])$(id).value='';$('v51Matches').replaceChildren();v51Render();v51MapPaint(true);
+ v51.id=record&&!copy?record.id:v51Id();v51.revision=record&&!copy?record.revision:0;v51.status=record&&!copy?record.status:'kladde';v51.record=record&&!copy?record:null;v51.data=record?v51Clone(record.data):v51NewData(v51.standard);if(copy){v51.data.name=(v51.data.name+' – kopi').slice(0,160);v51.data.date=v51Today();v51.data.valid='';}v51.dirty=copy;v51.drawing=null;v51.selected=null;v51.lookup++;for(const k of v54Keys){$('v54Route-'+k).value='';$('v54Priority-'+k).value='Lav';}for(const id of ['v51RowName','v51Area','v51Width','v51Length','v54RoadWidth','v54PathWidth','v54ActiveWidth'])$(id).value='';$('v51Matches').replaceChildren();v51Render();v51MapPaint(true);
 }
 function v51Discard(){return !v51.dirty&&!v51.drawing||confirm('Der er ikke-gemte ændringer. Vil du fortsætte uden at gemme?');}
-function v51Open(rec){if(v51.busy||!v51Discard())return;v51SetRecord(rec);v51Msg('Tilbud åbnet.');}
+function v51Open(rec){if(v51.busy||rec.ds_v54_slettet_tid||!v51Discard())return;v51SetRecord(rec);v51Msg('Tilbud åbnet.');}
 function v51New(){if(v51.busy||!v51Discard())return;v51SetRecord(null);v51Msg('Nyt tilbud – udfyld kunde og arbejdsområder.');}
 async function v51Rpc(name,args){const {data,error}=await db.rpc(name,args);if(error)throw error;return Array.isArray(data)?data[0]:data;}
-function v51InstallError(e){return ['42P01','42883','PGRST202','PGRST205'].includes(e?.code)?'V51 SQL mangler. Kør 28-prisberegner-V51.sql i Supabase først.':fail(e);}
+function v51InstallError(e){return ['42P01','42703','42883','PGRST202','PGRST204','PGRST205'].includes(e?.code)?'Kør 30-samlede-tilbud-V54.sql i Supabase først.':fail(e);}
 async function v51Load(){
  if(!admin()||v51.busy)return;const epoch=v51.epoch;v51.busy=true;v51Buttons();
- try{const [p,q]=await Promise.all([db.from('ds_v51_priser').select('*').eq('id',true).maybeSingle(),db.from('ds_v51_tilbud').select('*').order('updated_at',{ascending:false}).limit(150)]);
- if(epoch!==v51.epoch)return;if(p.error)throw p.error;if(q.error)throw q.error;v51.standard=p.data?.data||null;v51.stdRevision=p.data?.revision||0;v51.saved=q.data||[];v51.loaded=true;
- const latest=v51.saved.find(r=>r.id===v51.id);if(latest&&!v51.dirty&&!v51.drawing&&(latest.revision!==v51.revision||!Object.prototype.hasOwnProperty.call(v51.record||{},'ds_v53_overfoersler')))v51SetRecord(latest);
+ try{const [p,q,t]=await Promise.all([db.from('ds_v51_priser').select('*').eq('id',true).maybeSingle(),db.from('ds_v51_tilbud').select('*').is('ds_v54_slettet_tid',null).order('updated_at',{ascending:false}).limit(150),db.from('ds_v51_tilbud').select('*').not('ds_v54_slettet_tid','is',null).order('ds_v54_slettet_tid',{ascending:false}).limit(150)]);
+ if(epoch!==v51.epoch)return;if(p.error)throw p.error;if(q.error)throw q.error;if(t.error)throw t.error;v51.standard=p.data?.data||null;v51.stdRevision=p.data?.revision||0;v51.saved=[...(q.data||[]),...(t.data||[])];v51.loaded=true;
+ const latest=v51.saved.find(r=>r.id===v51.id);if(latest?.ds_v54_slettet_tid){if(v51.dirty||v51.drawing){v51.record=latest;v51Msg('Tilbuddet er slettet i en anden fane. Kopiér kladden eller gendan tilbuddet.',true);v51SavedPaint();return;}v51SetRecord(null);}else if(latest&&!v51.dirty&&!v51.drawing&&(latest.revision!==v51.revision||!v54Installed()))v51SetRecord(latest);
  if(!v51.dirty&&!v51.revision&&!v51.data.rows.length&&!v51.drawing)v51.data.settings=v51Clone(v51.standard||v51.data.settings);
  v51Render();v51Msg('Tilbud og standardpriser indlæst.');
  }catch(e){if(epoch===v51.epoch)v51Msg(v51InstallError(e),true);}finally{if(epoch===v51.epoch){v51.busy=false;v51Buttons();}}
@@ -5591,23 +5625,23 @@ async function v51SaveStandard(){
 }
 async function v51Transfer(){
  if(!admin()||!v53Ready())return;
- const plan=v53TransferPlan(),groups=v53TransferGroups(v51.data,v51.record).filter(g=>plan[g.kind]);if(!groups.length){v51Msg('Vælg mindst én fast rute.',true);return;}
- const summary=groups.map(g=>v51KindNames[g.kind]+': '+g.count+' områder → '+cache.routes.find(r=>r.id===plan[g.kind].route)?.navn+' ('+plan[g.kind].priority+')').join('\n');
+ const plan=v53TransferPlan(),groups=v54Groups(v51.data,v51.record).filter(g=>plan[g.kind]);if(!groups.length){v51Msg('Vælg mindst én fast rute.',true);return;}
+ const summary=groups.map(g=>v54Names[g.kind]+': '+g.count+' delområder (én driftsplads) → '+cache.routes.find(r=>r.id===plan[g.kind].route)?.navn+' ('+plan[g.kind].priority+')').join('\n');
  if(!confirm('Opret nye områder med følgende fordeling?\n\n'+summary+'\n\nEksisterende pladser ændres ikke. Nye pladser skal godkendes manuelt. Tilbuddet låses; resterende typer kan overføres senere.'))return;
  const epoch=v51.epoch,previous=v51.record.transferred_ids?.length||0;v51.busy=true;v51Buttons();
  try{
-  const rec=await v51Rpc('ds_v53_transfer',{p_id:v51.id,p_revision:v51.revision,p_plan:plan});if(epoch!==v51.epoch)return;
+  const rec=await v51Rpc('ds_v54_transfer',{p_id:v51.id,p_revision:v51.revision,p_plan:plan});if(epoch!==v51.epoch)return;
   v51.record=rec;v51.revision=rec.revision;v51.saved=[rec,...v51.saved.filter(r=>r.id!==rec.id)];v51SavedPaint();
-  for(const g of groups)$('v53Route-'+g.kind).value='';
-  v51Msg('Overført '+(rec.transferred_ids.length-previous)+' nye områder. '+(v53TransferGroups(rec.data,rec).some(g=>g.remaining)?'Resterende områder kan overføres senere.':'Alle nye områder er nu overført.')+' Gennemgå de nye pladser i Kørsel.');void refresh();
- }catch(e){if(epoch===v51.epoch)v51Msg(['42P01','42883','PGRST202','PGRST205'].includes(e?.code)?'V53 SQL mangler. Kør 29-tilbudsfordeling-V53.sql og genindlæs.':fail(e)+' Opdater tilbudslisten før du forsøger igen.',true);}
+  for(const g of groups)$('v54Route-'+g.kind).value='';
+  v51Msg('Overført '+(rec.transferred_ids.length-previous)+' nye driftspladser. '+(v53TransferGroups(rec.data,rec).some(g=>g.remaining)?'Resterende områder kan overføres senere.':'Alle nye områder er nu overført.')+' Gennemgå de nye pladser i Kørsel.');void refresh();
+ }catch(e){if(epoch===v51.epoch)v51Msg(v51InstallError(e)+' Opdater tilbudslisten før du forsøger igen.',true);}
  finally{if(epoch===v51.epoch){v51.busy=false;v51Buttons();}}
 }
 
 function v51Reset(){
  const epoch=v51.epoch+1;if(v51.map){const state=basemapStates.get('v51Map');if(state){state.generation++;state.token=null;basemapStates.delete('v51Map');}v51.map.remove();}
  v51={epoch,loaded:false,busy:false,dirty:false,id:null,revision:0,status:'kladde',record:null,data:null,standard:null,stdRevision:0,saved:[],map:null,layers:null,drawing:null,selected:null,lookup:0};
- for(const id of ['v51Saved','v51Rows','v51Machines','v51Assignments','v51Rates','v51Total','v51Breakdown','v51Warnings','v51Areas','v51Matches','v51Existing','v51VehicleSelect',...v51Kinds.map(k=>'v53Route-'+k)])$(id).replaceChildren();
+ for(const id of ['v51Saved','v51Rows','v51Machines','v51Assignments','v51Rates','v51Total','v51Breakdown','v51Warnings','v51Areas','v51Matches','v51Existing','v51VehicleSelect','v54TrashList',...v54Keys.map(k=>'v54Route-'+k)])$(id).replaceChildren();
  for(const input of $('quotePage').querySelectorAll('input,textarea')){if(!['radio','checkbox'].includes(input.type))input.value='';}
  $('v51DrawingBar').hidden=true;$('v51MapStatus').textContent='';v53TransferPaint();v51Msg();
 }
@@ -5653,10 +5687,11 @@ for(const op of v51Ops)$('v51Count'+op[0].toUpperCase()+op.slice(1)).oninput=e=>
 document.querySelectorAll('input[name="v51Mode"]').forEach(el=>el.onchange=()=>{if(v51Change()&&el.checked){v51.data.settings.mode=el.value;$('v51QuickPanel').hidden=el.value!=='quick';$('v51MachinePanel').hidden=el.value!=='machine';v51Touch();}});
 $('v51Status').onchange=()=>{if(v51Change()){v51.status=$('v51Status').value;v51Touch();}};
 $('v51New').onclick=v51New;$('v51Copy').onclick=()=>{if(!admin()||v51.busy||!v51.data)return;if(v51.drawing){v51Msg('Afslut eller annullér tegningen først.',true);return;}if(v51.dirty&&!confirm('Kopiér den aktuelle kladde? Ikke-gemte ændringer gemmes ikke på originalen.'))return;v51SetRecord({data:v51.data},true);v51Msg('Kopi oprettet som ny kladde. Originalen er uændret.');};
-$('v51Save').onclick=v51Save;$('v51PDF').onclick=v51PDF;$('v51Refresh').onclick=v51Load;$('v51Search').oninput=v51SavedPaint;$('v51Transfer').onclick=v51Transfer;for(const k of v51Kinds){$('v53Route-'+k).onchange=v53TransferPaint;$('v53Priority-'+k).onchange=v53TransferPaint;}$('v53AllRoutes').onclick=v53AllRoutes;$('v51SavePrices').onclick=v51SaveStandard;
+$('v51Save').onclick=v51Save;$('v51PDF').onclick=v51PDF;$('v51Refresh').onclick=v51Load;$('v51Search').oninput=v51SavedPaint;$('v51Transfer').onclick=v51Transfer;for(const k of v54Keys){$('v54Route-'+k).onchange=v53TransferPaint;$('v54Priority-'+k).onchange=v53TransferPaint;}$('v54Delete').onclick=()=>v54Trash(v51.record,false);$('v51SavePrices').onclick=v51SaveStandard;
 $('v51LoadPrices').onclick=()=>{if(!v51Change())return;if(!v51.standard){v51Msg('Ingen gemte standardpriser endnu.',true);return;}if(confirm('Erstat kun dette tilbuds kalkuleindstillinger med dine gemte standardpriser?')){v51.data.settings=v51Clone(v51.standard);v51Render();v51Touch();}};
-function v52DrawKind(kind,type){if(!v51Change())return;if(v51.drawing){v51FinishDraw();if(v51.drawing)return;}$('v51Kind').value=kind;v51BeginDraw(type);}
-$('v51DrawArea').onclick=()=>v52DrawKind('plads','Polygon');$('v51DrawLine').onclick=()=>v52DrawKind('vej','LineString');$('v51DrawPath').onclick=()=>v52DrawKind('sti','LineString');$('v51DrawPolygon').onclick=()=>v51BeginDraw('Polygon');$('v51FinishDraw').onclick=v51FinishDraw;$('v51UndoDraw').onclick=()=>{if(v51Change()&&v51.drawing){v51.drawing.coords.pop();v51DrawPaint();}};$('v51CancelDraw').onclick=()=>{if(v51Change()){v51.drawing=null;v51DrawPaint();v51Buttons();v51Msg('Tegning annulleret.');}};$('v51Manual').onclick=v51Manual;$('v51Import').onclick=v51Import;
+function v52DrawKind(kind,type){if(!v51Change())return;if(v51.drawing){if(!v51.drawing.coords.length&&!v51.drawing.edit)v51.drawing=null;else{v51FinishDraw();if(v51.drawing)return;}}$('v51Kind').value=kind;v51BeginDraw(type);}
+$('v51DrawArea').onclick=()=>v52DrawKind('plads','Polygon');$('v51DrawLine').onclick=()=>v52DrawKind('vej','LineString');$('v51DrawPath').onclick=()=>v52DrawKind('sti','LineString');$('v54ActiveWidth').oninput=()=>{if(v51Change()&&v51.drawing?.type==='LineString'){v51.drawing.width=$('v54ActiveWidth').value;$(v51.drawing.kind==='sti'?'v54PathWidth':'v54RoadWidth').value=v51.drawing.width;v51DrawPaint();}};
+ for(const [id,k] of [['v54RoadWidth','vej'],['v54PathWidth','sti']])$(id).oninput=()=>{if(v51Change()&&v51.drawing?.kind===k&&v51.drawing.type==='LineString'){v51.drawing.width=$(id).value;v51DrawPaint();}};$('v51FinishDraw').onclick=v51FinishDraw;$('v51UndoDraw').onclick=()=>{if(v51Change()&&v51.drawing){v51.drawing.coords.pop();v51DrawPaint();}};$('v51CancelDraw').onclick=()=>{if(v51Change()){v51.drawing=null;v51DrawPaint();v51Buttons();v51Msg('Tegning annulleret.');}};$('v51Manual').onclick=v51Manual;$('v51Import').onclick=v51Import;
 $('v51Street').onclick=()=>switchBasemap('v51Map','street');$('v51Photo').onclick=()=>switchBasemap('v51Map','photo');$('v51Fit').onclick=()=>{v51.selected=null;v51MapPaint(true);};$('v51Find').onclick=v51Find;
 $('v51AddMachine').onclick=()=>v51AddMachine('Ny maskine');$('v51AddVehicle').onclick=()=>{const v=cache.vehicles.find(v=>v.id===$('v51VehicleSelect').value);if(v)v51AddMachine(v.navn);else v51Msg('Vælg en maskine fra registeret.',true);};
 
