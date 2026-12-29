@@ -708,10 +708,17 @@ input, select, textarea { min-width:0; max-width:100%; }
 #v62Connection[hidden],#v62RetryLogin[hidden]{display:none!important}
 #v62Connection{background:#fff3cd;color:#654600;border:1px solid #e6c45f;border-radius:10px;padding:10px 12px;margin:10px 0;font-size:13px;font-weight:650;line-height:1.45}
 #v62RetryLogin{width:100%;margin-top:8px}
+
+/* V63 offline: lokale kvitteringer er gule, ikke serverbekræftede. */
+#v63OfflinePanel[hidden]{display:none!important}
+#v63OfflinePanel{margin:8px 0 12px;background:#fff9e8;border:1px solid #e4c66b;border-radius:12px;padding:12px;color:#433710}
+#v63OfflinePanel p{margin:5px 0;font-size:14px;line-height:1.4}
+.v63-offline-list{display:grid;gap:7px;margin:9px 0}.v63-offline-row{background:#fff;border:1px solid #e8dfbe;border-radius:8px;padding:9px}
+.v63-offline-actions{display:flex;flex-wrap:wrap;gap:8px}.v63-wait,.driver-compact-status.v63-wait,.driver-place-badge.v63-wait{color:#744b00;background:#fff1bd;border-radius:8px;padding:4px 7px}
 </style><header><b>❄ Dansk-Snerydning ApS</b><div>Vintertjeneste · Driftsplatform</div></header><main><div id="v62Connection" role="status" aria-live="polite" hidden></div>
 <section id="login" class="login"><div class="v47-login-photo" role="img" aria-label="Traktor i vintertjeneste om natten"></div><div class="v47-login-content"><div class="v47-login-kicker">Vintertjeneste · Driftsplatform</div><h1>Velkommen tilbage</h1><p class="v47-login-intro">Log ind for at se dine ruter og dagens opgaver.</p><form id="loginForm" method="post" onsubmit="return false"><fieldset id="loginFields" disabled style="border:0;padding:0;margin:0;min-width:0"><label>Brugernavn<input id="loginUsername" autocomplete="username" required></label><label>Adgangskode<input id="loginPassword" type="password" autocomplete="current-password" required></label><button type="submit">Log ind</button></fieldset></form><p id="loginMsg" class="error" role="alert">Indlæser login…</p><button id="v62RetryLogin" type="button" class="secondary" hidden>Prøv forbindelsen igen</button></div></section>
 <section id="recovery" class="login" hidden><h1>Vælg ny adgangskode</h1><form id="recoveryForm" method="post" onsubmit="return false"><label>Ny adgangskode<input id="newPassword" type="password" autocomplete="new-password" minlength="12" required></label><label>Gentag adgangskode<input id="repeatPassword" type="password" autocomplete="new-password" minlength="12" required></label><button type="submit">Gem adgangskode</button><button type="button" class="secondary" id="cancelRecovery">Annuller</button></form><p id="recoveryMsg" class="error" role="alert"></p></section>
-<div id="app" hidden><dialog id="v60PushPrompt" class="v60-permission" aria-labelledby="v60PushTitle" aria-describedby="v60PushText"><h2 id="v60PushTitle">Få besked om dine ruter</h2><p id="v60PushText">Slå beskeder til, så du får en telefonbesked, når en tur er klar.</p><div class="v60-permission-actions"><button type="button" id="v60PushAllow">Aktivér beskeder</button><button type="button" id="v60PushLater" class="secondary">Ikke nu</button></div></dialog><section id="driverAccountPanel"><b id="who"></b><button id="logout">Log ud</button><button type="button" id="driverSettingsToggle" hidden aria-expanded="false">Beskeder</button><div class="push-settings"><button type="button" class="secondary" id="pushEnable">Aktivér beskeder</button><button type="button" class="secondary" id="pushTest" hidden>Test telefonbesked</button><button type="button" class="secondary" id="pushDisable" hidden>Slå beskeder fra</button><p class="muted" id="pushStatus" role="status"></p><div class="v59-sound-settings" hidden><strong>Sjov rutebesked</strong><div><button type="button" class="secondary" id="v59SoundPreview">▶ Test sjov lyd</button><button type="button" class="secondary" id="v59SoundToggle" aria-pressed="true">Slå sjov lyd fra</button></div><p class="muted" id="v59SoundStatus" role="status">Tryk Test sjov lyd for at gøre stemmen klar.</p><small>Ved låst skærm beholdes telefonens normale beskedlyd, hvis appen ikke kan afspille stemmen.</small></div></div><nav id="nav" hidden><button data-page="overview">Overblik</button><button data-page="adminHub">Administration</button><button data-page="driveHub">Kørsel</button><button data-page="assignments">Tildel ruter</button><button data-page="worker">Mine ruter</button><button data-page="livePage">Live-kort</button><button data-page="historyPage">Kørte ruter</button><button data-page="billingPage">Fakturering</button><button data-page="quotePage">Prisberegner</button><button data-page="statsPage">Statistik</button><button data-page="contactsPage">Kontakter</button><button type="button" id="v56MoreNav" aria-expanded="false">Mere</button></nav><nav id="workerNav" hidden><button data-page="worker">Mine ruter</button><button data-page="livePage">Live-kort</button><button data-page="contactsPage">Medarbejdere</button></nav><p id="msg" class="error" role="alert"></p></section>
+<div id="app" hidden><section id="v63OfflinePanel" aria-label="Offline-registreringer" hidden></section><dialog id="v60PushPrompt" class="v60-permission" aria-labelledby="v60PushTitle" aria-describedby="v60PushText"><h2 id="v60PushTitle">Få besked om dine ruter</h2><p id="v60PushText">Slå beskeder til, så du får en telefonbesked, når en tur er klar.</p><div class="v60-permission-actions"><button type="button" id="v60PushAllow">Aktivér beskeder</button><button type="button" id="v60PushLater" class="secondary">Ikke nu</button></div></dialog><section id="driverAccountPanel"><b id="who"></b><button id="logout">Log ud</button><button type="button" id="driverSettingsToggle" hidden aria-expanded="false">Beskeder</button><div class="push-settings"><button type="button" class="secondary" id="pushEnable">Aktivér beskeder</button><button type="button" class="secondary" id="pushTest" hidden>Test telefonbesked</button><button type="button" class="secondary" id="pushDisable" hidden>Slå beskeder fra</button><p class="muted" id="pushStatus" role="status"></p><div class="v59-sound-settings" hidden><strong>Sjov rutebesked</strong><div><button type="button" class="secondary" id="v59SoundPreview">▶ Test sjov lyd</button><button type="button" class="secondary" id="v59SoundToggle" aria-pressed="true">Slå sjov lyd fra</button></div><p class="muted" id="v59SoundStatus" role="status">Tryk Test sjov lyd for at gøre stemmen klar.</p><small>Ved låst skærm beholdes telefonens normale beskedlyd, hvis appen ikke kan afspille stemmen.</small></div></div><nav id="nav" hidden><button data-page="overview">Overblik</button><button data-page="adminHub">Administration</button><button data-page="driveHub">Kørsel</button><button data-page="assignments">Tildel ruter</button><button data-page="worker">Mine ruter</button><button data-page="livePage">Live-kort</button><button data-page="historyPage">Kørte ruter</button><button data-page="billingPage">Fakturering</button><button data-page="quotePage">Prisberegner</button><button data-page="statsPage">Statistik</button><button data-page="contactsPage">Kontakter</button><button type="button" id="v56MoreNav" aria-expanded="false">Mere</button></nav><nav id="workerNav" hidden><button data-page="worker">Mine ruter</button><button data-page="livePage">Live-kort</button><button data-page="contactsPage">Medarbejdere</button></nav><p id="msg" class="error" role="alert"></p></section>
 <section class="page" id="worker" hidden><div class="split driver-page-head"><h2>Mine ruter</h2><button id="refreshWorker" type="button" class="secondary">Opdater</button></div><p id="workerMsg" role="status"></p><div id="workerList"></div></section>
 <section class="page" id="assignments" hidden>
 <h2 id="assignHeading">Tildel ruter</h2>
@@ -1094,6 +1101,7 @@ async function call(name,body,token){
   return data;
 }
 function resetPrivate(){
+  v63Reset();
   v60Reset();
   v59SoundReset();
   v56ResetContacts();
@@ -1114,12 +1122,162 @@ function resetPrivate(){
   document.querySelectorAll('.page').forEach(el=>el.hidden=true);
   show('app',false);show('nav',false);show('workerNav',false);message('');
 }
+/* V63-Drift: durable offline quick confirmations, enabled only by server test allowlist.
+   No Auth tokens, addresses, notes or GPS positions stored. Never pretend unsynced work is server confirmed. */
+let v63State={uid:null,epoch:0,loaded:false,enabled:null,records:[],busy:false,storeError:'',notice:'',nextTry:0};
+let v63OpenPromise=null;
+const v63DbName='ds-v63-offline';
+const v63StatusText=r=>r.state==='conflict'?'Kræver afklaring':r.state==='ack'?'Bekræftet af server · afventer opdatering':'Gemt på telefon · afventer synkronisering';
+const v63Mine=()=>!!profile&&v63State.uid===profile.id;
+const v63Pending=(tid,pid)=>v63Mine()?v63State.records.find(r=>r.tourId===tid&&r.placeId===pid):null;
+const v63PendingTour=tid=>v63Mine()&&v63State.records.some(r=>r.tourId===tid);
+function v63ActionBlock(tid,pid=null){
+  if(!profile||admin())return '';
+  if(!v63Mine()||!v63State.loaded)return 'Kontrollerer lokale registreringer. Vent et øjeblik.';
+  if(v63State.storeError)return 'Lokal registreringskø kunne ikke kontrolleres. Genåbn appen med internet.';
+  if(pid?v63Pending(tid,pid):v63PendingTour(tid))return 'Denne '+(pid?'plads':'tur')+' har registreringer, der afventer synkronisering eller afklaring.';
+  return '';
+}
+function v63Reset(){
+  v63State={uid:null,epoch:v63State.epoch+1,loaded:false,enabled:null,records:[],busy:false,storeError:'',notice:'',nextTry:0};
+  const panel=$('v63OfflinePanel');if(panel){panel.hidden=true;panel.replaceChildren();}
+}
+function v63Open(){
+  if(v63OpenPromise)return v63OpenPromise;
+  v63OpenPromise=new Promise((resolve,reject)=>{
+    if(!window.indexedDB){reject(Error('Lokal lagring understøttes ikke.'));return;}
+    const request=indexedDB.open(v63DbName,1);
+    request.onupgradeneeded=()=>{
+      const store=request.result.createObjectStore('records',{keyPath:['userId','tourId','placeId']});
+      store.createIndex('byUser','userId',{unique:false});
+    };
+    request.onerror=()=>reject(request.error||Error('Lokal lagring kunne ikke åbnes.'));
+    request.onblocked=()=>reject(Error('Lokal lagring er optaget af en anden fane.'));
+    request.onsuccess=()=>{const d=request.result;d.onversionchange=()=>{d.close();v63OpenPromise=null;};resolve(d);};
+  }).catch(e=>{v63OpenPromise=null;throw e;});
+  return v63OpenPromise;
+}
+async function v63Read(uid){
+  const d=await v63Open();return new Promise((resolve,reject)=>{
+    const tx=d.transaction('records','readonly'),req=tx.objectStore('records').index('byUser').getAll(uid);let rows=[];
+    req.onsuccess=()=>{rows=req.result||[];};tx.oncomplete=()=>resolve(rows);tx.onerror=tx.onabort=()=>reject(tx.error||Error('Lokal kø kunne ikke læses.'));
+  });
+}
+async function v63Add(row){
+  const d=await v63Open();return new Promise((resolve,reject)=>{
+    const tx=d.transaction('records','readwrite');tx.objectStore('records').add(row);
+    tx.oncomplete=()=>resolve();tx.onerror=tx.onabort=()=>reject(tx.error||Error('Lokal registrering kunne ikke gemmes.'));
+  });
+}
+// Change or delete only the same durable operation ID; never overwrite another tab's newer operation.
+async function v63Mutate(row,fn){
+  const d=await v63Open();return new Promise((resolve,reject)=>{
+    const tx=d.transaction('records','readwrite'),st=tx.objectStore('records'),key=[row.userId,row.tourId,row.placeId],req=st.get(key);let next;
+    req.onsuccess=()=>{const old=req.result;if(!old||old.args.p_operation_id!==row.args.p_operation_id)return;
+      try{next=fn(old);if(next===null)st.delete(key);else if(next)st.put(next);}catch(e){try{tx.abort();}catch{}reject(e);}};
+    tx.oncomplete=()=>resolve(next);tx.onerror=tx.onabort=()=>reject(tx.error||Error('Lokal kø kunne ikke opdateres.'));
+  });
+}
+function v63Paint(){
+  const panel=$('v63OfflinePanel');if(!panel)return;
+  if(!v63Mine()||admin()){panel.hidden=true;panel.replaceChildren();return;}
+  const s=v63State;
+  panel.hidden=s.enabled!==true&&!s.records.length&&!s.storeError&&!s.notice&&s.loaded;
+  panel.replaceChildren();if(panel.hidden)return;
+  const h=create('strong',s.records.length?'Offline-registreringer: '+s.records.length:'Offline-registrering · test');panel.append(h);
+  const msg=s.storeError||(!s.loaded?'Kontrollerer lokal lagring…':s.enabled===null?'Kontrollerer testadgang…':s.notice||(!navigator.onLine?'Ingen forbindelse. Kun manuelle bekræftelser gemmes lokalt.':s.records.length?'Ventende registreringer synkroniseres automatisk, når serveren svarer.':'Klar. Udførte pladser gemmes først sikkert i telefonens kø.'));
+  if(msg)panel.append(create('p',msg,s.storeError?'error':'muted'));
+  if(s.records.length){
+    const list=create('div',undefined,'v63-offline-list');
+    for(const r of s.records){const item=create('div',undefined,'v63-offline-row');item.append(create('strong',r.placeName||'Plads'),create('p',(r.args.p_salt?'Saltet':'')+(r.args.p_salt&&r.args.p_sne?' og ':'')+(r.args.p_sne?'Skrabet':'')+' · '+formatTime(r.args.p_udfoert_tid),'muted'),create('p',v63StatusText(r),r.state==='conflict'?'error':'v63-wait'));if(r.message)item.append(create('p',r.message,'muted'));
+      if(r.state==='conflict'){const b=driverButton('Fjern efter afklaring',async()=>{if(v63State.busy||!v63Mine()||navigator.onLine===false)return;if(!confirm('Er registreringen afklaret med administrator og arbejdet registreret korrekt på serveren? Dette fjerner kun den lokale ventende kopi.'))return;
+          try{await v63Mutate(r,old=>old.state==='conflict'?null:old);await v63Reload();}catch(e){v63State.notice=fail(e);v63Paint();}},'secondary');b.disabled=s.busy||navigator.onLine===false;item.append(b);}
+      list.append(item);
+    }panel.append(list);
+    const actions=create('div',undefined,'v63-offline-actions'),sync=driverButton('Synkroniser nu',()=>{s.nextTry=0;void v63Tick(true);},'secondary');sync.disabled=s.busy||navigator.onLine===false;actions.append(sync);
+    const exportButton=driverButton('Hent nødkopi',()=>{if(!v63Mine())return;try{const bytes=JSON.stringify({type:'Dansk-Snerydning offline-nødkopi',exportedAt:new Date().toISOString(),records:v63State.records},null,2),url=URL.createObjectURL(new Blob([bytes],{type:'application/json'})),a=create('a');a.href=url;a.download='offline-noedkopi-'+new Date().toISOString().slice(0,10)+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),20000);}catch(e){v63State.notice='Nødkopi kunne ikke hentes. '+fail(e);v63Paint();}},'secondary');actions.append(exportButton);panel.append(actions);
+  }
+}
+function v63Repaint(){v62PaintConnection();v63Paint();if(driverView&&profile)driverRefreshWork(driverView.t.id);}
+async function v63Reload(){
+  const s=v63State,uid=s.uid;if(!uid||!v63Mine())return false;
+  try{const rows=await v63Read(uid);if(v63State!==s||profile?.id!==uid)return false;s.records=rows.sort((a,b)=>a.args.p_udfoert_tid.localeCompare(b.args.p_udfoert_tid));s.loaded=true;s.storeError='';v63Repaint();return true;}
+  catch(e){if(v63State===s&&profile?.id===uid){s.storeError='Lokal kø er ikke tilgængelig. Ingen nye offline-registreringer kan gemmes.';s.loaded=true;v63Repaint();}return false;}
+}
+async function v63Rpc(name,args){
+  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),12000);
+  try{const builder=db.rpc(name,args);return await(typeof builder.abortSignal==='function'?builder.abortSignal(controller.signal):builder);}
+  finally{clearTimeout(timer);}
+}
+async function v63Init(){
+  if(!profile||admin())return;
+  const uid=profile.id;v63Reset();const s=v63State;s.uid=uid;v63Paint();
+  await v63Reload();if(v63State===s&&profile?.id===uid)void v63Tick(true);
+}
+async function v63QueueQuick(t,p,changes,button,status,card){
+  const s=v63State;const uid=profile?.id;
+  if(!uid||!v63Mine()||s.enabled!==true||!s.loaded||s.storeError||button.disabled||card.dataset.saving)return false;
+  const active=driverOwnTour(t.id),latest=workFor(t.id).find(x=>x.sted_id===p.sted_id);
+  if(!latest||!active||active.status!=='startet'||active.arbejdstype!==t.arbejdstype){status.textContent='Opdatér ruten med internet først.';return false;}
+  if(v63Pending(t.id,p.sted_id)){status.textContent='Registreringen er allerede i den lokale kø.';return false;}
+  const salt=!!changes.salt&&!latest.saltet,sne=!!changes.snow&&!latest.skrabet;
+  if(!salt&&!sne)return false;
+  if(!Number.isSafeInteger(active.ds_plan_revision)||active.ds_plan_revision<0){status.textContent='Opdatér turens plan med internet først.';return false;}
+  button.disabled=true;card.dataset.saving='true';status.textContent='Gemmer sikkert på telefonen…';
+  try{
+    if(!crypto.randomUUID)throw Error('Telefonen understøtter ikke sikre registrerings-IDer.');
+    const row={userId:uid,tourId:t.id,placeId:p.sted_id,placeName:String(latest.navn||'Plads').slice(0,160),state:'pending',message:'',args:{p_operation_id:crypto.randomUUID(),p_tildeling_id:t.id,p_sted_id:p.sted_id,p_salt:salt,p_sne:sne,p_udfoert_tid:new Date().toISOString(),p_basis_sidst_aendret:latest.sidst_aendret??null,p_basis_saltet:!!latest.saltet,p_basis_skrabet:!!latest.skrabet,p_arbejdstype:active.arbejdstype,p_plan_revision:active.ds_plan_revision}};
+    await v63Add(row); // wait for IndexedDB transaction completion before reporting local success
+    if(v63State!==s||profile?.id!==uid)return true;
+    s.records=[...s.records,row];status.textContent='Gemt på telefon – afventer server.';status.className='driver-action-note v63-wait';s.notice='';v63Repaint();
+    void v63Tick(true);return true;
+  }catch(e){if(v63State===s&&profile?.id===uid){await v63Reload();status.textContent=v63Pending(t.id,p.sted_id)?'Registreringen findes allerede i køen.':'IKKE gemt. '+fail(e);status.className='driver-action-note error';}return false;}
+  finally{delete card.dataset.saving;button.disabled=false;if(v63State===s&&profile?.id===uid)v63Repaint();}
+}
+async function v63Tick(force=false){
+  const s=v63State,uid=s.uid;if(!v63Mine()||admin()||s.busy||navigator.onLine===false||(!force&&Date.now()<s.nextTry)||document.hidden)return;
+  s.busy=true;const current=()=>v63State===s&&profile?.id===uid;
+  try{
+    if(!await v63Reload()||!current())return;
+    if(s.enabled!==true){const {data,error}=await v63Rpc('ds_v63_offline_enabled',{});if(!current())return;if(error)throw error;s.enabled=data===true;v63Repaint();}
+    if(!s.enabled){s.nextTry=Date.now()+60000;return;}
+    for(const row of [...s.records]){
+      if(!current()||navigator.onLine===false||document.hidden)break;
+      if(row.state==='conflict')continue;
+      if(row.state==='pending'){
+        const {data,error}=await v63Rpc('ds_v63_offline_submit',row.args);if(!current())return;
+        if(error)throw error;
+        if(data?.ok===true&&data.operation_id===row.args.p_operation_id&&['applied','already_applied'].includes(data.code)){
+          await v63Mutate(row,old=>({...old,state:'ack',message:''}));row.state='ack';
+        }else if(data?.ok===false&&typeof data.code==='string'){
+          if(data.code==='disabled'||data.code==='denied'){s.enabled=false;s.notice='Testadgang er ikke længere bekræftet. Ventende registreringer bevares.';break;}
+          await v63Mutate(row,old=>old.state==='ack'?old:{...old,state:'conflict',message:String(data.message||'Kræver manuel afklaring.').slice(0,300)});continue;
+        }else throw Error('Serverens kvittering kunne ikke bekræftes.');
+      }
+      if(row.state==='ack'){
+        // Refresh from server before releasing place: avoids double taps against old in-memory state.
+        const {data:verified,error:verifyError}=await db.from('ds_behandling').select('saltet,skrabet').eq('tildeling_id',row.tourId).eq('sted_id',row.placeId).maybeSingle();
+        if(!current())return;if(verifyError)throw verifyError;
+        if(!verified||(row.args.p_salt&&!verified.saltet)||(row.args.p_sne&&!verified.skrabet)){
+          await v63Mutate(row,old=>({...old,state:'conflict',message:'Serveren har kvitteret, men pladsens nuværende status er ændret. Afklar med administrator.'}));continue;
+        }
+        await updateWork(row.tourId);if(!current())return;
+        const currentRow=workFor(row.tourId).find(p=>p.sted_id===row.placeId);
+        if(!currentRow||(row.args.p_salt&&!currentRow.saltet)||(row.args.p_sne&&!currentRow.skrabet))throw Error('Afventer opdatering af ruten.');
+        await v63Mutate(row,old=>old.state==='ack'?null:old);
+      }
+    }
+    if(current()&&s.enabled)s.notice='';
+  }catch(e){if(current()){s.notice='Forbindelsen eller serverkvitteringen kunne ikke bekræftes. Ventende registreringer bevares.';s.nextTry=Date.now()+15000;}}
+  finally{if(current()){await v63Reload();if(current()){s.busy=false;v63Repaint();}}}
+}
+
 /* V62-Drift: fail closed ved uafklaret login uden at slette en muligvis gyldig session. */
 let v62Entering=false,v62RetryPending=false,v62ProfileUnverified=false,v62AuthEpoch=0;
 function v62PaintConnection(){
   const el=$('v62Connection');
   const offline=navigator.onLine===false;
-  el.textContent=offline?'Ingen internetforbindelse. Registreringer kan ikke gemmes offline endnu.':v62ProfileUnverified?'Forbindelsen til login eller medarbejderprofil kunne ikke bekræftes. Kontrollér forbindelsen.':'';
+  el.textContent=offline?(v63Mine()&&v63State.enabled===true&&v63State.loaded&&!v63State.storeError?'Ingen internetforbindelse. Manuelle bekræftelser gemmes på telefonen. Start, rettelser og afslutning kræver internet.':'Ingen internetforbindelse. Offline-registrering er ikke klar.'):v62ProfileUnverified?'Forbindelsen til login eller medarbejderprofil kunne ikke bekræftes. Kontrollér forbindelsen.':'';
   el.hidden=!el.textContent;
 }
 function v62SetRetry(on){v62RetryPending=on;$('v62RetryLogin').hidden=!on;}
@@ -1172,7 +1330,7 @@ async function enter(){
     v62ProfileUnverified=false;v62PaintConnection();
     v56ResetContacts();v59SoundReset();profile=data;v59SoundPaint();document.body.classList.toggle('v56-admin',admin());document.body.classList.toggle('driver-account',!admin());show('login',false);show('app',true);show('nav',admin());show('workerNav',!admin());show('driverSettingsToggle',false);
     $('who').textContent=data.navn+' · '+(admin()?'Administrator':'Medarbejder');
-    page(admin()?'overview':'worker');checkPush();if(!admin())$('workerMsg').textContent='Henter dine ruter…';const loaded=await refresh();if(!admin()&&$('workerMsg').textContent==='Henter dine ruter…')$('workerMsg').textContent=loaded?'':'Kunne ikke hente ruter. Tryk Opdater.';
+    void v63Init();page(admin()?'overview':'worker');checkPush();if(!admin())$('workerMsg').textContent='Henter dine ruter…';const loaded=await refresh();if(!admin()&&$('workerMsg').textContent==='Henter dine ruter…')$('workerMsg').textContent=loaded?'':'Kunne ikke hente ruter. Tryk Opdater.';
   }finally{v62Entering=false;$('loginFields').disabled=false;}
 }
 function employeeMessage(t,ok=false){for(const id of ['employeeMsg','employeeEditMsg']){$(id).textContent=t;$(id).className=ok?'success':'error';}}
@@ -1563,9 +1721,15 @@ function driverCompactState(p,t){
 function driverStateClass(p,t){
   return t.status!=='startet'?'planned':!workNeeded(p,t)?'skipped':workDone(p,t)?'complete':p.i_gang?'working':'pending';
 }
-function driverRecord(t,p,changes,button,status,card,onSuccess,quickTeam=false){
+function driverRecord(t,p,changes,button,status,card,onSuccess,quickTeam=false,offlineQuick=false){
   return (async()=>{
     if(!profile||button.disabled||card.dataset.saving||!driverOwnTour(t.id)||driverOwnTour(t.id).status!=='startet')return false;
+    const blocked=v63ActionBlock(t.id,p.sted_id);if(blocked){status.textContent=blocked;return false;}
+    if(offlineQuick&&!admin()){
+      if(v63State.enabled===true)return v63QueueQuick(t,p,changes,button,status,card);
+      if(v63State.enabled===null){status.textContent='Kontrollerer om offline-registrering er aktiveret. Vent et øjeblik.';return false;}
+    }
+    if(navigator.onLine===false){status.textContent='Denne ændring kræver internet.';return false;}
     const uid=profile.id,latest=workFor(t.id).find(x=>x.sted_id===p.sted_id);
     if(!latest){status.textContent='Pladsen er ikke længere tildelt. Opdatér ruten.';return false;}
     button.disabled=true;card.dataset.saving='true';status.textContent='Gemmer…';status.className='driver-action-note muted';
@@ -1614,7 +1778,7 @@ function driverPlaceCard(p,t,index){
     quick=driverButton('Registrér udført',()=>{
       if(dirty||card.dataset.saving)return;const q=workFor(t.id).find(w=>w.sted_id===p.sted_id);
       if(!q||!workNeeded(q,t)||workDone(q,t))return;
-      return driverRecord(t,q,driverQuickValues(q,t),quick,status,card,undefined,!!t.ds_v40_team);
+      return driverRecord(t,q,driverQuickValues(q,t),quick,status,card,undefined,!!t.ds_v40_team,true);
     },'driver-quick');
     actions.prepend(quick);
     detail=create('details',undefined,'driver-place-details driver-manual');detail.append(create('summary','Ret registrering / GPS'));
@@ -1637,6 +1801,10 @@ function driverPlaceCard(p,t,index){
     if(quick){quick.hidden=!workNeeded(q,t)||workDone(q,t);quick.disabled=dirty||!!card.dataset.saving||!t.arbejdstype;quick.textContent=t.arbejdstype==='salt'||(t.arbejdstype==='begge'&&colleagueSnow(t,q))?'✓ Markér saltet':t.arbejdstype==='sne'||String(q.prioritet||'').toLowerCase()==='kun sne'?'✓ Markér skrabet':'✓ Markér saltet og skrabet';}
     if(salt&&!dirty){salt.checked=!!q.saltet;snow.checked=!!q.skrabet;auto.checked=!!q.auto_gps&&!!q.gps_mulig;}
     if(auto)auto.disabled=!q.gps_mulig;if(save)save.disabled=!!card.dataset.saving;
+    // Pending is never painted green and never counted as completed work on the server.
+    const pending=v63Pending(t.id,p.sted_id);
+    if(pending){badge.className='driver-compact-status v63-wait';badge.textContent=v63StatusText(pending);fullStatus.className='driver-place-badge v63-wait';fullStatus.textContent=v63StatusText(pending);if(quick){quick.hidden=false;quick.disabled=true;quick.textContent=pending.state==='conflict'?'Kræver afklaring':'Gemt i offlinekøen';}if(save)save.disabled=true;if(status){status.textContent=pending.message||v63StatusText(pending);status.className='driver-action-note v63-wait';}}
+    else if(status&&status.classList.contains('v63-wait')){status.textContent='';status.className='driver-action-note';}
   }
   update(p);
   return {card,update,setOpen};
@@ -1666,14 +1834,14 @@ function driverRefreshWork(tid){
   if(view.teamBox)teamProgressPaint(view.teamBox,t);
   view.mapInfo.textContent=ps.length+' tildelte pladser'+(missing?' · '+missing+' uden kortplacering':'');
   if(view.finishHint)view.finishHint.textContent=!ps.length?'Ingen pladser er hentet. Opdatér ruten.':stat.n-stat.done>0?(stat.n-stat.done)+' pladser mangler endnu':'Alle nødvendige pladser er registreret';
-  const next=active?ps.find(p=>workNeeded(p,t)&&!workDone(p,t)):ps[0];
+  const next=active?ps.find(p=>workNeeded(p,t)&&!workDone(p,t)&&!v63Pending(t.id,p.sted_id)):ps[0];
   const nextId=next?.sted_id||'';
   if(view.nextShortcut)view.nextShortcut.textContent=nextId?'Næste plads':t.medarbejder_id===profile.id?'Afslut':'Pladser';
   if(view.nextId!==nextId){view.nextId=nextId;view.next.replaceChildren();
     if(next){
       const body=create('div',undefined,'driver-next-body');body.append(create('span',active?'NÆSTE PLADS':'FØRSTE PLADS','driver-kicker'),create('h3',next.navn));
       const b=driverButton('Vis plads',()=>driverFocusPlace(next.sted_id,false),'driver-next-button');view.next.append(body,b);
-    }else view.next.append(create('div',active&&ps.length?'✓ Ingen resterende pladser':'Ingen pladser på ruten','driver-next-body'));
+    }else view.next.append(create('div',active&&ps.length?(v63PendingTour(t.id)?'Afventer synkronisering af lokale registreringer':'✓ Ingen resterende pladser'):'Ingen pladser på ruten','driver-next-body'));
   }
   driverUpdateList();driverPaintMap(false);
 }
@@ -1968,7 +2136,7 @@ function driverChangeMode(t){
   const d=create('details',undefined,'driver-settings'),c=create('div');d.append(create('summary','Skift arbejdsopgave'));
   const select=create('select');select.setAttribute('aria-label','Arbejdsopgave');select.append(...allowedModes(t['køretøj_id']).map(k=>new Option(modeLabel[k],k)));select.value=t.arbejdstype||'';
   const note=create('p','','driver-action-note');note.setAttribute('role','status');
-  const b=driverButton('Gem arbejdsopgave',async()=>{if(driverBusy()){note.textContent='Gem eller fortryd rettelser først.';return;}if(!select.value||select.value===t.arbejdstype)return;if(!confirm('Skift arbejdsopgave for denne tur? GPS stoppes, og du kan starte det igen.'))return;b.disabled=true;c.dataset.saving='true';const uid=profile?.id;try{if(gpsTour===t.id)await stopGPS(t.id);else {const {error}=await db.rpc('ds_gps_kontrol',{p_tildeling_id:t.id,p_aktiv:false});if(error)throw error;}if(profile?.id!==uid)return;const {error}=await db.rpc('ds_vaelg_arbejde',{p_tildeling_id:t.id,p_arbejde:select.value});if(error)throw error;delete c.dataset.saving;await refresh();}catch(e){note.textContent=fail(e);}finally{b.disabled=false;delete c.dataset.saving;}});
+  const b=driverButton('Gem arbejdsopgave',async()=>{if(v63Mine())await v63Reload();const block=v63ActionBlock(t.id);if(block||navigator.onLine===false){note.textContent=block||'Skift af arbejdsopgave kræver internet.';return;}if(driverBusy()){note.textContent='Gem eller fortryd rettelser først.';return;}if(!select.value||select.value===t.arbejdstype)return;if(!confirm('Skift arbejdsopgave for denne tur? GPS stoppes, og du kan starte det igen.'))return;b.disabled=true;c.dataset.saving='true';const uid=profile?.id;try{if(gpsTour===t.id)await stopGPS(t.id);else {const {error}=await db.rpc('ds_gps_kontrol',{p_tildeling_id:t.id,p_aktiv:false});if(error)throw error;}if(profile?.id!==uid)return;const {error}=await db.rpc('ds_vaelg_arbejde',{p_tildeling_id:t.id,p_arbejde:select.value});if(error)throw error;delete c.dataset.saving;await refresh();}catch(e){note.textContent=fail(e);}finally{b.disabled=false;delete c.dataset.saving;}});
   c.append(select,b,note);d.append(c);return d;
 }
 function renderWorker(){
@@ -2024,6 +2192,9 @@ function renderWorker(){
       const fields=statsFinishFields(t);
       const finish=driverButton('Afslut rute',async()=>{
         if(statsFinishBusy.has(t.id))return;
+        if(v63Mine())await v63Reload();
+        if(statsFinishBusy.has(t.id))return;
+        const block=v63ActionBlock(t.id);if(block||navigator.onLine===false){fields.err.textContent=block||'Turen skal afsluttes med internet.';return;}
         if(driverBusy()){fields.err.textContent='Gem eller fortryd dine rettelser først.';return;}
         const active=driverOwnTour(t.id);if(!active||active.status!=='startet')return;
         let saltKg,manualKm;
@@ -5489,7 +5660,7 @@ $('pushDisable').onclick=async()=>{
   catch(e){pushStatus('Kunne ikke bekræfte afmelding: '+fail(e),true);}
   finally{$('pushDisable').disabled=false;$('pushEnable').disabled=false;}
 };
-$('logout').onclick=async()=>{if(gpsTour)await stopGPS(gpsTour);if(!await ownTracksLogout())return;try{await disablePush();}catch(e){if(!confirm('Kunne ikke bekræfte afmelding af telefonbeskeder. Log ud alligevel?'))return;}try{await db.auth.signOut({scope:'local'});}finally{lockScreen();location.replace(location.pathname);}};
+$('logout').onclick=async()=>{if(v63Mine()){await v63Reload();if(v63State.records.length&&!confirm('Der er lokale registreringer på denne telefon. De bliver liggende og skal synkroniseres med samme konto senere. Log ud alligevel?'))return;}if(gpsTour)await stopGPS(gpsTour);if(!await ownTracksLogout())return;try{await disablePush();}catch(e){if(!confirm('Kunne ikke bekræfte afmelding af telefonbeskeder. Log ud alligevel?'))return;}try{await db.auth.signOut({scope:'local'});}finally{lockScreen();location.replace(location.pathname);}};
 $('driverSettingsToggle').onclick=()=>{const p=document.querySelector('.push-settings'),open=p.classList.toggle('driver-settings-open');$('driverSettingsToggle').setAttribute('aria-expanded',String(open));};
 $('refreshWorker').onclick=()=>{if(driverBusy()){$('workerMsg').textContent='Gem eller fortryd din registrering først.';return;}refresh();};
 $('refreshAssignments').onclick=()=>refresh();
@@ -5723,7 +5894,7 @@ function v50ProblemPanel(t,p,card){
  d.append(create('summary','⚠ Indberet problem (kun ved behov)'),v50Field('Problemtype',cat),v50Field('Beskrivelse',note),v50Field('Foto af problemet (valgfrit)',file),button,v50Button('Annullér problemkladde',()=>{if(card.dataset.saving)return;cat.value='';note.value='';file.value='';delete card.dataset.v50IssueDirty;status.textContent='';d.open=false;}),status);return d;
 }
 function v50UndoButton(t,p,card,status){
- return v50Button('Fortryd seneste registrering',async()=>{if(card.dataset.saving||card.dataset.unsaved||card.dataset.v50IssueDirty)return;if(!confirm('Fortryd seneste behandling på '+p.navn+'? Automatisk GPS slås fra for pladsen, så rettelsen ikke straks overskrives.'))return;const uid=profile?.id;card.dataset.saving='true';try{await v50Rpc('ds_v50_fortryd',{p_tur:t.id,p_sted:p.sted_id});if(profile?.id===uid){status.textContent='Seneste registrering er fortrudt.';await updateWork(t.id);}}catch(e){if(profile?.id===uid)status.textContent=fail(e);}finally{delete card.dataset.saving;if(profile?.id===uid)driverRefreshWork(t.id);}});
+ return v50Button('Fortryd seneste registrering',async()=>{if(card.dataset.saving||card.dataset.unsaved||card.dataset.v50IssueDirty)return;if(v63ActionBlock(t.id,p.sted_id)||navigator.onLine===false){status.textContent=v63ActionBlock(t.id,p.sted_id)||'Fortryd kræver internet.';return;}if(!confirm('Fortryd seneste behandling på '+p.navn+'? Automatisk GPS slås fra for pladsen, så rettelsen ikke straks overskrives.'))return;const uid=profile?.id;card.dataset.saving='true';try{await v50Rpc('ds_v50_fortryd',{p_tur:t.id,p_sted:p.sted_id});if(profile?.id===uid){status.textContent='Seneste registrering er fortrudt.';await updateWork(t.id);}}catch(e){if(profile?.id===uid)status.textContent=fail(e);}finally{delete card.dataset.saving;if(profile?.id===uid)driverRefreshWork(t.id);}});
 }
 function v50IssuePaint(){
  const list=$('v50IssuesList');list.replaceChildren();let visible=v50.issues.filter(p=>$('v50ShowResolved').checked||!p.loest_tid);v50Text('v50IssueCount',String(v50.issues.filter(p=>!p.loest_tid).length));
@@ -6256,8 +6427,10 @@ try{
   db=supabase.createClient(SUPABASE_URL,KEY);
   window.setInterval(()=>{if(profile&&!document.hidden)checkEmployeeProfile();},30000);
   $('v62RetryLogin').onclick=()=>{if(!$('loginUsername').value&&!$('loginPassword').value)v62RetryExistingSession();else $('loginMsg').textContent='Brug Log ind for en ny konto, eller ryd felterne og prøv forbindelsen igen.';};
-  window.addEventListener('offline',v62PaintConnection);
-  window.addEventListener('online',()=>{v62PaintConnection();if(profile&&!document.hidden)void checkEmployeeProfile();else if(!document.hidden)v62RetryExistingSession();});
+  window.addEventListener('offline',()=>{v62PaintConnection();v63Paint();});
+  window.addEventListener('online',()=>{v62PaintConnection();v63Paint();if(profile&&!document.hidden){void checkEmployeeProfile();void v63Tick(true);}else if(!document.hidden)v62RetryExistingSession();});
+  window.setInterval(()=>{if(profile&&!document.hidden)void v63Tick();},15000);
+  document.addEventListener('visibilitychange',()=>{if(profile&&!document.hidden)void v63Tick(true);});
   window.setInterval(()=>{if(v62RetryPending&&!document.hidden)v62RetryExistingSession();},20000);
   v62PaintConnection();
   document.addEventListener('visibilitychange',()=>{if(!document.hidden&&profile)checkEmployeeProfile();});
