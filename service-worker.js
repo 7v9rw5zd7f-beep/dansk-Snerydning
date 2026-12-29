@@ -1,6 +1,6 @@
 /* Dansk-Snerydning V59 — almindelig Web Push med valgfri lokal rutestemme. Ingen privat data/sessioner caches. */
-/* V65: cache only the static emergency document, never online app/API/auth responses. */
-const DS_EMERGENCY_CACHE='ds-v65-emergency-shell-1';
+/* V66: cache only the static emergency document, never online app/API/auth responses. */
+const DS_EMERGENCY_CACHE='ds-v66-emergency-shell-1';
 const dsOfflineURL=()=>new URL('offline.html',self.registration.scope).href;
 const dsOfflineCanonical=()=>new URL('offline',self.registration.scope).href;
 self.addEventListener('install',event=>event.waitUntil((async()=>{
@@ -9,13 +9,13 @@ self.addEventListener('install',event=>event.waitUntil((async()=>{
   if(![dsOfflineURL(),dsOfflineCanonical()].includes(res.url))throw Error('Uventet adresse for nødvisningen.');
   if(!res.ok||!(res.headers.get('content-type')||'').includes('text/html'))throw Error('Nødvisning mangler.');
   const page=await res.text();
-  if(!page.includes('DS-V65-EMERGENCY-1')||page.length>250000)throw Error('Forkert nødvisning.');
+  if(!page.includes('DS-V66-EMERGENCY-1')||page.length>250000)throw Error('Forkert nødvisning.');
   const cache=await caches.open(DS_EMERGENCY_CACHE);
-  await cache.put(dsOfflineURL(),new Response(page,{status:200,headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store','X-DS-NOEDDRIFT':'65','X-Content-Type-Options':'nosniff'}}));
+  await cache.put(dsOfflineURL(),new Response(page,{status:200,headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store','X-DS-NOEDDRIFT':'66','X-Content-Type-Options':'nosniff'}}));
   await self.skipWaiting();
 })()));
 self.addEventListener('activate',event=>event.waitUntil((async()=>{
-  for(const name of await caches.keys())if((name.startsWith('ds-v64-emergency-shell-')||name.startsWith('ds-v65-emergency-shell-'))&&name!==DS_EMERGENCY_CACHE)await caches.delete(name);
+  for(const name of await caches.keys())if((name.startsWith('ds-v64-emergency-shell-')||name.startsWith('ds-v65-emergency-shell-')||name.startsWith('ds-v66-emergency-shell-'))&&name!==DS_EMERGENCY_CACHE)await caches.delete(name);
   await self.clients.claim();
 })()));
 self.addEventListener('message',event=>{
@@ -29,13 +29,13 @@ self.addEventListener('fetch',event=>{
   const request=event.request,u=new URL(request.url),scope=new URL(self.registration.scope);
   // The app tests this exact static-cache endpoint through its actual controlling worker.
   // Never send a success response unless the authenticated version of the static shell is cached.
-  if(request.method==='GET'&&u.origin===scope.origin&&u.pathname===new URL('offline.html',scope).pathname&&u.search==='?ds-v651-ready=1'){
+  if(request.method==='GET'&&u.origin===scope.origin&&u.pathname===new URL('offline.html',scope).pathname&&u.search==='?ds-v66-ready=1'){
     event.respondWith((async()=>{
       try{
         const cache=await caches.open(DS_EMERGENCY_CACHE),res=await cache.match(dsOfflineURL());
-        const ready=!!(res?.ok&&res.headers.get('X-DS-NOEDDRIFT')==='65');
-        return new Response(JSON.stringify({version:651,ready}),{status:ready?200:503,headers:{'Content-Type':'application/json','Cache-Control':'no-store','X-DS-READY-PROBE':'651'}});
-      }catch{return new Response(JSON.stringify({version:651,ready:false}),{status:503,headers:{'Content-Type':'application/json','Cache-Control':'no-store','X-DS-READY-PROBE':'651'}});}
+        const ready=!!(res?.ok&&res.headers.get('X-DS-NOEDDRIFT')==='66');
+        return new Response(JSON.stringify({version:66,ready}),{status:ready?200:503,headers:{'Content-Type':'application/json','Cache-Control':'no-store','X-DS-READY-PROBE':'66'}});
+      }catch{return new Response(JSON.stringify({version:66,ready:false}),{status:503,headers:{'Content-Type':'application/json','Cache-Control':'no-store','X-DS-READY-PROBE':'66'}});}
     })());return;
   }
   if(request.method!=='GET'||request.mode!=='navigate'||u.origin!==scope.origin||u.search)return;
