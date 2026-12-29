@@ -646,6 +646,51 @@ button{font-weight:650;transition:box-shadow .15s,filter .15s;background-image:l
 .v57-next-protected{border:1px solid #bfdaef;border-radius:13px;background:#eef6ff;padding:13px}
 .v57-next-protected h3{margin:0 0 6px}
 .v57-next-protected button{margin:4px 0 0}
+
+/* V58 – responsivt layout i fuld bredde; eksisterende menuer og data bevares. */
+:root { --v58-gutter:clamp(10px,1.5vw,28px); }
+html { min-height:100%; }
+body { min-height:100vh; min-height:100dvh; }
+main { width:100%; max-width:none; min-width:0; margin-inline:0; padding-inline:var(--v58-gutter); }
+body.driver-account>main { width:100%; max-width:none; padding-inline:var(--v58-gutter); }
+main>section, .page, #driverAccountPanel, #workerList { min-width:0; }
+.grid>*, .route-columns>*, .review-layout>*, .billing-layout>*, .v51-layout>*, .overview-route-grid>*, .overview-idle-grid>*, .live-driver-grid>*, .stats-filters>*, .stats-kpis>* { min-width:0; }
+input, select, textarea { min-width:0; max-width:100%; }
+.map-box,.live-map,.road-map,.driver-map,.v51-map,.v50-track-map { width:100%; max-width:100%; }
+/* Store kort følger både vinduets højde og bredde; mindre kort beholder egne proportioner. */
+#overviewFleetMap,#allMap,#fleetMap { height:clamp(320px,64vh,1050px); height:clamp(320px,64dvh,1050px); }
+.driver-account #fleetMap { height:clamp(320px,64vh,1050px); height:clamp(320px,64dvh,1050px); }
+#reviewMap,#assignRoadMap,#v51Map,.driver-map { height:clamp(300px,50vh,820px); height:clamp(300px,50dvh,820px); }
+#v51Map { max-height:none; }
+.v50-table,.v51-scroll { min-width:0; max-width:100%; overflow-x:auto; }
+@media (min-width:1000px) {
+  body.v56-admin { --v56-sidebar:clamp(210px,13vw,260px); }
+  body.v56-admin>main { width:calc(100% - var(--v56-sidebar)); max-width:none; margin:0 0 0 var(--v56-sidebar); padding-inline:var(--v58-gutter); }
+  body.v56-admin>header { margin-left:var(--v56-sidebar); padding-inline:var(--v58-gutter); }
+  body.driver-account .driver-bottom-nav { max-width:none; padding-inline:var(--v58-gutter); }
+}
+/* Ved en smal desktopvisning skal sidepanelet ikke presse redigeringsfelterne sammen. */
+@media (min-width:1000px) and (max-width:1180px) {
+  body.v56-admin .review-layout,body.v56-admin .billing-layout,body.v56-admin .v51-layout { grid-template-columns:minmax(0,1fr); }
+  body.v56-admin .v51-total { position:static; }
+}
+@media (max-width:999px) {
+  main,body.driver-account>main { padding-inline:max(10px,env(safe-area-inset-left,0px)) max(10px,env(safe-area-inset-right,0px)); }
+  #overviewFleetMap,#allMap,#fleetMap,body.driver-account #fleetMap { height:clamp(260px,54vh,660px); height:clamp(260px,54dvh,660px); }
+  #reviewMap,#assignRoadMap,#v51Map,.driver-map { height:clamp(240px,45vh,580px); height:clamp(240px,45dvh,580px); }
+  body.driver-account .driver-bottom-nav, .driver-workspace-open.driver-has-tour #worker .driver-bottom-nav { max-width:none; }
+}
+@media (max-width:480px) {
+  main,body.driver-account>main { padding-inline:max(8px,env(safe-area-inset-left,0px)) max(8px,env(safe-area-inset-right,0px)); }
+  section.page { padding:clamp(10px,3vw,14px); }
+  .tile { min-width:0; padding:12px; overflow-wrap:anywhere; }
+  .tile strong { font-size:clamp(22px,6vw,30px); }
+  .assign-date-grid { grid-template-columns:minmax(0,1fr); }
+  .v51-kpi,.live-stat,.stats-kpi { min-width:0; overflow-wrap:anywhere; }
+}
+@media (orientation:landscape) and (max-height:520px) {
+  #overviewFleetMap,#allMap,#fleetMap,body.driver-account #fleetMap,#reviewMap,#assignRoadMap,#v51Map,.driver-map { height:clamp(210px,68vh,360px); height:clamp(210px,68dvh,360px); min-height:0; }
+}
 </style><header><b>❄ Dansk-Snerydning ApS</b><div>Vintertjeneste · Driftsplatform</div></header><main>
 <section id="login" class="login"><div class="v47-login-photo" role="img" aria-label="Traktor i vintertjeneste om natten"></div><div class="v47-login-content"><div class="v47-login-kicker">Vintertjeneste · Driftsplatform</div><h1>Velkommen tilbage</h1><p class="v47-login-intro">Log ind for at se dine ruter og dagens opgaver.</p><form id="loginForm" method="post" onsubmit="return false"><fieldset id="loginFields" disabled style="border:0;padding:0;margin:0;min-width:0"><label>Brugernavn<input id="loginUsername" autocomplete="username" required></label><label>Adgangskode<input id="loginPassword" type="password" autocomplete="current-password" required></label><button type="submit">Log ind</button></fieldset></form><p id="loginMsg" class="error" role="alert">Indlæser login…</p></div></section>
 <section id="recovery" class="login" hidden><h1>Vælg ny adgangskode</h1><form id="recoveryForm" method="post" onsubmit="return false"><label>Ny adgangskode<input id="newPassword" type="password" autocomplete="new-password" minlength="12" required></label><label>Gentag adgangskode<input id="repeatPassword" type="password" autocomplete="new-password" minlength="12" required></label><button type="submit">Gem adgangskode</button><button type="button" class="secondary" id="cancelRecovery">Annuller</button></form><p id="recoveryMsg" class="error" role="alert"></p></section>
@@ -958,7 +1003,7 @@ button{font-weight:650;transition:box-shadow .15s,filter .15s;background-image:l
 <section class="page" id="places" hidden><div class="split"><h2>Steder</h2><button type="button" class="secondary" data-page="driveHub">← Kørsel</button></div><details class="group-manager"><summary>Administrér faktureringsgrupper</summary>
  <form id="placeGroupForm" method="post" onsubmit="return false"><label>Opret eller redigér<select id="placeGroupEdit"></select></label><label>Navn<input id="placeGroupName" maxlength="100" placeholder="F.eks. nyt firma" required></label><button type="submit" id="placeGroupSave">Gem gruppe</button></form>
  <p class="muted" id="placeGroupNote"></p></details><form id="placeForm" method="post" onsubmit="return false"><label>Navn<input name="navn" required></label><label>Adresse<input name="adresse"></label><label>Fast rute<select name="rute_id" id="routeSelect" required></select></label><label>Prioritet<select name="prioritet"><option>Lav</option><option>Høj</option><option>VIP</option><option>Spare</option><option>Kun sne</option></select></label><label>Noter<input name="noter"></label><label>Faktureringsgruppe<select name="ds_faktureringsgruppe_id" id="newPlaceGroup"></select></label><button>Opret sted</button></form><div class="place-search"><label>Søg efter pladser<input id="placeSearch" type="search" placeholder="Navn, adresse, rute eller prioritet" autocomplete="off"></label><label>Vis pladser fra<select id="placeGroupFilter"></select></label><p class="muted" id="placeSearchCount" role="status"></p></div>
- <div class="group-panel" id="placeGroupBulk"><h3>Tildel gruppe til eksisterende pladser</h3><div class="group-selected-tools"><button type="button" class="secondary" id="placeGroupSelectAll">Vælg viste pladser</button><button type="button" class="secondary" id="placeGroupClear">Fjern valg</button><strong id="placeGroupCount"></strong></div><div class="group-controls"><label>Faktureringsgruppe<select id="placeGroupBulkChoice"></select></label><button type="button" id="placeGroupBulkSave">Gem for valgte</button></div><p id="placeGroupStatus" role="status" aria-live="polite"></p></div><div id="placeList"></div></section></div><footer>Dansk-Snerydning ApS · Ruter, pladsgennemgang og GPS, driftsoverblik og fakturering · V57</footer></main><script>
+ <div class="group-panel" id="placeGroupBulk"><h3>Tildel gruppe til eksisterende pladser</h3><div class="group-selected-tools"><button type="button" class="secondary" id="placeGroupSelectAll">Vælg viste pladser</button><button type="button" class="secondary" id="placeGroupClear">Fjern valg</button><strong id="placeGroupCount"></strong></div><div class="group-controls"><label>Faktureringsgruppe<select id="placeGroupBulkChoice"></select></label><button type="button" id="placeGroupBulkSave">Gem for valgte</button></div><p id="placeGroupStatus" role="status" aria-live="polite"></p></div><div id="placeList"></div></section></div><footer>Dansk-Snerydning ApS · Ruter, pladsgennemgang og GPS, driftsoverblik og fakturering · V58</footer></main><script>
 "use strict";
 const SUPABASE_URL = "https://nqssabmjjseuheqxnwnx.supabase.co";
 const KEY = "sb_publishable_99N9ap4zf13_b55Y7tAHBQ_C0TIQwrm";
