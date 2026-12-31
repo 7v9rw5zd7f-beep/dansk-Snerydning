@@ -857,8 +857,12 @@ details[open]>.v75-summary .v75-summary-action::after{content:'  ⌄'}
 <section id="recovery" class="login" hidden><h1>Vælg ny adgangskode</h1><form id="recoveryForm" method="post" onsubmit="return false"><label>Ny adgangskode<input id="newPassword" type="password" autocomplete="new-password" minlength="12" required></label><label>Gentag adgangskode<input id="repeatPassword" type="password" autocomplete="new-password" minlength="12" required></label><button type="submit">Gem adgangskode</button><button type="button" class="secondary" id="cancelRecovery">Annuller</button></form><p id="recoveryMsg" class="error" role="alert"></p></section>
 <div id="app" hidden><section id="v63OfflinePanel" aria-label="Offline-registreringer" hidden></section>
 <dialog id="v60PushPrompt" class="v60-permission" aria-labelledby="v60PushTitle" aria-describedby="v60PushText"><h2 id="v60PushTitle">Få besked om dine ruter</h2><p id="v60PushText">Slå beskeder til, så du får en telefonbesked, når en tur er klar.</p><div class="v60-permission-actions"><button type="button" id="v60PushAllow">Aktivér beskeder</button><button type="button" id="v60PushLater" class="secondary">Ikke nu</button></div></dialog><section id="driverAccountPanel"><button type="button" class="secondary" id="v71Back" aria-label="Tilbage i appen" hidden>← Tilbage</button><b id="who"></b><button id="logout">Log ud</button><button type="button" id="driverSettingsToggle" hidden aria-expanded="false">Beskeder</button><div class="push-settings"><button type="button" class="secondary" id="pushEnable">Aktivér beskeder</button><button type="button" class="secondary" id="pushTest" hidden>Test telefonbesked</button><button type="button" class="secondary" id="pushDisable" hidden>Slå beskeder fra</button><p class="muted" id="pushStatus" role="status"></p><div class="v59-sound-settings" hidden><strong>Sjov rutebesked</strong><div><button type="button" class="secondary" id="v59SoundPreview">▶ Test sjov lyd</button><button type="button" class="secondary" id="v59SoundToggle" aria-pressed="true">Slå sjov lyd fra</button></div><p class="muted" id="v59SoundStatus" role="status">Tryk Test sjov lyd for at gøre stemmen klar.</p><small>Ved låst skærm beholdes telefonens normale beskedlyd, hvis appen ikke kan afspille stemmen.</small></div></div><nav id="nav" hidden><button data-page="overview">Overblik</button><button data-page="adminHub">Administration</button><button data-page="driveHub">Kørsel</button><button data-page="assignments">Tildel ruter</button><button data-page="worker">Mine ruter</button><button data-page="livePage">Live-kort</button><button data-page="historyPage">Kørte ruter</button><button data-page="billingPage">Fakturering</button><button data-page="quotePage">Prisberegner</button><button data-page="statsPage">Statistik</button><button data-page="contactsPage">Kontakter</button><button type="button" id="v56MoreNav" aria-expanded="false">Mere</button></nav><nav id="workerNav" hidden><button data-page="worker">Mine ruter</button><button data-page="livePage">Live-kort</button><button data-page="contactsPage">Medarbejdere</button></nav><p id="msg" class="error" role="alert"></p></section>
-<section class="page" id="worker" hidden><div class="split driver-page-head"><h2>Mine ruter</h2><button id="refreshWorker" type="button" class="secondary">Opdater</button></div><p id="workerMsg" role="status"></p><details id="v76OwnTracks" class="v76-setup" hidden aria-label="Personlig OwnTracks-opsætning"><summary class="v75-summary"><span>Min GPS-opsætning</span><span class="v75-summary-action">OwnTracks</span></summary><div class="v76-setup-body">
+<section class="page" id="worker" hidden><div class="split driver-page-head"><h2>Mine ruter</h2><button id="refreshWorker" type="button" class="secondary">Opdater</button></div><p id="workerMsg" role="status"></p><div id="v772ShortcutNotice" class="gps-panel" hidden><p id="v772ShortcutMessage" role="status"></p><button id="v772ShortcutRetry" type="button" class="secondary">Kør genvejen igen</button><button id="v772ShortcutDismiss" type="button" class="secondary">Luk besked</button></div><details id="v76OwnTracks" class="v76-setup" hidden aria-label="Personlig OwnTracks-opsætning"><summary class="v75-summary"><span>Min GPS-opsætning</span><span class="v75-summary-action">OwnTracks</span></summary><div class="v76-setup-body">
 <p id="v76KeyStatus" role="status">Åbn for at kontrollere din personlige GPS-nøgle.</p><p class="muted">Har du allerede OwnTracks? Behold din personlige nøgle. Sæt locatorDisplacement til 200 og locatorInterval til 5 under Expert Mode i OwnTracks, når du holder stille. Kontrollér HTTP og Bevægelse.</p>
+<details id="v772ShortcutSetup" hidden><summary>Automatisk start og stop på iPhone</summary>
+<p class="muted">Opret én gang de to genveje DS-GPS-Start (Bevægelse) og DS-GPS-Stop (Stille) med handlingen Skift overvågningstilstand i Apples Genveje. Tillad Intent Control i OwnTracks og indsæt kun din Intent Auth Key i dine egne genveje. Test begge genveje, mens du holder stille og ikke er på tur. Du behøver ikke dele nøglen med hjemmesiden.</p>
+<label class="driver-checkbox"><input type="checkbox" id="v772ShortcutEnabled"><span>Begge genveje virker på denne iPhone – brug dem ved mine ture</span></label>
+<p id="v772SetupStatus" role="status" class="muted"></p><div><button id="v772ManualStart" type="button" class="secondary" disabled>Kør startgenvej</button><button id="v772ManualStop" type="button" class="secondary" disabled>Kør stopgenvej</button></div></details>
 <button type="button" class="secondary" id="v76KeyRefresh" hidden>Opdater status</button>
 <button type="button" id="v76KeyCreate" hidden>Opret min personlige GPS-nøgle</button>
 <button type="button" class="secondary" id="v76KeyReplace" hidden>Udskift min GPS-nøgle</button>
@@ -3010,7 +3014,7 @@ async function driverReadShared(){
 
 // V37: OwnTracks uses one revocable key per employee. Raw keys are never cached.
 let ownTracksState=null,ownTracksError='',ownTracksEpoch=0,ownTracksBusy=false,ownTracksActionBusy=false;
-function resetOwnTracks(){ownTracksEpoch++;ownTracksState=null;ownTracksError='';ownTracksBusy=false;ownTracksActionBusy=false;}
+function resetOwnTracks(){ownTracksEpoch++;ownTracksState=null;ownTracksError='';ownTracksBusy=false;ownTracksActionBusy=false;v772ShortcutPending=null;v772Paint();}
 function ownTracksEmployeePanel(e){
   const detail=create('details',undefined,'owntracks-admin'),summary=create('summary','Baggrunds-GPS (OwnTracks)'),status=create('p','Åbn for at kontrollere GPS-nøglen.','muted'),fields=create('div');
   const get=driverButton('Opret / udskift GPS-nøgle',()=>change(true)),revoke=driverButton('Fjern GPS-adgang',()=>change(false)),allow=driverButton('Tillad selvbetjening',async()=>{
@@ -3069,6 +3073,7 @@ function v76Reset(){
  v76ClearKey();v76KeyOwner=null;$('v76OwnTracks').open=false;$('v76OwnTracks').hidden=true;
 }
 function v76SyncPanel(){
+ v772Paint();
  const panel=$('v76OwnTracks');
  if(!v76OwnView()){if(!panel.hidden||panel.open||v76KeySecret)v76Reset();return;}
  if(v76KeyOwner!==profile.id){v76Reset();v76KeyOwner=profile.id;}
@@ -3165,6 +3170,73 @@ $('v76KeyDownload').onclick=v76DownloadKey;
 $('v76KeyCopy').onclick=v76CopyKey;
 $('v76KeyDone').onclick=()=>{v76ClearKey();$('v76OwnTracks').open=false;};
 
+/* V77.2 – optional iOS Shortcuts, per own account and device. No auth keys in the browser.
+   Call only after a confirmed own-tour GPS start/stop or confirmed tour finish.
+   iOS may require an explicit tap or confirmation; never claim the local mode changed. */
+let v772ShortcutPending=null;
+const v772ShortcutName=active=>active?'DS-GPS-Start':'DS-GPS-Stop';
+function v772IOS(){
+  const ua=navigator.userAgent||'';
+  return /iPhone|iPad|iPod/i.test(ua)||(/Macintosh/i.test(ua)&&navigator.maxTouchPoints>1);
+}
+function v772Enabled(uid=profile?.id){
+  if(!uid||!v772IOS())return false;
+  try{return localStorage.getItem('ds-v772-shortcuts:'+uid)==='1';}catch{return false;}
+}
+function v772OwnActive(){
+  return profile?driverOpenTours().filter(t=>t.status==='startet'):[];
+}
+function v772CanUse(p){
+  if(!p||!profile||profile.id!==p.uid||currentPage!=='worker'||!v772Enabled(p.uid))return false;
+  const tours=v772OwnActive();
+  if(p.active)return tours.some(t=>t.id===p.tid)&&ownTracksState?.active===true&&ownTracksState.tildeling_id===p.tid;
+  return !tours.some(t=>t.id!==p.tid);
+}
+function v772Paint(){
+  const ownView=v76OwnView(),ios=v772IOS(),enabled=v772Enabled();
+  $('v772ShortcutSetup').hidden=!(ownView&&ios);
+  $('v772ShortcutEnabled').checked=enabled;
+  const state=ownTracksState,tours=v772OwnActive(),active=tours.find(t=>t.id===state?.tildeling_id);
+  $('v772ManualStart').disabled=!(ownView&&enabled&&active&&state?.active===true);
+  $('v772ManualStop').disabled=!(ownView&&enabled&&(!tours.length||(active&&state?.active===false&&tours.every(t=>t.id===active.id))));
+  $('v772SetupStatus').textContent=enabled?'Genveje slået til på denne iPhone. Hvis iOS spørger om at åbne Genveje, så godkend, og vend derefter tilbage til ruten.':'Kun på denne iPhone og denne konto. Uden genveje fungerer almindelig OwnTracks-opsætning som før.';
+  const p=v772ShortcutPending,visible=v772CanUse(p);
+  $('v772ShortcutNotice').hidden=!visible;
+  if(visible)$('v772ShortcutMessage').textContent=p.active?'GPS er aktiveret i systemet. Kontrollér Bevægelse i OwnTracks. Hvis iPhone ikke åbnede genvejen, kan du prøve igen.':'GPS er stoppet i systemet. Kontrollér Stille i OwnTracks. Hvis iPhone ikke åbnede genvejen, kan du prøve igen.';
+  else $('v772ShortcutMessage').textContent='';
+}
+function v772Launch(p){
+  if(!v772CanUse(p))return false;
+  v772ShortcutPending=p;v772Paint();
+  if(document.hidden)return false;
+  try{window.location.href='shortcuts://run-shortcut?name='+encodeURIComponent(v772ShortcutName(p.active));return true;}catch{return false;}
+}
+function v772AfterControl(tid,uid,active){
+  // The caller has already checked that this is the current user's own tour and the server write succeeded.
+  if(profile?.id!==uid)return false;
+  return v772Launch({uid,tid,active:!!active});
+}
+$('v772ShortcutEnabled').onchange=()=>{
+  if(!v76OwnView()||!v772IOS())return;
+  const el=$('v772ShortcutEnabled'),uid=profile.id,wanted=el.checked;
+  try{if(wanted)localStorage.setItem('ds-v772-shortcuts:'+uid,'1');else{localStorage.removeItem('ds-v772-shortcuts:'+uid);v772ShortcutPending=null;}}catch{}
+  v772Paint();
+  if(wanted!==v772Enabled(uid))$('v772SetupStatus').textContent='Kunne ikke gemme indstillingen på denne iPhone.';
+};
+$('v772ShortcutRetry').onclick=()=>v772Launch(v772ShortcutPending);
+$('v772ShortcutDismiss').onclick=()=>{v772ShortcutPending=null;v772Paint();};
+$('v772ManualStart').onclick=()=>{
+  if(!v76OwnView()||!v772Enabled())return;
+  const st=ownTracksState,t=driverOwnTour(st?.tildeling_id);
+  if(st?.active===true&&t?.status==='startet')v772AfterControl(t.id,profile.id,true);
+};
+$('v772ManualStop').onclick=()=>{
+  if(!v76OwnView()||!v772Enabled())return;
+  const tours=v772OwnActive(),st=ownTracksState;
+  if(!tours.length)v772AfterControl(null,profile.id,false);
+  else if(st?.active===false&&tours.every(t=>t.id===st.tildeling_id))v772AfterControl(st.tildeling_id,profile.id,false);
+};
+
 /* V67 GPS: status only. Manual registration uses the existing confirmed V66 actions. */
 let v67ReadBusy=false,v67GpsEpoch=0;
 function v67GpsPanel(t){
@@ -3230,7 +3302,7 @@ function ownTracksPaint(){
       else if(browserStart){browserStart.hidden=gpsTour===tid;if(browserStop)browserStop.hidden=gpsTour!==tid;if(browserLabel){browserLabel.textContent=gpsTour===tid?gpsStatusText:gpsTour?'GPS er aktiv på en anden af dine ture.':'GPS i browser er ikke aktiv.';browserLabel.dataset.gpsQuality=gpsTour===tid?(typeof gpsQuality==='string'?gpsQuality:''):'';}}
     }
   }
-  v75PaintGps();
+  v75PaintGps();v772Paint();
 }
 async function ownTracksReadStatus(){
   if(!profile||currentPage!=='worker'||document.hidden||ownTracksBusy||ownTracksActionBusy)return;
@@ -3248,7 +3320,7 @@ async function ownTracksReadStatus(){
 async function ownTracksControl(tid,active,auto,explicitStart=false){
   const t=driverOwnTour(tid);if(!t||t.status!=='startet'||ownTracksActionBusy||driverBusy())return;
   if(active&&!explicitStart&&!confirm('Start OwnTracks under denne tur? Positioner deles på live-kortet, og der måles kilometer.'+(auto?' Godkendte områder kan blive registreret automatisk.':' Automatisk registrering er slået fra.')))return;
-  const uid=profile.id;ownTracksEpoch++;ownTracksBusy=false;ownTracksActionBusy=true;ownTracksError='';ownTracksPaint();
+  const uid=profile.id;let changed=false;ownTracksEpoch++;ownTracksBusy=false;ownTracksActionBusy=true;ownTracksError='';ownTracksPaint();
   // Stop local browser watch first, to prevent a late browser error from stopping the external GPS.
   if(active&&gpsTour===tid)clearLocalGps();
   try{
@@ -3256,9 +3328,12 @@ async function ownTracksControl(tid,active,auto,explicitStart=false){
     if(profile?.id!==uid)return;
     if(active&&gpsTour)clearLocalGps();
     ownTracksState={tildeling_id:tid,enabled:true,active,auto:active&&auto};ownTracksPaint();driverGPSUpdate();
+    changed=true;
     $('workerMsg').textContent=active?'Baggrunds-GPS startet. Åbn OwnTracks i Move-tilstand.':'Baggrunds-GPS stoppet. Sæt OwnTracks i Quiet-tilstand.';
   }catch(e){if(profile?.id===uid)$('workerMsg').textContent='OwnTracks: '+fail(e);}
   finally{if(profile?.id===uid){ownTracksActionBusy=false;ownTracksPaint();ownTracksReadStatus();}}
+  if(changed&&!explicitStart)v772AfterControl(tid,uid,active);
+  return changed;
 }
 function ownTracksDriverPanel(t){
   const panel=create('div',undefined,'owntracks-driver');panel.dataset.owntracksTour=t.id;
@@ -3304,15 +3379,16 @@ function v75OwnActiveView(){
 }
 async function v75AfterStart(tid,method,emergency,uid){
  if(profile?.id!==uid||!driverOwnTour(tid)||driverOwnTour(tid).status!=='startet')return;
+ let ownTracksStarted=false;
  if(method==='owntracks'||method==='position'){
-  await ownTracksControl(tid,true,method==='owntracks',true);
+  ownTracksStarted=await ownTracksControl(tid,true,method==='owntracks',true)===true;
   if(profile?.id!==uid)return;
   if(ownTracksState?.tildeling_id!==tid||!ownTracksState.active){
    v75GpsExpanded.add(tid);
    for(const box of document.querySelectorAll('[data-v75-gps]'))if(box.dataset.gpsTour===tid)box.open=true;
   }
  }else if(method==='browser')await beginGPS(tid);
- if(profile?.id!==uid||!emergency||!v75OwnActiveView())return;
+ if(profile?.id!==uid||!emergency||!v75OwnActiveView())return ownTracksStarted;
  // A stored personal passkey permits preparation without re-entering the PIN.
  // First-time enrollment always requires the user's explicit interaction.
  if(v63State.enabled===true&&v66Ready(v64State.config)&&!v65Block()){
@@ -3320,6 +3396,7 @@ async function v75AfterStart(tid,method,emergency,uid){
  }else if(v63State.enabled===true){
   v64Paint();$('v64Panel').open=true;$('v64Prepare').open=true;
  }else if(v63State.enabled===null){void v63Tick(true);}
+ return ownTracksStarted;
 }
 function driverGPSPanel(t){
   const c=create('details',undefined,'driver-gps v75-gps');c.dataset.gpsTour=t.id;c.dataset.v75Gps='1';c.open=v75GpsExpanded.has(t.id);
@@ -3361,7 +3438,7 @@ function driverSetupForm(t,route,previous={}){
   if([...select.options].some(o=>o.value===previous.vehicle&&!o.disabled))select.value=previous.vehicle;
   else {const suggestion=v50.links.find(x=>x.tildeling_id===t.id)?.foreslaaet_koeretoej;if(suggestion&&[...select.options].some(o=>o.value===suggestion&&!o.disabled)){select.value=suggestion;form.append(create('p','Foreslået af administrator: '+vehicleName(suggestion)+'. Kontrollér maskinen før start.','muted'));}}
   const mlabel=create('label','Arbejdsopgave'),mode=create('select');mode.dataset.driverMode='1';mode.setAttribute('aria-label','Arbejdsopgave');
-  const start=driverButton('Start rute',async()=>{if(t.ds_v40_opgave&&mode.value!==t.ds_v40_opgave&&!confirm('Den valgte arbejdsopgave afviger fra det tildelte arbejde. Er det den opgave, du faktisk udfører?'))return;const uid=profile?.id,method=gps.value,prepare=emergency.checked&&!emergencyLabel.hidden;if(await routeAction(start,'ds_start_tur',{p_tildeling_id:t.id,p_koeretoej_id:select.value,p_arbejde:mode.value},'Ruten er startet. God tur!')){await v75AfterStart(t.id,method,prepare,uid);if(currentPage==='worker')$('worker').scrollIntoView({block:'start'});}},'driver-primary');
+  const start=driverButton('Start rute',async()=>{if(t.ds_v40_opgave&&mode.value!==t.ds_v40_opgave&&!confirm('Den valgte arbejdsopgave afviger fra det tildelte arbejde. Er det den opgave, du faktisk udfører?'))return;const uid=profile?.id,method=gps.value,prepare=emergency.checked&&!emergencyLabel.hidden;if(await routeAction(start,'ds_start_tur',{p_tildeling_id:t.id,p_koeretoej_id:select.value,p_arbejde:mode.value},'Ruten er startet. God tur!')){const ownTracksStarted=await v75AfterStart(t.id,method,prepare,uid);if(currentPage==='worker')$('worker').scrollIntoView({block:'start'});if(ownTracksStarted)v772AfterControl(t.id,uid,true);}},'driver-primary');
   function fillMode(){const old=mode.value||previous.mode||t.ds_v40_opgave;mode.replaceChildren(...allowedModes(select.value).map(k=>new Option(modeLabel[k],k)));if([...mode.options].some(o=>o.value===old))mode.value=old;start.disabled=!select.value||!route||route.aktiv===false||!mode.value;}
   select.onchange=()=>{if(t.ds_v40_opgave)mode.value=t.ds_v40_opgave;fillMode();};fillMode();const gpsLabel=create('label','GPS under turen'),gps=create('select');gps.dataset.driverGps='1';gps.setAttribute('aria-label','GPS under turen');
   gps.append(new Option('OwnTracks · automatisk registrering','owntracks'),new Option('GPS i browser (appen skal være åben)','browser'),new Option('OwnTracks · kun position','position'),new Option('Manuel registrering','manual'));
@@ -3448,7 +3525,7 @@ function renderWorker(){
         try{
           const ok=await routeAction(finish,'ds_v36_afslut_tur',{p_tildeling_id:t.id,p_salt_kg:saltKg,p_manuelle_km:manualKm},'Ruten er afsluttet. Saltforbrug er gemt.');
           if(profile?.id!==uid)return;
-          if(ok){statsFinishDrafts.delete(t.id);if(gpsTour===t.id)clearLocalGps();}
+          if(ok){statsFinishDrafts.delete(t.id);if(gpsTour===t.id)clearLocalGps();v772AfterControl(t.id,uid,false);}
           else fields.err.textContent='Kunne ikke afslutte turen. '+$('workerMsg').textContent;
         }finally{if(profile?.id===uid){statsFinishBusy.delete(t.id);delete finishPanel.dataset.saving;fields.salt.disabled=false;fields.km.disabled=false;}}
       },'driver-primary');
