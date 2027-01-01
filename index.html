@@ -998,6 +998,7 @@ details[open]>.v75-summary .v75-summary-action::after{content:'  ⌄'}
 <div id="draftPanel" class="route-panel">
 <h3>Medarbejderens rute</h3>
 <label>Fast rute<select id="assignRoute" required></select></label>
+<p id="v7812SwitchHint" class="muted" hidden></p>
 <div class="split"><span class="selected-total" id="selectedCount">0 pladser valgt</span></div>
 <p class="assign-priority-hint" id="draftPriorityHint">Tryk fx Høj og VIP. Du kan vælge flere felter samtidig.</p>
 <div class="assign-priority-menu" id="draftPriorities" role="group" aria-label="Vælg en eller flere prioriteter til turen" aria-describedby="draftPriorityHint"></div>
@@ -2817,7 +2818,7 @@ function renderAdmin(){
   if(reviewRouteId)renderReview(false);
   options('routeSelect',r,'Vælg rute');
   options('assignEmployee',e.filter(x=>x.aktiv||assignmentEdit&&editedTour()?.medarbejder_id===x.id),'Vælg medarbejder',x=>x.navn+' · '+x.brugernavn);
-  options('assignRoute',r.filter(x=>x.aktiv||assignmentEdit&&draftBase===x.id),'Vælg fast rute');
+  options('assignRoute',r.filter(x=>x.aktiv||assignmentEdit&&(draftBase===x.id||assignmentEdit.routeId===x.id)),'Vælg fast rute');
   if(!assignmentEdit&&draftBase && $('assignRoute').value!==draftBase){draftBase='';draft.clear();}
   options('sourceRoute',r.filter(x=>x.aktiv&&x.id!==draftBase),'Vælg en anden rute');
   if(currentPage==='assignments')renderDraft();
@@ -2856,7 +2857,7 @@ function v68RenderAssignmentCards(){
       c.append(progressBlock(t));
       const d=create('details');d.append(create('summary','Behandling af pladser'));const ws=workFor(t.id);for(const w of ws)d.append(workCard(w,t,true));c.append(d);
     }
-    if(['tildelt','startet'].includes(t.status)&&t.bruger_pladsudvalg){const edit=create('button','Redigér udsendt tur','secondary');edit.type='button';edit.onclick=()=>openAssignmentEdit(t);c.append(edit);}
+    if(['tildelt','startet'].includes(t.status)&&t.bruger_pladsudvalg){const edit=create('button',t.status==='tildelt'?'Redigér / skift rute':'Redigér udsendt tur','secondary');edit.type='button';edit.onclick=()=>openAssignmentEdit(t);c.append(edit);}
     if(t.status==='afsluttet'){c.append(statsTourSummary(t));const b=create('button','Se og ret kørt rute','secondary');b.onclick=()=>{page('historyPage');$('historyDate').value='';$('historyEmployee').value='';renderHistory(t.id);};c.append(b);}
     if(['tildelt','afsluttet'].includes(t.status))c.append(tourTrashButton(t));
     box.append(c);
@@ -5603,9 +5604,15 @@ function tourPlanRows(t){
   if(t.bruger_pladsudvalg)return selectedSnapshotRows(t);
   return v77PrimaryPlaces(t.rute_id);
 }
+// V78.12: a different fixed route uses fresh master places, never the old snapshot.
+function v7812Replacing(){return !!assignmentEdit&&draftBase!==assignmentEdit.routeId;}
+function v7812CanSwitch(){
+  const t=editedTour();
+  return !!(assignmentEdit&&assignmentEdit.status==='tildelt'&&t?.status==='tildelt'&&!t.startet&&!t.afsluttet&&!t.ds_slettet_tid&&(t.ds_plan_revision??0)===assignmentEdit.revision&&t.rute_id===assignmentEdit.routeId&&lockedDraftIds().size===0);
+}
 function draftById(){
   const m=new Map(eligiblePlaces().map(p=>[p.id,p]));
-  if(assignmentEdit)for(const p of assignmentEdit.original)m.set(p.id,p);
+  if(assignmentEdit&&!v7812Replacing())for(const p of assignmentEdit.original)m.set(p.id,p);
   return m;
 }
 function selectedDraftIds(){return [...draft].filter(([,on])=>on).map(([id])=>id);}
@@ -5658,18 +5665,19 @@ function planTimeParts(stamp){
   return {date:parts.year+'-'+parts.month+'-'+parts.day,time:parts.hour+':'+parts.minute};
 }
 function syncAssignmentMode(){
-  const editing=!!assignmentEdit,t=editedTour();
-  $('assignHeading').textContent=editing?'Redigér udsendt tur':'Tildel ruter';
+  const editing=!!assignmentEdit,t=editedTour(),replacing=v7812Replacing(),canSwitch=v7812CanSwitch();
+  $('assignHeading').textContent=replacing?'Udskift tildelt rute':editing?'Redigér udsendt tur':'Tildel ruter';
   $('assignEditBanner').hidden=!editing;
-  $('assignEditText').textContent=editing?'Redigerer '+routeName(t?.rute_id||draftBase)+' · '+employeeName(t?.medarbejder_id)+' · '+(statusLabel[t?.status]||'Opdater turen'):'';
+  $('assignEditText').textContent=editing?(replacing?'Erstatter '+routeName(assignmentEdit.routeId)+' med '+routeName(draftBase)+' · '+employeeName(t?.medarbejder_id):'Redigerer '+routeName(t?.rute_id||assignmentEdit.routeId)+' · '+employeeName(t?.medarbejder_id)+' · '+(statusLabel[t?.status]||'Opdater turen')):'';
+  $('v7812SwitchHint').hidden=!editing;$('v7812SwitchHint').textContent=replacing?'Den gamle tildeling fjernes først, når den nye er gemt. Medarbejderen får en ny rutebesked.':canSwitch?'Turen er ikke startet. Du kan vælge en helt anden fast rute nedenfor eller redigere pladsudvalget.':'Fast rute er låst. Kun en ustartet tur uden registreringer kan udskiftes.';
   $('cancelAssignEdit').disabled=assigning;
   $('assignRoadProfile').disabled=assigning||editing&&assignmentEdit.status==='startet'&&!!cache.vehicles.find(v=>v.id===t?.['køretøj_id'])?.ruteprofil;
-  $('assignEmployee').disabled=assigning||editing;$('assignRoute').disabled=assigning||editing;
+  $('assignEmployee').disabled=assigning||editing;$('assignRoute').disabled=assigning||editing&&!canSwitch;
   $('assignDate').disabled=assigning||editing&&assignmentEdit.status==='startet';
   $('assignTime').disabled=$('assignDate').disabled;$('v72EditNumber').disabled=$('assignDate').disabled;
   for(const id of ['sourceRoute','selectAllPlaces','deselectAllPlaces','addAllSource','assignReturn'])$(id).disabled=assigning;
   syncTeamForm();
-  $('submitAssignment').textContent=editing?'Gem ændringer på udsendt tur':'Gem og tildel rute';
+  $('submitAssignment').textContent=replacing?'Erstat med ny rute':editing?'Gem ændringer på udsendt tur':'Gem og tildel rute';
   $('startHelp').textContent=editing&&assignmentEdit.status==='startet'?'Turen er startet. Den faktiske start og medarbejder ændres ikke.':'Dansk tid. Valgfrit. Medarbejderen får en besked ved ny tildeling eller ændret fremtidig start og en påmindelse 30 minutter før (hvis muligt).';
 }
 function resetAssignmentDraft(){
@@ -5683,7 +5691,7 @@ function openAssignmentEdit(t){
   if((assignmentEdit||draft.size)&&!confirm('Åbn denne tur til redigering? Det nuværende ikke-gemte pladsudvalg nulstilles.'))return;
   const original=selectedSnapshotRows(t);
   if(!original.length){assignMessage('Turen har ingen tilgængelige snapshot-pladser. Opdater først.');return;}
-  resetAssignmentDraft();assignmentEdit={id:t.id,status:t.status,revision:t.ds_plan_revision??0,original};v72ShowAdvanced(true);$('v72EditNumber').value=t.ds_v72_udkaldsnr||'';
+  resetAssignmentDraft();assignmentEdit={id:t.id,routeId:t.rute_id,status:t.status,revision:t.ds_plan_revision??0,original};v72ShowAdvanced(true);$('v72EditNumber').value=t.ds_v72_udkaldsnr||'';
   draftBase=t.rute_id;
   options('assignEmployee',cache.employees.filter(e=>e.aktiv||e.id===t.medarbejder_id),'Vælg medarbejder',x=>x.navn+' · '+x.brugernavn);
   options('assignRoute',cache.routes.filter(r=>r.aktiv||r.id===t.rute_id),'Vælg fast rute');
@@ -5699,11 +5707,22 @@ function openAssignmentEdit(t){
 }
 function changeBase(){
   const wanted=$('assignRoute').value;
-  if(assigning||assignmentEdit){$('assignRoute').value=draftBase;return;}
+  if(assigning||assignmentEdit&&!v7812CanSwitch()){$('assignRoute').value=draftBase;return;}
   if(wanted===draftBase)return;
-  if(draftBase&&draft.size&&!confirm('Skift fast rute? Det nuværende pladsudvalg bliver nulstillet.')){$('assignRoute').value=draftBase;return;}
-  resetFinalOrder();draftBase=wanted;draft.clear();draftPriority='all';sourcePriority='all';$('assignStartPlace').replaceChildren();$('optimizeNotice').textContent='';
-  for(const p of placesForRoute(draftBase).filter(p=>eligiblePlaces().some(x=>x.id===p.id)))draft.set(p.id,true);
+  if(assignmentEdit&&(!wanted||!cache.routes.some(r=>r.id===wanted&&(r.aktiv||r.id===assignmentEdit.routeId)))){$('assignRoute').value=draftBase;return;}
+  if(draftBase&&draft.size&&!confirm(assignmentEdit?'Skift fast rute? Pladsudvalget i kladden bliver nulstillet. Den udsendte tur ændres først, når du gemmer.':'Skift fast rute? Det nuværende pladsudvalg bliver nulstillet.')){$('assignRoute').value=draftBase;return;}
+  const firstReplacement=!!assignmentEdit&&!v7812Replacing()&&wanted!==assignmentEdit.routeId;
+  const previousTask=$('assignTask').value;
+  resetFinalOrder();clearRoadDraft();draftBase=wanted;draft.clear();draftPriority='all';sourcePriority='all';$('assignStartPlace').replaceChildren();$('optimizeNotice').textContent='';
+  // En tidligere delt kombi-tur skal ikke utilsigtet blive både salt og sne.
+  if(firstReplacement&&$('assignTourType').value==='kombi'&&['salt','sne'].includes(previousTask)){$('assignTourType').value=previousTask;$('assignTask').value=previousTask;}
+  $('assignTeam').value='';
+  const returnToOriginal=!!assignmentEdit&&!v7812Replacing();
+  if(returnToOriginal){
+    for(const p of assignmentEdit.original)draft.set(p.id,true);
+    const t=editedTour();$('assignTourType').value=t?.ds_v40_turtype||'';syncTeamForm();$('assignTask').value=t?.ds_v40_opgave||'';
+  }
+  for(const p of placesForRoute(draftBase).filter(p=>eligiblePlaces().some(x=>x.id===p.id)))if(!draft.has(p.id))draft.set(p.id,!returnToOriginal);
   options('sourceRoute',cache.routes.filter(r=>r.aktiv&&r.id!==draftBase),'Vælg en anden rute');
   assignMessage('');renderDraft();
 }
@@ -5725,7 +5744,7 @@ function draftCount(){
   start.disabled=assigning||locked.size>0||mapped.length===0;
   // Beregn-knappernes tilstand håndteres af refreshRoadDraft.
   const edited=editedTour(),stale=assignmentEdit&&(!edited||edited.status!==assignmentEdit.status||(edited.ds_plan_revision??0)!==assignmentEdit.revision);
-  $('submitAssignment').disabled=assigning||!!stale||roadBusy||!draftBase||!$('assignEmployee').value||!['bil','traktor'].includes($('assignRoadProfile').value)||$('assignRoadProfile').value==='traktor'&&!tractorSpeed()||ids.length===0;
+  $('submitAssignment').disabled=assigning||!!stale||v7812Replacing()&&(!v7812CanSwitch()||!cache.routes.some(r=>r.id===draftBase&&r.aktiv))||roadBusy||!draftBase||!$('assignEmployee').value||!['bil','traktor'].includes($('assignRoadProfile').value)||$('assignRoadProfile').value==='traktor'&&!tractorSpeed()||ids.length===0;
   if(stale&&!assigning)assignMessage('Turen er ændret eller afsluttet. Luk redigering og åbn turen igen.');
   const shown=filteredDraftIds();
   $('selectAllPlaces').textContent=draftPriority==='all'?'Vælg alle':'Vælg viste';
@@ -5902,7 +5921,7 @@ function renderSource(){
 }
 $('assignTourType').onchange=()=>{const v=$('assignTourType').value;$('assignTask').value=v==='kombi'?'begge':v; $('assignTeam').value='';syncTeamForm();};
 $('assignTeam').onchange=syncTeamForm;
-$('assignRoute').onchange=()=>{$('assignTeam').value='';changeBase();};
+$('assignRoute').onchange=changeBase;
 $('assignEmployee').onchange=draftCount;
 $('sourceRoute').onchange=()=>{sourcePriority='all';renderSource();};
 $('assignReturn').onchange=()=>{$('optimizeNotice').textContent='';draftCount();};
@@ -5920,12 +5939,13 @@ $('draftPanel').ondrop=e=>{e.preventDefault();$('draftPanel').classList.remove('
 $('assignForm').onsubmit=async e=>{
   e.preventDefault();if(assigning||!admin()||$('submitAssignment').disabled)return;
   if(!v77Ready){assignMessage('Fælles pladser kunne ikke hentes. Opdater siden før tildeling.');return;}
-  const medarbejder_id=$('assignEmployee').value,rute_id=draftBase,sted_ids=selectedDraftIds(),edit=assignmentEdit;
-  if(!sted_ids.length||!rute_id||!medarbejder_id||(!edit&&(!cache.employees.some(x=>x.id===medarbejder_id&&x.aktiv)||!cache.routes.some(x=>x.id===rute_id&&x.aktiv)))){assignMessage('Vælg medarbejder, fast rute og mindst én plads.');return;}
+  const medarbejder_id=$('assignEmployee').value,rute_id=draftBase,sted_ids=selectedDraftIds(),edit=assignmentEdit,replacing=v7812Replacing();
+  if(replacing&&!v7812CanSwitch()){assignMessage('Turen er startet eller ændret. Opdater listen og åbn turen igen.');return;}
+  if(!sted_ids.length||!rute_id||!medarbejder_id||((!edit||replacing)&&(!cache.employees.some(x=>x.id===medarbejder_id&&x.aktiv)||!cache.routes.some(x=>x.id===rute_id&&x.aktiv)))){assignMessage('Vælg medarbejder, fast rute og mindst én plads.');return;}
   const date=$('assignDate').value,time=$('assignTime').value,keepStart=edit?.status==='startet';
   if(!keepStart&&!!date!==!!time){assignMessage('Vælg både dato og klokkeslæt, eller lad begge felter stå tomme.');return;}
   const planned=!keepStart&&date&&time?date+'T'+time:null,retur=$('assignReturn').checked,uid=profile.id;
-  if(!edit&&typeof v57SameStart==='function'){
+  if((!edit||replacing)&&typeof v57SameStart==='function'){
     const existing=cache.assignments.filter(t=>t.medarbejder_id===medarbejder_id&&t.rute_id===rute_id&&['tildelt','startet'].includes(t.status)&&!t.ds_slettet_tid);
     if(existing.some(t=>v57SameStart(t,planned))){assignMessage('Denne medarbejder har allerede ruten med samme starttid. Vælg et andet tidspunkt for en ekstra afgang.');return;}
     if(existing.length&&!confirm('Medarbejderen har allerede denne faste rute. Opret en ekstra, separat tur med den nye starttid?'))return;
@@ -5934,22 +5954,24 @@ $('assignForm').onsubmit=async e=>{
   if(!road&&sted_ids.length>1&&!confirm('Der er ikke beregnet et vejkort. Vil du gemme pladsrækkefølgen uden vejafstand og uden vejlinje?'))return;
   if(isTractorEstimate(road)&&!confirm('Vejkortet er kun et bilbaseret tids- og afstandsskøn, ikke en traktorrute. Chaufføren skal vælge lovlige veje. Vil du gemme turen?'))return;
   const p_type=$('assignTourType').value||null,p_task=$('assignTask').value||null,p_team=$('assignTeam').value||null;
-  if(!edit&&(!p_type||!p_task)){assignMessage('Vælg turtype og medarbejderens opgave.');return;}
+  if((!edit||replacing)&&(!p_type||!p_task)){assignMessage('Vælg turtype og medarbejderens opgave.');return;}
   if(!edit&&p_team&&p_team!=='new'&&cache.assignments.some(t=>t.ds_v40_team===p_team&&t.medarbejder_id===medarbejder_id)){assignMessage('Medarbejderen er allerede på fællesturen.');return;}
-  assigning=true;renderDraft();assignMessage('Gemmer tur…');
+  if(replacing&&!confirm('Erstat '+routeName(edit.routeId)+' med '+routeName(rute_id)+' for '+employeeName(medarbejder_id)+'? Den gamle tildeling fjernes fra medarbejderens liste, og den nye sendes.'))return;
+  assigning=true;renderDraft();assignMessage(replacing?'Udskifter rute…':'Gemmer tur…');
   try{
     const args=edit?{p_tildeling_id:edit.id,p_sted_ids:sted_ids,p_planlagt_start:planned,p_returtur:retur,p_revision:edit.revision,p_forventet_status:edit.status}:{p_medarbejder_id:medarbejder_id,p_rute_id:rute_id,p_sted_ids:sted_ids,p_planlagt_start:planned,p_returtur:retur};
     Object.assign(args,{p_koeretoejstype:routeInput.profile,p_vej:road,p_type,p_task,p_team,p_udkaldsnr:v72Number($('v72EditNumber').value)});
-    const {data,error}=await db.rpc(edit?'ds_v72_rediger_tur':'ds_v72_tildel_tur',args);
-    if(error){if(['PGRST202','42883'].includes(error.code))throw Error('Kør V72 SQL i Supabase først.');throw error;}
+    if(replacing){delete args.p_forventet_status;delete args.p_team;args.p_forventet_rute=edit.routeId;args.p_ny_rute=rute_id;}
+    const {data,error}=await db.rpc(replacing?'ds_v7812_replace_tour':edit?'ds_v72_rediger_tur':'ds_v72_tildel_tur',args);
+    if(error){if(['PGRST202','42883'].includes(error.code))throw Error(replacing?'Kør V78.12 SQL i Supabase først.':'Kør V72 SQL i Supabase først.');throw error;}
     if(profile?.id!==uid)return;
-    if(!edit)void v60DispatchNow(data,'v60DeliveryStatus');
+    if(!edit||replacing)void v60DispatchNow(data,'v60DeliveryStatus');
     else if(v784MembershipChanged(edit.original,sted_ids))void v784DispatchUpdate(data,edit.revision+1);
     const keepTeam=!edit&&!!p_team;
     if(!keepTeam){resetAssignmentDraft();if(!edit)$('assignEmployee').value=medarbejder_id;}else $('assignEmployee').value='';
     if(await refresh()){
       if(keepTeam){const group=cache.assignments.find(t=>t.id===data)?.ds_v40_team|| (p_team!=='new'?p_team:null);syncTeamForm();if(group&&[...$('assignTeam').options].some(o=>o.value===group))$('assignTeam').value=group;else $('assignTeam').value='';syncTeamForm();assignMessage('Medarbejderen er tildelt. Vælg næste medarbejder og opgave. Pladser og rækkefølge er bevaret.',true);}
-      else assignMessage(edit?'Tur opdateret med '+sted_ids.length+' pladser. Medarbejderens åbne app opdaterer automatisk.':'Ruten er tildelt med '+sted_ids.length+' pladser.'+(planned?' Starttid gemt.':'')+' Du kan tildele medarbejderen endnu en rute. Tidligere ture er bevaret.',true);
+      else assignMessage(replacing?'Ruten er erstattet med '+sted_ids.length+' pladser. Den gamle tildeling er fjernet, og den nye rutebesked er lagt i kø.':edit?'Tur opdateret med '+sted_ids.length+' pladser. Medarbejderens åbne app opdaterer automatisk.':'Ruten er tildelt med '+sted_ids.length+' pladser.'+(planned?' Starttid gemt.':'')+' Du kan tildele medarbejderen endnu en rute. Tidligere ture er bevaret.',true);
     }else{if(keepTeam){$('assignTeam').value='';$('assignEmployee').value='';}assignMessage('Turen er gemt. Opdater listen før du tildeler en ny medarbejder.',true);}
   }catch(err){if(profile?.id===uid)assignMessage(fail(err));}
   finally{assigning=false;if(profile?.id===uid){syncAssignmentMode();renderDraft();}}
@@ -6052,10 +6074,10 @@ async function refreshTeamStatus(){
 }
 function teamTaskOptions(type){return type==='kombi'?['begge','salt','sne']:type==='sne'?['sne']:type==='salt'?['salt']:[''];}
 function syncTeamForm(){
-  const type=$('assignTourType'),task=$('assignTask'),team=$('assignTeam'),t=editedTour(),editing=!!assignmentEdit,active=editing&&t?.status==='startet';
-  if(editing&&t?.ds_v40_team)type.value=t.ds_v40_turtype;
+  const type=$('assignTourType'),task=$('assignTask'),team=$('assignTeam'),t=editedTour(),editing=!!assignmentEdit,active=editing&&t?.status==='startet',replacing=v7812Replacing();
+  if(editing&&!replacing&&t?.ds_v40_team)type.value=t.ds_v40_turtype;
   if(active)type.value=t.ds_v40_turtype||'';
-  type.disabled=assigning||active||!!(editing&&t?.ds_v40_team);
+  type.disabled=assigning||active||!!(editing&&!replacing&&t?.ds_v40_team);
   const old=task.value,allowed=teamTaskOptions(type.value);task.replaceChildren(...allowed.map(x=>new Option(modeLabel[x]||'Ikke valgt',x)));
   task.value=active?(t.ds_v40_opgave||''):(allowed.includes(old)?old:allowed[0]);task.disabled=assigning||active;
   const last=team.value,groups=new Map();
@@ -6065,12 +6087,12 @@ function syncTeamForm(){
   team.replaceChildren(new Option('Egen tur (ingen fællestur)',''),new Option('Opret ny fællestur','new'));
   for(const [id,members] of groups){const a=members[0],membersAll=cache.assignments.filter(x=>x.ds_v40_team===id);team.append(new Option(teamTypeLabel[type.value]+' · '+routeName(a.rute_id)+' · '+(a.planlagt_start?formatTime(a.planlagt_start):formatTime(a.oprettet))+' · '+membersAll.length+' ture · '+membersAll.map(x=>employeeName(x.medarbejder_id)).join(', '),id));}
   if(editing&&t?.ds_v40_team&&!groups.has(t.ds_v40_team))team.append(new Option('Nuværende fællestur',t.ds_v40_team));
-  team.value=editing?(t?.ds_v40_team||''):[...team.options].some(o=>o.value===last)?last:'';
+  team.value=replacing?'':editing?(t?.ds_v40_team||''):[...team.options].some(o=>o.value===last)?last:'';
   team.disabled=assigning||editing;
-  const split=type.value==='kombi'&&(!!team.value||!!(editing&&t?.ds_v40_opgave&&t.ds_v40_opgave!=='begge'));
+  const split=type.value==='kombi'&&(!!team.value||!!(editing&&!replacing&&t?.ds_v40_opgave&&t.ds_v40_opgave!=='begge'));
   $('v72LegacyTaskLabel').hidden=!split;
   if(!split&&!active)task.value=type.value==='kombi'?'begge':type.value;
-  $('assignTeamHint').textContent=editing?'Turens fællestur er låst. Du kan fortsat redigere pladser og rækkefølge.':team.value&&team.value!=='new'?'Denne medarbejder får sin egen tur og deler behandlingsstatus med de andre.':'Opret en fællestur til første medarbejder. Vælg derefter samme fællestur til de næste.';
+  $('assignTeamHint').textContent=replacing?'Den nye rute bliver en selvstændig tur. Øvrige ture i en eventuel fællestur bevares.':editing?'Turens fællestur er låst. Du kan fortsat redigere pladser og rækkefølge.':team.value&&team.value!=='new'?'Denne medarbejder får sin egen tur og deler behandlingsstatus med de andre.':'Opret en fællestur til første medarbejder. Vælg derefter samme fællestur til de næste.';
 }
 function allowedModes(id){const type=String(cache.vehicles.find(v=>v.id===id)?.type||'').toLowerCase();return type==='saltbil'?['salt']:['kun sneskraber','traktor med plov'].includes(type)?['sne']:['salt','sne','begge'];}
 function workFor(tid){
