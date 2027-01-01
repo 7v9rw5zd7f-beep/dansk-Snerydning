@@ -695,6 +695,15 @@ input, select, textarea { min-width:0; max-width:100%; }
   #overviewFleetMap,#allMap,#fleetMap,body.driver-account #fleetMap,#reviewMap,#assignRoadMap,#v51Map,.driver-map { height:clamp(210px,68vh,360px); height:clamp(210px,68dvh,360px); min-height:0; }
 }
 
+/* V78.13 – tydelige arbejdsvalg kun på kombimaskiner. */
+.v7813-work-panel{display:grid;gap:8px;background:#fff;border:1px solid #d6e0ea;border-radius:14px;padding:13px;margin:6px 0}
+.v7813-work-buttons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+#workerList .v7813-work-buttons button{width:100%;margin:0;min-height:48px;padding:9px 5px;line-height:1.2;font-size:14px;font-weight:750;border:1px solid #c8d8e6;border-radius:10px;background:#eff4f8;color:#244462;white-space:normal}
+#workerList .v7813-work-buttons button[aria-pressed=true]{background:#1956a2;color:#fff;border-color:#1956a2;box-shadow:inset 0 0 0 1px #fff3}
+#workerList .v7813-work-buttons button:disabled{opacity:.63;cursor:not-allowed}
+.v7813-work-panel p{margin:0!important;font-size:13px;line-height:1.4}
+.v7813-work-panel[hidden]{display:none}
+.v7813-start-mode[hidden]{display:none}
 /* V78.10: Skjul kun lydpanelernes brugerflade. JavaScript og lydfiler bevares. */
 .v59-sound-settings[hidden]{display:none!important}
 .v59-sound-settings{margin:10px 0;padding:12px;border:1px solid #d5e0ec;border-radius:12px;background:#f5f8fc}.v59-sound-settings>div{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}.v59-sound-settings button{margin:0;min-height:44px}.v59-sound-settings p{margin:7px 0 3px}.v59-sound-settings small{display:block;color:#54697e;font-size:12px}
@@ -2963,6 +2972,7 @@ function driverStateName(p,t){
   if(!workNeeded(p,t))return 'Kun sne · springes over';
   const shared=teamPlace(t,p);
   if(driverScraped(p,t)&&driverSalted(p,t))return 'Skrabet og saltet · '+(workDone(p,t)?'din opgave færdig':'din opgave afventer');
+  if(v7813PartialSnow(p,t))return 'Skrabet · afventer saltning';
   if(driverSalted(p,t)&&!driverSaltOnly(t)&&t.ds_v40_turtype==='kombi')return 'Saltet · skrabning mangler';
   if(t.ds_v40_team&&shared?.skrabet&&(p.saltet||shared.saltet))return 'Skrabet og saltet · '+(workDone(p,t)?'din opgave færdig':'din opgave afventer');
   if(t.ds_v40_team&&shared?.skrabet&&!p.skrabet)return 'Skrabet af holdet · '+(workDone(p,t)?'din opgave færdig':'din opgave afventer');
@@ -2973,6 +2983,7 @@ function driverCompactState(p,t){
   if(kind==='planned')return 'Planlagt';
   if(kind==='skipped')return 'Kun sne · springes over';
   if(driverScraped(p,t)&&driverSalted(p,t))return 'Skrabet og saltet · '+(workDone(p,t)?'din opgave færdig':'din opgave afventer');
+  if(v7813PartialSnow(p,t))return 'Skrabet · afventer saltning';
   if(driverSalted(p,t)&&!driverSaltOnly(t)&&t.ds_v40_turtype==='kombi')return 'Saltet · skrabning mangler';
   if(kind==='complete'){if(shared?.skrabet&&!p.skrabet)return p.saltet?'✓ Saltet · skrabet af holdet':'✓ Skrabet af holdet';return '✓ '+treatmentLabel(p,t);}
   if(kind==='working')return shared?.skrabet||p.skrabet?'Skrabet · ◉ I gang':'◉ I gang';
@@ -2985,6 +2996,7 @@ function driverStateClass(p,t){
 function driverRecord(t,p,changes,button,status,card,onSuccess,quickTeam=false,offlineQuick=false){
   return (async()=>{
     if(!profile||button.disabled||card.dataset.saving||!driverOwnTour(t.id)||driverOwnTour(t.id).status!=='startet')return false;
+    if(v7813ModeBusy.has(t.id)||(v7813ComboTour(t)&&driverOwnTour(t.id)?.arbejdstype!==t.arbejdstype)){status.textContent='Arbejdsopgaven er ved at blive ændret. Opdatér ruten først.';return false;}
     const blocked=v63ActionBlock(t.id,p.sted_id);if(blocked){status.textContent=blocked;return false;}
     if(offlineQuick){
       if(v63State.enabled===true)return v63QueueQuick(t,p,changes,button,status,card);
@@ -2993,6 +3005,7 @@ function driverRecord(t,p,changes,button,status,card,onSuccess,quickTeam=false,o
     if(navigator.onLine===false){status.textContent='Denne ændring kræver internet.';return false;}
     const uid=profile.id,latest=workFor(t.id).find(x=>x.sted_id===p.sted_id);
     if(!latest){status.textContent='Pladsen er ikke længere tildelt. Opdatér ruten.';return false;}
+    if(!v7813ModeAllowedByChoice(t,latest,!!changes.salt,!!changes.snow)){status.textContent='Skift arbejdsopgave, før du registrerer den anden behandling.';return false;}
     button.disabled=true;card.dataset.saving='true';status.textContent='Gemmer…';status.className='driver-action-note muted';
     let saved=false;
     try{
@@ -3061,6 +3074,7 @@ function driverPlaceCard(p,t,index){
     teamNote.hidden=!t.ds_v40_team;teamNote.textContent=!t.ds_v40_team?'':!shared?'Holdstatus afventer':(shared.skrabet?'✓ Skrabning færdig på holdet':'○ Skrabning mangler')+' · '+(shared.saltet?'✓ Saltning færdig på holdet':String(q.prioritet||'').toLowerCase()==='kun sne'?'Kun sne':'○ Saltning mangler');
     if(quick){quick.hidden=!workNeeded(q,t)||workDone(q,t);quick.disabled=dirty||!!card.dataset.saving||!t.arbejdstype;quick.textContent=t.arbejdstype==='salt'||(t.arbejdstype==='begge'&&colleagueSnow(t,q))?'✓ Markér saltet':t.arbejdstype==='sne'||String(q.prioritet||'').toLowerCase()==='kun sne'?'✓ Markér skrabet':'✓ Markér saltet og skrabet';}
     if(salt&&!dirty){salt.checked=!!q.saltet;snow.checked=!!q.skrabet;auto.checked=!!q.auto_gps&&!!q.gps_mulig;}
+    if(salt&&v7813ComboTour(t)){salt.disabled=t.arbejdstype==='sne'&&!q.saltet;snow.disabled=t.arbejdstype==='salt'&&!q.skrabet;}
     if(auto)auto.disabled=!q.gps_mulig;if(save)save.disabled=!!card.dataset.saving;
     // Pending is never painted green and never counted as completed work on the server.
     const pending=v63Pending(t.id,p.sted_id);
@@ -3085,7 +3099,7 @@ function driverUpdateList(){
 function driverRefreshWork(tid){
   if(!driverView||driverView.t.id!==tid||!driverVisibleTour(tid))return;
   const view=driverView,t=driverVisibleTour(tid),ps=driverRows(t);
-  if(JSON.stringify([...view.cards.keys()])!==JSON.stringify(ps.map(p=>p.sted_id))&&!driverBusy()){renderWorker();return;}
+  if((view.t.arbejdstype!==t.arbejdstype||JSON.stringify([...view.cards.keys()])!==JSON.stringify(ps.map(p=>p.sted_id)))&&!driverBusy()){renderWorker();return;}
   view.t=t;
   for(const p of ps)view.cards.get(p.sted_id)?.update(p);
   const stat=progress(t),active=t.status==='startet',missing=ps.filter(p=>!hasPin(p)&&!p.kort_geometri?.features?.length).length;
@@ -3094,7 +3108,7 @@ function driverRefreshWork(tid){
   view.bar.style.width=(active?stat.pct:0)+'%';
   if(view.teamBox)teamProgressPaint(view.teamBox,t);
   view.mapInfo.textContent=ps.length+' tildelte pladser'+(missing?' · '+missing+' uden kortplacering':'');
-  if(view.finishHint)view.finishHint.textContent=!ps.length?'Ingen pladser er hentet. Opdatér ruten.':stat.n-stat.done>0?(stat.n-stat.done)+' pladser mangler endnu':'Alle nødvendige pladser er registreret';
+  if(view.finishHint)view.finishHint.textContent=!ps.length?'Ingen pladser er hentet. Opdatér ruten.':stat.n-stat.done>0?(stat.n-stat.done)+' pladser mangler endnu':v7813OnlySnow(t)?'Din skrabeopgave er registreret. Saltning er ikke automatisk bekræftet.':'Alle nødvendige pladser er registreret';
   view.finishFields?.paint(ps);
   const next=active?ps.find(p=>workNeeded(p,t)&&!workDone(p,t)&&!v63Pending(t.id,p.sted_id)):ps[0];
   const nextId=next?.sted_id||'';
@@ -3669,6 +3683,17 @@ function v57DriverQueue(tours,t){
   }
   return box;
 }
+const v7813ModeBusy=new Set();
+function v7813ModeExplanation(mode){
+  return mode==='sne'?'Kun sne: GPS registrerer skrabet, ikke saltet. Pladser med manglende saltning forbliver pink.':mode==='salt'?'Kun salt: GPS registrerer saltet, ikke skrabet.':mode==='begge'?'Begge: GPS registrerer skrabning og saltning som hidtil.':'Vælg, hvad du faktisk skal udføre på turen.';
+}
+function v7813WorkButtons(onChoose){
+ const box=create('div',undefined,'v7813-work-buttons'),buttons=new Map();box.setAttribute('role','group');box.setAttribute('aria-label','Vælg arbejdsopgave');
+ for(const [key,label] of [['salt','Kun salt'],['sne','Kun sne'],['begge','Begge']]){
+  const b=driverButton(label,()=>onChoose(key));buttons.set(key,b);b.dataset.v7813Mode=key;b.setAttribute('aria-pressed','false');box.append(b);
+ }
+ return {box,paint(value,disabled=false){for(const [key,b] of buttons){b.setAttribute('aria-pressed',String(key===value));b.disabled=disabled;}}};
+}
 function driverSetupForm(t,route,previous={}){
   const other=v57ActiveOther(t);
   if(other){
@@ -3681,15 +3706,88 @@ function driverSetupForm(t,route,previous={}){
   }
   if([...select.options].some(o=>o.value===previous.vehicle&&!o.disabled))select.value=previous.vehicle;
   else {const suggestion=v50.links.find(x=>x.tildeling_id===t.id)?.foreslaaet_koeretoej;if(suggestion&&[...select.options].some(o=>o.value===suggestion&&!o.disabled)){select.value=suggestion;form.append(create('p','Foreslået af administrator: '+vehicleName(suggestion)+'. Kontrollér maskinen før start.','muted'));}}
-  const mlabel=create('label','Arbejdsopgave'),mode=create('select');mode.dataset.driverMode='1';mode.setAttribute('aria-label','Arbejdsopgave');
+  const mlabel=create('label','Arbejdsopgave','v7813-start-mode'),mode=create('select',undefined,'v7813-start-mode');mode.dataset.driverMode='1';mode.setAttribute('aria-label','Arbejdsopgave');
+  const workPanel=create('div',undefined,'v7813-work-panel'),workHelp=create('p','','muted');workPanel.hidden=true;
+  const workButtons=v7813WorkButtons(key=>{if(!v7813ComboVehicle(select.value))return;mode.value=key;paintMode();});
+  workPanel.append(create('strong','Hvad skal du køre?'),workButtons.box,workHelp);
   const start=driverButton('Start rute',async()=>{if(t.ds_v40_opgave&&mode.value!==t.ds_v40_opgave&&!confirm('Den valgte arbejdsopgave afviger fra det tildelte arbejde. Er det den opgave, du faktisk udfører?'))return;const uid=profile?.id,method=gps.value,prepare=emergency.checked&&!emergencyLabel.hidden;if(await routeAction(start,'ds_start_tur',{p_tildeling_id:t.id,p_koeretoej_id:select.value,p_arbejde:mode.value},'Ruten er startet. God tur!')){const ownTracksStarted=await v75AfterStart(t.id,method,prepare,uid);if(currentPage==='worker')$('worker').scrollIntoView({block:'start'});if(ownTracksStarted)v772AfterControl(t.id,uid,true);}},'driver-primary');
-  function fillMode(){const old=mode.value||previous.mode||t.ds_v40_opgave;mode.replaceChildren(...allowedModes(select.value).map(k=>new Option(modeLabel[k],k)));if([...mode.options].some(o=>o.value===old))mode.value=old;start.disabled=!select.value||!route||route.aktiv===false||!mode.value;}
-  select.onchange=()=>{if(t.ds_v40_opgave)mode.value=t.ds_v40_opgave;fillMode();};fillMode();const gpsLabel=create('label','GPS under turen'),gps=create('select');gps.dataset.driverGps='1';gps.setAttribute('aria-label','GPS under turen');
+  function paintMode(){
+    const combo=v7813ComboVehicle(select.value);workPanel.hidden=!combo;mlabel.hidden=mode.hidden=combo;
+    workButtons.paint(mode.value);workHelp.textContent=v7813ModeExplanation(mode.value);
+    start.disabled=!select.value||!route||route.aktiv===false||!mode.value;
+  }
+  function fillMode(preferred){
+    const combo=v7813ComboVehicle(select.value),old=preferred??(mode.value||previous.mode||t.ds_v40_opgave);
+    mode.replaceChildren(...(combo?[new Option('Vælg arbejdsopgave','')]:[]),...allowedModes(select.value).map(k=>new Option(modeLabel[k],k)));
+    if([...mode.options].some(o=>o.value===old))mode.value=old;
+    else if(combo)mode.value='';
+    paintMode();
+  }
+  select.onchange=()=>{if(v7813ComboVehicle(select.value))fillMode(t.ds_v40_opgave||'');else {if(t.ds_v40_opgave)mode.value=t.ds_v40_opgave;fillMode();}};mode.onchange=paintMode;
+  if(v7813ComboVehicle(select.value))fillMode(previous.vehicle===select.value?previous.mode||t.ds_v40_opgave:t.ds_v40_opgave);else fillMode();
+  const gpsLabel=create('label','GPS under turen'),gps=create('select');gps.dataset.driverGps='1';gps.setAttribute('aria-label','GPS under turen');
   gps.append(new Option('OwnTracks · automatisk registrering','owntracks'),new Option('GPS i browser (appen skal være åben)','browser'),new Option('OwnTracks · kun position','position'),new Option('Manuel registrering','manual'));
   gps.value=['owntracks','browser','position','manual'].includes(previous.gps)?previous.gps:'owntracks';
   const gpsHelp=create('p','','v75-start-help');const explain=()=>{gpsHelp.textContent=gps.value==='owntracks'?'Start OwnTracks i Bevægelse. GPS kan registrere dine tildelte pladser, også med låst skærm.':gps.value==='browser'?'Telefonen kan spørge om placering. Hold appen åben.':gps.value==='position'?'OwnTracks viser din position; registrér arbejdet manuelt.':'GPS startes ikke. Registrér arbejdet manuelt.';};gps.onchange=explain;explain();
   const emergency=create('input');emergency.type='checkbox';emergency.dataset.v75Emergency='1';emergency.checked=previous.emergency??(v63Mine()&&v63State.enabled===true);const emergencyLabel=create('label',undefined,'driver-checkbox');emergencyLabel.append(emergency,create('span','Klargør nødrute på denne telefon'));emergencyLabel.hidden=!(v63Mine()&&v63State.enabled===true);emergency.dataset.v75Capability=emergencyLabel.hidden?'waiting':'ready';
-  form.append(label,select,mlabel,mode);if(t.ds_v40_opgave)form.append(create('p','Tildelt opgave: '+modeLabel[t.ds_v40_opgave]+'. Vælg kun begge, hvis du faktisk skraber og salter.','muted'));form.append(gpsLabel,gps,gpsHelp,emergencyLabel,start);return form;
+  form.append(label,select,mlabel,mode,workPanel);if(t.ds_v40_opgave)form.append(create('p','Tildelt opgave: '+modeLabel[t.ds_v40_opgave]+'. Vælg kun begge, hvis du faktisk skraber og salter.','muted'));form.append(gpsLabel,gps,gpsHelp,emergencyLabel,start);return form;
+}
+function v7813DriverModePanel(t){
+ const panel=create('div',undefined,'v7813-work-panel'),note=create('p','','driver-action-note');
+ panel.dataset.v7813LiveWork=t.id;note.setAttribute('role','status');
+ const info=create('p',v7813ModeExplanation(t.arbejdstype),'muted');
+ const buttons=v7813WorkButtons(async next=>{
+  const tid=t.id,uid=profile?.id,active=driverOwnTour(tid);
+  if(!uid||!active||active.status!=='startet'||!v7813ComboTour(active)||next===active.arbejdstype||v7813ModeBusy.has(tid))return;
+  if(driverBusy()||ownTracksActionBusy||statsFinishBusy.has(tid)){note.textContent='Afslut først den igangværende ændring.';return;}
+  if(navigator.onLine===false){note.textContent='Skift af arbejdsopgave kræver internet.';return;}
+  if(!confirm('Hold stille, før du skifter til '+modeLabel[next]+'. Tidligere registreringer beholdes, og aktiv GPS klargøres igen automatisk.'))return;
+  const expected=active.arbejdstype,localBrowser=gpsTour===tid,previousSession=localBrowser?gpsSession:null;
+  v7813ModeBusy.add(tid);panel.dataset.saving='true';buttons.paint(expected,true);note.textContent='Skifter arbejdsopgave…';
+  let committed=false;
+  try{
+   if(v63Mine())await v63Reload();
+   if(profile?.id!==uid)return;
+   const block=v63ActionBlock(tid);if(block||navigator.onLine===false)throw Error(block||'Forbindelsen er væk.');
+   if(!panel.isConnected||driverOwnTour(tid)?.status!=='startet'||driverOwnTour(tid)?.arbejdstype!==expected)throw Error('Turen er ændret. Opdatér og prøv igen.');
+   const {data,error}=await db.rpc('ds_v7813_switch_work',{p_tildeling_id:tid,p_forventet_arbejde:expected,p_ny_arbejde:next,p_browser_session:previousSession});
+   if(error){if(['PGRST202','42883'].includes(error.code))throw Error('Installer V78.13 SQL i Supabase først.');throw error;}
+   committed=true;
+   if(profile?.id!==uid)return;
+   if(!data||data.arbejde!==next||!['none','browser','owntracks'].includes(data.gps_source))throw Error('Skiftet er gemt, men GPS-status kunne ikke bekræftes.');
+   if(data.gps_source==='browser'){
+    if(gpsTour===tid)clearLocalGps();
+    if(!data.browser_session)throw Error('Arbejdsopgaven er gemt. Start GPS i browser igen.');
+    await beginGPS(tid,data.browser_session);
+    if(gpsTour!==tid||gpsSession!==data.browser_session)throw Error('Arbejdsopgaven er gemt. Kontrollér og start GPS i browser igen.');
+   }else if(gpsTour===tid)clearLocalGps();
+   delete panel.dataset.saving;
+   const ok=await refresh();
+   if(profile?.id!==uid)return;
+   $('workerMsg').textContent=ok?'Arbejdsopgave: '+modeLabel[next]+'.'+(data.gps_source==='none'?' GPS var ikke aktiv.':' GPS er klargjort igen – kontrollér nyt signal.'):'Skiftet er gemt. Opdatér ruten og kontrollér GPS.';
+   $('workerMsg').className=ok?'success':'error';
+   if(data.gps_source==='owntracks')void ownTracksReadStatus();
+  }catch(e){
+   if(profile?.id!==uid)return;
+   delete panel.dataset.saving;
+   note.textContent=fail(e);
+   // A transport failure may occur after commit. Re-read mode, never activate
+   // another GPS source blindly. Invalidate an old browser watch if the
+   // changed mode is confirmed but the new session was not received.
+   try{
+    const ok=await refresh(),latest=driverOwnTour(tid);
+    if(profile?.id===uid&&ok&&latest?.status==='startet'&&latest.arbejdstype===next&&localBrowser&&!committed&&gpsTour===tid)clearLocalGps();
+   }catch{}
+   if(profile?.id===uid){$('workerMsg').textContent=fail(e)+' Kontrollér arbejdsopgave og GPS-status.';$('workerMsg').className='error';}
+  }finally{
+   v7813ModeBusy.delete(tid);delete panel.dataset.saving;
+   const actual=driverOwnTour(tid)?.arbejdstype||expected;
+   buttons.paint(actual,false);
+   if(profile?.id===uid)for(const livePanel of document.querySelectorAll('[data-v7813-live-work]'))if(livePanel.dataset.v7813LiveWork===tid)for(const b of livePanel.querySelectorAll('[data-v7813-mode]')){b.disabled=false;b.setAttribute('aria-pressed',String(b.dataset.v7813Mode===actual));}
+  }
+ });
+ buttons.paint(t.arbejdstype,v7813ModeBusy.has(t.id));panel.append(create('strong','Arbejdsopgave under turen'),buttons.box,info,note);
+ return panel;
 }
 function driverChangeMode(t){
   const d=create('details',undefined,'driver-settings'),c=create('div');d.append(create('summary','Skift arbejdsopgave'));
@@ -3716,13 +3814,13 @@ function renderWorker(){
     const hero=create('div',undefined,'driver-hero');hero.style.setProperty('--tour-color',colorFor({rute_id:t.rute_id}));const heroTop=create('div',undefined,'driver-hero-top');
     heroTop.append(create('span',started?'● I GANG':'KLAR TIL START','driver-hero-status'),create('span',started?modeLabel[t.arbejdstype]||'Arbejdsopgave mangler':t.planlagt_start?'Planlagt tur':'Tildelt tur','driver-hero-sub'));
     const h=create('h2',routeName(t.rute_id)),sub=create('p',(admin()?employeeName(t.medarbejder_id)+' · ':'')+(started?vehicleName(t['køretøj_id'])+' · Startet '+formatTime(t.startet):t.planlagt_start?'Start '+formatTime(t.planlagt_start):ownTour?'Vælg køretøj og start din tur':'Afventer medarbejderens start'),'driver-hero-sub');
-    const metrics=create('div',undefined,'driver-metrics'),progressText=create('strong'),percent=create('span'),countWrap=create('div');countWrap.append(create('p',started?'Udførte pladser':'Pladser i turen','driver-metric-caption'),progressText);metrics.append(countWrap,percent);const bar=create('div',undefined,'driver-progress'),fill=create('span');bar.append(fill);
+    const metrics=create('div',undefined,'driver-metrics'),progressText=create('strong'),percent=create('span'),countWrap=create('div');countWrap.append(create('p',started?(v7813OnlySnow(t)?'Skrabede pladser':'Udførte pladser'):'Pladser i turen','driver-metric-caption'),progressText);metrics.append(countWrap,percent);const bar=create('div',undefined,'driver-progress'),fill=create('span');bar.append(fill);
     const teamBox=isTeamTour(t)?teamProgressBlock(t):null;
-    if(teamBox){bar.hidden=true;countWrap.children[0].textContent='Din egen opgave';}
+    if(teamBox){bar.hidden=true;countWrap.children[0].textContent=v7813OnlySnow(t)?'Din skrabeopgave':'Din egen opgave';}
     hero.append(heroTop,h,sub);if(t.ds_v72_udkaldsnr)hero.append(create('p','Udkaldsnr.: '+t.ds_v72_udkaldsnr,'driver-hero-sub'));hero.append(metrics,bar);if(teamBox)hero.append(teamBox);
     hero.append(create('p',totalArea(ps)+' · '+savedRoadText(t,ps),'driver-hero-area'));box.append(hero);if(typeof v56OpenContacts==='function')box.append(driverButton('Medarbejdere og telefonnumre',v56OpenContacts,'secondary driver-contact-shortcut'));
     let remoteStatus=null;
-    if(ownTour){if(!started)box.append(driverSetupForm(t,route,old?.t.id===t.id?prev:{}));else box.append(driverGPSPanel(t));}
+    if(ownTour){if(!started)box.append(driverSetupForm(t,route,old?.t.id===t.id?prev:{}));else {if(v7813ComboTour(t))box.append(v7813DriverModePanel(t));box.append(driverGPSPanel(t));}}
     else box.append(create('p','Du ser '+employeeName(t.medarbejder_id)+'s rute. Medarbejderen starter, registrerer og afslutter selv sin tur.','driver-admin-view'));
     if(admin()&&started&&!ownTour){const remotePanel=create('div',undefined,'driver-live-view');remoteStatus=create('p','Henter live-position…','muted');remoteStatus.setAttribute('role','status');remotePanel.append(create('strong','GPS fra køretøjet'),remoteStatus);box.append(remotePanel);}
     const next=create('div',undefined,'driver-next');box.append(next);
@@ -3743,7 +3841,7 @@ function renderWorker(){
     const list=create('div',undefined,'driver-list'),head=create('div',undefined,'driver-list-head'),count=create('span','','muted');head.append(create('h3',ownTour?'Mine pladser':'Tildelte pladser'),count);
     const search=create('input');search.type='search';search.placeholder='Søg efter plads';search.setAttribute('aria-label','Søg i tildelte pladser');search.value=driverQuery;search.oninput=()=>{driverQuery=search.value;driverUpdateList();};
     const filterBox=create('div',undefined,'driver-filters'),filters=new Map();
-    for(const [id,title] of [['all','Alle'],['pending','Mangler'],['complete','Udført']]){const b=driverButton(title,()=>{driverFilter=id;driverUpdateList();});filters.set(id,b);filterBox.append(b);}
+    for(const [id,title] of [['all','Alle'],['pending','Mangler'],['complete',v7813OnlySnow(t)?'Skrabet':'Udført']]){const b=driverButton(title,()=>{driverFilter=id;driverUpdateList();});filters.set(id,b);filterBox.append(b);}
     const cards=new Map(),empty=create('p','Ingen pladser matcher visningen.','driver-empty-list');list.append(head,search,filterBox);
     ps.forEach((p,i)=>{const entry=driverPlaceCard(p,t,i);cards.set(p.sted_id,entry);list.append(entry.card);});list.append(empty);box.insertBefore(list,panel);
     let finishHint=null,nextShortcut=null,finishFields=null;
@@ -3751,10 +3849,10 @@ function renderWorker(){
       const finishPanel=create('div',undefined,'driver-finish');finishHint=create('p','','muted');
       const fields=finishFields=statsFinishFields(t);
       const finish=driverButton('Afslut rute',async()=>{
-        if(statsFinishBusy.has(t.id)||v785FinishChecking.has(t.id))return;
+        if(statsFinishBusy.has(t.id)||v785FinishChecking.has(t.id)||v7813ModeBusy.has(t.id))return;
         void v783Unlock(); // Lydløs klargøring under det direkte brugertryk.
         if(v63Mine())await v63Reload();
-        if(statsFinishBusy.has(t.id)||v785FinishChecking.has(t.id))return;
+        if(statsFinishBusy.has(t.id)||v785FinishChecking.has(t.id)||v7813ModeBusy.has(t.id))return;
         const block=v63ActionBlock(t.id);if(block||navigator.onLine===false){fields.err.textContent=block||'Turen skal afsluttes med internet.';return;}
         if(driverBusy()){fields.err.textContent='Gem eller fortryd dine rettelser først.';return;}
         const serviceCheckUID=profile.id;
@@ -3793,7 +3891,7 @@ function renderWorker(){
         catch(e){fields.err.textContent=e.message;fields.km.focus();return;}
         fields.err.textContent='';
         const stat=progress(active),left=stat.n-stat.done;
-        if(!confirm((!driverRows(active).length?'Ingen pladser er hentet. ':left>0?'Der mangler '+left+' pladser. ':'Alle nødvendige pladser er registreret. ')+saltDetail+'Vil du afslutte ruten med '+statsFmt(saltKg,2)+' kg salt? Køretøjet bliver ledigt igen.'+v785FinishQuestion(serviceInfo)))return;
+        if(!confirm((!driverRows(active).length?'Ingen pladser er hentet. ':left>0?'Der mangler '+left+' pladser. ':v7813OnlySnow(active)?'Din skrabeopgave er registreret. Saltning er ikke automatisk bekræftet. ':'Alle nødvendige pladser er registreret. ')+saltDetail+'Vil du afslutte ruten med '+statsFmt(saltKg,2)+' kg salt? Køretøjet bliver ledigt igen.'+v785FinishQuestion(serviceInfo)))return;
         const uid=profile.id;statsFinishBusy.add(t.id);finishPanel.dataset.saving='true';fields.mode.disabled=true;fields.salt.disabled=true;fields.km.disabled=true;
         try{
           const ok=await routeAction(finish,'ds_v36_afslut_tur',{p_tildeling_id:t.id,p_salt_kg:saltKg,p_manuelle_km:manualKm},'Ruten er afsluttet. Saltforbrug er gemt.');
@@ -3802,7 +3900,7 @@ function renderWorker(){
           else fields.err.textContent='Kunne ikke afslutte turen. '+$('workerMsg').textContent;
         }finally{if(profile?.id===uid){statsFinishBusy.delete(t.id);delete finishPanel.dataset.saving;fields.mode.disabled=false;fields.salt.disabled=false;fields.km.disabled=false;}}
       },'driver-primary');
-      finishPanel.append(create('h3','Færdig med turen?'),finishHint,fields.box,finish,driverChangeMode(t));box.append(finishPanel);
+      finishPanel.append(create('h3','Færdig med turen?'),finishHint,fields.box,finish);if(!v7813ComboTour(t))finishPanel.append(driverChangeMode(t));box.append(finishPanel);
       {
         const bottom=create('nav',undefined,'driver-bottom-nav driver-own-bottom');bottom.setAttribute('aria-label','Genveje til turen');
         const gotoMap=driverButton('Kort',()=>$('driverMap').scrollIntoView({behavior:'smooth',block:'center'}));
@@ -6094,6 +6192,12 @@ function syncTeamForm(){
   if(!split&&!active)task.value=type.value==='kombi'?'begge':type.value;
   $('assignTeamHint').textContent=replacing?'Den nye rute bliver en selvstændig tur. Øvrige ture i en eventuel fællestur bevares.':editing?'Turens fællestur er låst. Du kan fortsat redigere pladser og rækkefølge.':team.value&&team.value!=='new'?'Denne medarbejder får sin egen tur og deler behandlingsstatus med de andre.':'Opret en fællestur til første medarbejder. Vælg derefter samme fællestur til de næste.';
 }
+const v7813ComboTypes=new Set(['traktor med plov og salter','salter og skraber','salter med skraber','traktor med salter og skraber']);
+function v7813ComboVehicle(id){return v7813ComboTypes.has(String(cache.vehicles.find(v=>v.id===id)?.type||'').trim().toLowerCase());}
+function v7813ComboTour(t){return !!t&&v7813ComboVehicle(t['køretøj_id']);}
+function v7813OnlySnow(t){return v7813ComboTour(t)&&t.arbejdstype==='sne';}
+function v7813PartialSnow(p,t){return v7813OnlySnow(t)&&p.skrabet&&!driverSalted(p,t)&&String(p.prioritet||'').toLowerCase()!=='kun sne';}
+function v7813ModeAllowedByChoice(t,p,salt,snow){return !v7813ComboTour(t)||!((t.arbejdstype==='sne'&&salt&&!p.saltet)||(t.arbejdstype==='salt'&&snow&&!p.skrabet));}
 function allowedModes(id){const type=String(cache.vehicles.find(v=>v.id===id)?.type||'').toLowerCase();return type==='saltbil'?['salt']:['kun sneskraber','traktor med plov'].includes(type)?['sne']:['salt','sne','begge'];}
 function workFor(tid){
  const source=cache.work||[];
@@ -7148,7 +7252,7 @@ function gpsControls(t){
   box.append(label,mode,change,create('p','Telefonen skal have appen åben. Hvis skærmen låses eller signalet forsvinder, kan automatisk registrering stoppe. Ret altid pladserne manuelt, hvis nødvendigt.','muted'));
   return box;
 }
-async function beginGPS(tid){
+async function beginGPS(tid,v7813Session=null){
   if(!profile||!cache.assignments.some(t=>t.id===tid&&t.medarbejder_id===profile.id&&t.status==='startet'&&t.arbejdstype)){$('workerMsg').textContent='Start ruten og vælg arbejdsopgave først.';return;}
   if(typeof navigator==='undefined'||!navigator.geolocation){$('workerMsg').textContent='Telefonen kan ikke levere GPS. Brug manuel registrering.';return;}
   if(gpsTour===tid)return;
@@ -7156,7 +7260,7 @@ async function beginGPS(tid){
   const uid=profile.id,epoch=++gpsEpoch;
   gpsTour=tid;gpsStatusText='Anmoder om GPS…';gpsQuality='';updateGPSControls();
   try{
-    const {data,error}=await db.rpc('ds_gps_kontrol',{p_tildeling_id:tid,p_aktiv:true});if(error)throw error;
+    const {data,error}=v7813Session?{data:v7813Session,error:null}:await db.rpc('ds_gps_kontrol',{p_tildeling_id:tid,p_aktiv:true});if(error)throw error;
     if(profile?.id!==uid||epoch!==gpsEpoch)return;
     gpsSession=data;
     gpsWatch=navigator.geolocation.watchPosition(pos=>{
@@ -7715,11 +7819,11 @@ async function checkOwnTourChanges(){
   if(ownTourChecking)return;
   const uid=profile.id,version=loadId;ownTourChecking=true;
   try{
-    let query=db.from('rutetildelinger').select('id,status,ds_plan_revision').is('ds_slettet_tid',null).in('status',['tildelt','startet']);
+    let query=db.from('rutetildelinger').select('id,status,ds_plan_revision,arbejdstype').is('ds_slettet_tid',null).in('status',['tildelt','startet']);
     if(!admin())query=query.eq('medarbejder_id',uid);
     const {data,error}=await v68ReadRequest(()=>query);
     if(error||profile?.id!==uid||loadId!==version||currentPage!=='worker')return;
-    const key=rows=>JSON.stringify(rows.map(t=>[t.id,t.status,t.ds_plan_revision??0]).sort((a,b)=>a[0].localeCompare(b[0])));
+    const key=rows=>JSON.stringify(rows.map(t=>[t.id,t.status,t.ds_plan_revision??0,t.arbejdstype??null]).sort((a,b)=>a[0].localeCompare(b[0])));
     const own=cache.assignments.filter(t=>(admin()||t.medarbejder_id===uid)&&!t.ds_slettet_tid&&['tildelt','startet'].includes(t.status));
     if(key(data||[])===key(own)){
       const selected=driverVisibleTour(driverTourId);
